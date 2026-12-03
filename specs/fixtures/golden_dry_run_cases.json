@@ -1,0 +1,2248 @@
+{
+  "dsl_version": "3.2.0-partB",
+  "tolerance": 1e-06,
+  "case_count": 24,
+  "cases": [
+    {
+      "id": "partA_01_basic_safe_bolt",
+      "description": "Basic 4-tier safe-cast single element Water Bolt + Cling (Instab Tier 0)",
+      "input": {
+        "circle": {
+          "schema_version": "1.0.0",
+          "circle_id": "starter_water_bolt",
+          "source": {
+            "symbol": "src_std",
+            "mana_in": 20.0,
+            "source_element": null
+          },
+          "elements": [
+            "elem_water"
+          ],
+          "shape": {
+            "symbol": "shp_bolt",
+            "level": 1
+          },
+          "processing": [],
+          "impact": {
+            "symbol": "imp_cling",
+            "level": 1
+          },
+          "targeting_mode": "auto_lock",
+          "dialect_id": "dialect_harmony",
+          "familiarity_rank": 0,
+          "character_level": 3,
+          "character_affinity": null,
+          "available_symbols": null
+        },
+        "target_element": null,
+        "target_armor": 0.0
+      },
+      "expected": {
+        "is_valid": true,
+        "errors": [],
+        "warnings": [],
+        "m_in": 20.0,
+        "m_total": 27.0,
+        "l_total": 0.2,
+        "m_rem": 16.0,
+        "load_g": 5.8,
+        "mana_rated": 25.0,
+        "mana_charge_time_sec": 0.0,
+        "capacity_cp": 13.020000000000001,
+        "load_ratio_u": 0.44546850998463894,
+        "r_load_mult": 1.0954575378538511,
+        "instability_tier": 0,
+        "instability_id": "INSTAB_STABLE",
+        "instability_visual_state": "steady_glow",
+        "backlash_damage_ratio": 0.0,
+        "backlash_damage": 0.0,
+        "overload_shattered": false,
+        "cast_time_sec": 0.44999999999999996,
+        "targeting_mode": "auto_lock",
+        "is_interruptible": false,
+        "accuracy_final": 0.9099999999999999,
+        "stream_count": 1,
+        "split_total_mult": 1.0,
+        "s_final_total": 18.34234101382488,
+        "s_per_stream": 18.34234101382488,
+        "dot_ticks": 8,
+        "area_duration_sec": 0.0,
+        "s_per_tick": 2.29279262672811,
+        "dpm": 0.6793459634749955,
+        "dps_effective": 19.307727382973557,
+        "structural_signature": "src_std->elem_water->shp_bolt@1->none->imp_cling@1[dialect_harmony|auto_lock]",
+        "radicals": [
+          "rad_core",
+          "rad_wave_down",
+          "rad_vector",
+          "rad_burst_tip",
+          "rad_vein"
+        ],
+        "source_symbol": "src_std",
+        "source_element": null,
+        "source_conversion_loss": 0.0,
+        "source_synergy_active": false,
+        "loop_pulses": 1,
+        "loop_total_mult": 1.0,
+        "beam_line_falloff_mults": [],
+        "shield_duration_sec": 0.0,
+        "barrier_value": 0.0,
+        "retaliate_damage": 0.0,
+        "trap_arm_time_sec": 0.0,
+        "trap_duration_sec": 0.0,
+        "max_active_traps": 0
+      }
+    },
+    {
+      "id": "partA_02_blend_70_30_synergy_vs_fire",
+      "description": "70/30 Water(primary)+Wood(secondary) synergy blend vs Fire target",
+      "input": {
+        "circle": {
+          "schema_version": "1.0.0",
+          "circle_id": null,
+          "source": {
+            "symbol": "src_std",
+            "mana_in": 30.0,
+            "source_element": null
+          },
+          "elements": [
+            "elem_water",
+            "elem_wood"
+          ],
+          "shape": {
+            "symbol": "shp_bolt",
+            "level": 2
+          },
+          "processing": [
+            {
+              "symbol": "prc_stab",
+              "level": 1
+            }
+          ],
+          "impact": {
+            "symbol": "imp_cling",
+            "level": 2
+          },
+          "targeting_mode": "auto_lock",
+          "dialect_id": "dialect_harmony",
+          "familiarity_rank": 0,
+          "character_level": 3,
+          "character_affinity": null,
+          "available_symbols": null
+        },
+        "target_element": "elem_fire",
+        "target_armor": 0.0
+      },
+      "expected": {
+        "is_valid": true,
+        "errors": [],
+        "warnings": [],
+        "m_in": 30.0,
+        "m_total": 41.0,
+        "l_total": 0.28200000000000003,
+        "m_rem": 21.54,
+        "load_g": 9.520000000000001,
+        "mana_rated": 50.0,
+        "mana_charge_time_sec": 0.1,
+        "capacity_cp": 15.645000000000001,
+        "load_ratio_u": 0.6085011185682327,
+        "r_load_mult": 1.1303930968360498,
+        "instability_tier": 0,
+        "instability_id": "INSTAB_STABLE",
+        "instability_visual_state": "steady_glow",
+        "backlash_damage_ratio": 0.0,
+        "backlash_damage": 0.0,
+        "overload_shattered": false,
+        "cast_time_sec": 1.03,
+        "targeting_mode": "auto_lock",
+        "is_interruptible": false,
+        "accuracy_final": 1.0,
+        "stream_count": 1,
+        "split_total_mult": 1.0,
+        "s_final_total": 39.932788328283785,
+        "s_per_stream": 39.932788328283785,
+        "dot_ticks": 8,
+        "area_duration_sec": 0.0,
+        "s_per_tick": 4.991598541035473,
+        "dpm": 0.9739704470313119,
+        "dps_effective": 26.099861652473063,
+        "structural_signature": "src_std->elem_water|elem_wood->shp_bolt@2->prc_stab@1->imp_cling@2[dialect_harmony|auto_lock]",
+        "radicals": [
+          "rad_core",
+          "rad_wave_down",
+          "rad_vein",
+          "rad_vector",
+          "rad_anchor",
+          "rad_burst_tip"
+        ],
+        "source_symbol": "src_std",
+        "source_element": null,
+        "source_conversion_loss": 0.0,
+        "source_synergy_active": false,
+        "loop_pulses": 1,
+        "loop_total_mult": 1.0,
+        "beam_line_falloff_mults": [],
+        "shield_duration_sec": 0.0,
+        "barrier_value": 0.0,
+        "retaliate_damage": 0.0,
+        "trap_arm_time_sec": 0.0,
+        "trap_duration_sec": 0.0,
+        "max_active_traps": 0
+      }
+    },
+    {
+      "id": "partA_03_blend_70_30_reversed_vs_fire",
+      "description": "70/30 Wood(primary)+Water(secondary) reversed order vs Fire target",
+      "input": {
+        "circle": {
+          "schema_version": "1.0.0",
+          "circle_id": null,
+          "source": {
+            "symbol": "src_std",
+            "mana_in": 30.0,
+            "source_element": null
+          },
+          "elements": [
+            "elem_wood",
+            "elem_water"
+          ],
+          "shape": {
+            "symbol": "shp_bolt",
+            "level": 2
+          },
+          "processing": [
+            {
+              "symbol": "prc_stab",
+              "level": 1
+            }
+          ],
+          "impact": {
+            "symbol": "imp_cling",
+            "level": 2
+          },
+          "targeting_mode": "auto_lock",
+          "dialect_id": "dialect_harmony",
+          "familiarity_rank": 0,
+          "character_level": 3,
+          "character_affinity": null,
+          "available_symbols": null
+        },
+        "target_element": "elem_fire",
+        "target_armor": 0.0
+      },
+      "expected": {
+        "is_valid": true,
+        "errors": [],
+        "warnings": [],
+        "m_in": 30.0,
+        "m_total": 42.0,
+        "l_total": 0.29799999999999993,
+        "m_rem": 21.060000000000002,
+        "load_g": 9.680000000000001,
+        "mana_rated": 50.0,
+        "mana_charge_time_sec": 0.1,
+        "capacity_cp": 15.645000000000001,
+        "load_ratio_u": 0.6187280281240013,
+        "r_load_mult": 1.132584577455143,
+        "instability_tier": 0,
+        "instability_id": "INSTAB_STABLE",
+        "instability_visual_state": "steady_glow",
+        "backlash_damage_ratio": 0.0,
+        "backlash_damage": 0.0,
+        "overload_shattered": false,
+        "cast_time_sec": 1.03,
+        "targeting_mode": "auto_lock",
+        "is_interruptible": false,
+        "accuracy_final": 0.964,
+        "stream_count": 1,
+        "split_total_mult": 1.0,
+        "s_final_total": 33.10565468307202,
+        "s_per_stream": 33.10565468307202,
+        "dot_ticks": 10,
+        "area_duration_sec": 0.0,
+        "s_per_tick": 3.310565468307202,
+        "dpm": 0.7882298734064767,
+        "dps_effective": 21.637682799393474,
+        "structural_signature": "src_std->elem_wood|elem_water->shp_bolt@2->prc_stab@1->imp_cling@2[dialect_harmony|auto_lock]",
+        "radicals": [
+          "rad_core",
+          "rad_vein",
+          "rad_wave_down",
+          "rad_vector",
+          "rad_anchor",
+          "rad_burst_tip"
+        ],
+        "source_symbol": "src_std",
+        "source_element": null,
+        "source_conversion_loss": 0.0,
+        "source_synergy_active": false,
+        "loop_pulses": 1,
+        "loop_total_mult": 1.0,
+        "beam_line_falloff_mults": [],
+        "shield_duration_sec": 0.0,
+        "barrier_value": 0.0,
+        "retaliate_damage": 0.0,
+        "trap_arm_time_sec": 0.0,
+        "trap_duration_sec": 0.0,
+        "max_active_traps": 0
+      }
+    },
+    {
+      "id": "partA_04_area_split_auto_lock_earth",
+      "description": "Area + Split auto_lock with Earth (blocks_movement halved duration)",
+      "input": {
+        "circle": {
+          "schema_version": "1.0.0",
+          "circle_id": null,
+          "source": {
+            "symbol": "src_std",
+            "mana_in": 35.0,
+            "source_element": null
+          },
+          "elements": [
+            "elem_earth"
+          ],
+          "shape": {
+            "symbol": "shp_area",
+            "level": 2
+          },
+          "processing": [
+            {
+              "symbol": "prc_split",
+              "level": 1
+            }
+          ],
+          "impact": {
+            "symbol": "imp_blast",
+            "level": 1
+          },
+          "targeting_mode": "auto_lock",
+          "dialect_id": "dialect_harmony",
+          "familiarity_rank": 0,
+          "character_level": 3,
+          "character_affinity": null,
+          "available_symbols": null
+        },
+        "target_element": null,
+        "target_armor": 0.0
+      },
+      "expected": {
+        "is_valid": true,
+        "errors": [],
+        "warnings": [
+          "WARN_OVERLOAD_U_ABOVE_1_00",
+          "WARN_LOW_MANA_EFFICIENCY",
+          "WARN_AREA_SPLIT_OVERLAP_CAPPED"
+        ],
+        "m_in": 35.0,
+        "m_total": 49.0,
+        "l_total": 0.46,
+        "m_rem": 18.900000000000002,
+        "load_g": 13.25,
+        "mana_rated": 30.0,
+        "mana_charge_time_sec": 0.15,
+        "capacity_cp": 13.020000000000001,
+        "load_ratio_u": 1.0176651305683562,
+        "r_load_mult": 1.185867895545315,
+        "instability_tier": 2,
+        "instability_id": "INSTAB_OVERLOADED",
+        "instability_visual_state": "flicker_sparks",
+        "backlash_damage_ratio": 0.05,
+        "backlash_damage": 1.75,
+        "overload_shattered": false,
+        "cast_time_sec": 1.62,
+        "targeting_mode": "auto_lock",
+        "is_interruptible": false,
+        "accuracy_final": 0.8699999999999999,
+        "stream_count": 2,
+        "split_total_mult": 0.92,
+        "s_final_total": 24.93560996129033,
+        "s_per_stream": 12.467804980645164,
+        "dot_ticks": 0,
+        "area_duration_sec": 1.5,
+        "s_per_tick": 0.0,
+        "dpm": 0.5088899992100067,
+        "dps_effective": 11.762080170419965,
+        "structural_signature": "src_std->elem_earth->shp_area@2->prc_split@1->imp_blast@1[dialect_harmony|auto_lock]",
+        "radicals": [
+          "rad_core",
+          "rad_block",
+          "rad_field",
+          "rad_fork",
+          "rad_burst_tip",
+          "rad_apex_up"
+        ],
+        "source_symbol": "src_std",
+        "source_element": null,
+        "source_conversion_loss": 0.0,
+        "source_synergy_active": false,
+        "loop_pulses": 1,
+        "loop_total_mult": 1.0,
+        "beam_line_falloff_mults": [],
+        "shield_duration_sec": 0.0,
+        "barrier_value": 0.0,
+        "retaliate_damage": 0.0,
+        "trap_arm_time_sec": 0.0,
+        "trap_duration_sec": 0.0,
+        "max_active_traps": 0
+      }
+    },
+    {
+      "id": "partA_05_area_split_manual_aim_water",
+      "description": "Area + Split manual_aim with Water (3 streams atomic pair)",
+      "input": {
+        "circle": {
+          "schema_version": "1.0.0",
+          "circle_id": null,
+          "source": {
+            "symbol": "src_std",
+            "mana_in": 35.0,
+            "source_element": null
+          },
+          "elements": [
+            "elem_water"
+          ],
+          "shape": {
+            "symbol": "shp_area",
+            "level": 2
+          },
+          "processing": [
+            {
+              "symbol": "prc_split",
+              "level": 2
+            }
+          ],
+          "impact": {
+            "symbol": "imp_blast",
+            "level": 1
+          },
+          "targeting_mode": "manual_aim",
+          "dialect_id": "dialect_harmony",
+          "familiarity_rank": 0,
+          "character_level": 3,
+          "character_affinity": null,
+          "available_symbols": null
+        },
+        "target_element": null,
+        "target_armor": 0.0
+      },
+      "expected": {
+        "is_valid": true,
+        "errors": [],
+        "warnings": [
+          "WARN_AREA_SPLIT_OVERLAP_CAPPED"
+        ],
+        "m_in": 35.0,
+        "m_total": 47.0,
+        "l_total": 0.35000000000000003,
+        "m_rem": 22.749999999999996,
+        "load_g": 12.749999999999998,
+        "mana_rated": 30.0,
+        "mana_charge_time_sec": 0.15,
+        "capacity_cp": 13.020000000000001,
+        "load_ratio_u": 0.9792626728110597,
+        "r_load_mult": 1.1965437788018431,
+        "instability_tier": 1,
+        "instability_id": "INSTAB_RESONANT",
+        "instability_visual_state": "bright_pulse",
+        "backlash_damage_ratio": 0.0,
+        "backlash_damage": 0.0,
+        "overload_shattered": false,
+        "cast_time_sec": 1.57,
+        "targeting_mode": "manual_aim",
+        "is_interruptible": false,
+        "accuracy_final": 1.0,
+        "stream_count": 3,
+        "split_total_mult": 0.96,
+        "s_final_total": 32.14299483870967,
+        "s_per_stream": 10.714331612903223,
+        "dot_ticks": 0,
+        "area_duration_sec": 3.0,
+        "s_per_tick": 0.0,
+        "dpm": 0.6838935072065887,
+        "dps_effective": 15.528016830294524,
+        "structural_signature": "src_std->elem_water->shp_area@2->prc_split@2->imp_blast@1[dialect_harmony|manual_aim]",
+        "radicals": [
+          "rad_core",
+          "rad_wave_down",
+          "rad_field",
+          "rad_fork",
+          "rad_burst_tip",
+          "rad_apex_up"
+        ],
+        "source_symbol": "src_std",
+        "source_element": null,
+        "source_conversion_loss": 0.0,
+        "source_synergy_active": false,
+        "loop_pulses": 1,
+        "loop_total_mult": 1.0,
+        "beam_line_falloff_mults": [],
+        "shield_duration_sec": 0.0,
+        "barrier_value": 0.0,
+        "retaliate_damage": 0.0,
+        "trap_arm_time_sec": 0.0,
+        "trap_duration_sec": 0.0,
+        "max_active_traps": 0
+      }
+    },
+    {
+      "id": "partA_06_m9_pierce_earth_armor40",
+      "description": "M9 Earth Pierce vs 40% armor target",
+      "input": {
+        "circle": {
+          "schema_version": "1.0.0",
+          "circle_id": null,
+          "source": {
+            "symbol": "src_std",
+            "mana_in": 40.0,
+            "source_element": null
+          },
+          "elements": [
+            "elem_earth"
+          ],
+          "shape": {
+            "symbol": "shp_bolt",
+            "level": 1
+          },
+          "processing": [],
+          "impact": {
+            "symbol": "imp_pierce",
+            "level": 2
+          },
+          "targeting_mode": "auto_lock",
+          "dialect_id": "dialect_harmony",
+          "familiarity_rank": 0,
+          "character_level": 3,
+          "character_affinity": null,
+          "available_symbols": null
+        },
+        "target_element": null,
+        "target_armor": 0.4
+      },
+      "expected": {
+        "is_valid": true,
+        "errors": [],
+        "warnings": [
+          "WARN_INTERRUPT_RISK_ABOVE_1_75S"
+        ],
+        "m_in": 40.0,
+        "m_total": 49.0,
+        "l_total": 0.29000000000000004,
+        "m_rem": 28.4,
+        "load_g": 8.8,
+        "mana_rated": 30.0,
+        "mana_charge_time_sec": 0.2,
+        "capacity_cp": 13.020000000000001,
+        "load_ratio_u": 0.6758832565284179,
+        "r_load_mult": 1.1448321263989465,
+        "instability_tier": 0,
+        "instability_id": "INSTAB_STABLE",
+        "instability_visual_state": "steady_glow",
+        "backlash_damage_ratio": 0.0,
+        "backlash_damage": 0.0,
+        "overload_shattered": false,
+        "cast_time_sec": 1.8199999999999998,
+        "targeting_mode": "auto_lock",
+        "is_interruptible": true,
+        "accuracy_final": 0.89,
+        "stream_count": 1,
+        "split_total_mult": 1.0,
+        "s_final_total": 32.26103374872942,
+        "s_per_stream": 32.26103374872942,
+        "dot_ticks": 0,
+        "area_duration_sec": 0.0,
+        "s_per_tick": 0.0,
+        "dpm": 0.6583884438516208,
+        "dps_effective": 13.905617995141991,
+        "structural_signature": "src_std->elem_earth->shp_bolt@1->none->imp_pierce@2[dialect_harmony|auto_lock]",
+        "radicals": [
+          "rad_core",
+          "rad_block",
+          "rad_vector",
+          "rad_burst_tip"
+        ],
+        "source_symbol": "src_std",
+        "source_element": null,
+        "source_conversion_loss": 0.0,
+        "source_synergy_active": false,
+        "loop_pulses": 1,
+        "loop_total_mult": 1.0,
+        "beam_line_falloff_mults": [],
+        "shield_duration_sec": 0.0,
+        "barrier_value": 0.0,
+        "retaliate_damage": 0.0,
+        "trap_arm_time_sec": 0.0,
+        "trap_duration_sec": 0.0,
+        "max_active_traps": 0
+      }
+    },
+    {
+      "id": "partA_07_dialect_swift",
+      "description": "Dialect Swift (0.88x cast, 0.90x Cp, -0.04 power)",
+      "input": {
+        "circle": {
+          "schema_version": "1.0.0",
+          "circle_id": null,
+          "source": {
+            "symbol": "src_std",
+            "mana_in": 30.0,
+            "source_element": null
+          },
+          "elements": [
+            "elem_fire"
+          ],
+          "shape": {
+            "symbol": "shp_bolt",
+            "level": 2
+          },
+          "processing": [],
+          "impact": {
+            "symbol": "imp_blast",
+            "level": 2
+          },
+          "targeting_mode": "auto_lock",
+          "dialect_id": "dialect_swift",
+          "familiarity_rank": 0,
+          "character_level": 3,
+          "character_affinity": null,
+          "available_symbols": null
+        },
+        "target_element": null,
+        "target_armor": 0.0
+      },
+      "expected": {
+        "is_valid": true,
+        "errors": [],
+        "warnings": [
+          "WARN_LOW_MANA_EFFICIENCY"
+        ],
+        "m_in": 30.0,
+        "m_total": 40.0,
+        "l_total": 0.4,
+        "m_rem": 18.0,
+        "load_g": 9.75,
+        "mana_rated": 35.0,
+        "mana_charge_time_sec": 0.1,
+        "capacity_cp": 11.16,
+        "load_ratio_u": 0.8736559139784946,
+        "r_load_mult": 1.178942652329749,
+        "instability_tier": 1,
+        "instability_id": "INSTAB_RESONANT",
+        "instability_visual_state": "bright_pulse",
+        "backlash_damage_ratio": 0.0,
+        "backlash_damage": 0.0,
+        "overload_shattered": false,
+        "cast_time_sec": 1.552,
+        "targeting_mode": "auto_lock",
+        "is_interruptible": false,
+        "accuracy_final": 0.85,
+        "stream_count": 1,
+        "split_total_mult": 1.0,
+        "s_final_total": 30.844676612903225,
+        "s_per_stream": 30.844676612903225,
+        "dot_ticks": 0,
+        "area_duration_sec": 0.0,
+        "s_per_tick": 0.0,
+        "dpm": 0.7711169153225806,
+        "dps_effective": 15.0315188172043,
+        "structural_signature": "src_std->elem_fire->shp_bolt@2->none->imp_blast@2[dialect_swift|auto_lock]",
+        "radicals": [
+          "rad_core",
+          "rad_apex_up",
+          "rad_vector",
+          "rad_burst_tip"
+        ],
+        "source_symbol": "src_std",
+        "source_element": null,
+        "source_conversion_loss": 0.0,
+        "source_synergy_active": false,
+        "loop_pulses": 1,
+        "loop_total_mult": 1.0,
+        "beam_line_falloff_mults": [],
+        "shield_duration_sec": 0.0,
+        "barrier_value": 0.0,
+        "retaliate_damage": 0.0,
+        "trap_arm_time_sec": 0.0,
+        "trap_duration_sec": 0.0,
+        "max_active_traps": 0
+      }
+    },
+    {
+      "id": "partA_08_dialect_ritual_fam5",
+      "description": "Dialect Ritual + Familiarity Rank 5 (max cast reduction & Cp bonus)",
+      "input": {
+        "circle": {
+          "schema_version": "1.0.0",
+          "circle_id": null,
+          "source": {
+            "symbol": "src_std",
+            "mana_in": 40.0,
+            "source_element": null
+          },
+          "elements": [
+            "elem_fire"
+          ],
+          "shape": {
+            "symbol": "shp_area",
+            "level": 2
+          },
+          "processing": [
+            {
+              "symbol": "prc_stab",
+              "level": 2
+            }
+          ],
+          "impact": {
+            "symbol": "imp_blast",
+            "level": 2
+          },
+          "targeting_mode": "auto_lock",
+          "dialect_id": "dialect_ritual",
+          "familiarity_rank": 5,
+          "character_level": 3,
+          "character_affinity": null,
+          "available_symbols": null
+        },
+        "target_element": null,
+        "target_armor": 0.0
+      },
+      "expected": {
+        "is_valid": true,
+        "errors": [],
+        "warnings": [
+          "WARN_INTERRUPT_RISK_ABOVE_1_75S",
+          "WARN_LOW_MANA_EFFICIENCY"
+        ],
+        "m_in": 40.0,
+        "m_total": 55.0,
+        "l_total": 0.44,
+        "m_rem": 22.400000000000002,
+        "load_g": 12.25,
+        "mana_rated": 60.0,
+        "mana_charge_time_sec": 0.2,
+        "capacity_cp": 21.792499999999997,
+        "load_ratio_u": 0.5621199954112654,
+        "r_load_mult": 1.1204542847309853,
+        "instability_tier": 0,
+        "instability_id": "INSTAB_STABLE",
+        "instability_visual_state": "steady_glow",
+        "backlash_damage_ratio": 0.0,
+        "backlash_damage": 0.0,
+        "overload_shattered": false,
+        "cast_time_sec": 2.4019625,
+        "targeting_mode": "auto_lock",
+        "is_interruptible": true,
+        "accuracy_final": 1.0,
+        "stream_count": 1,
+        "split_total_mult": 1.0,
+        "s_final_total": 42.41591740277619,
+        "s_per_stream": 42.41591740277619,
+        "dot_ticks": 0,
+        "area_duration_sec": 3.0,
+        "s_per_tick": 0.0,
+        "dpm": 0.7711984982322944,
+        "dps_effective": 14.616287220381446,
+        "structural_signature": "src_std->elem_fire->shp_area@2->prc_stab@2->imp_blast@2[dialect_ritual|auto_lock]",
+        "radicals": [
+          "rad_core",
+          "rad_apex_up",
+          "rad_field",
+          "rad_anchor",
+          "rad_burst_tip"
+        ],
+        "source_symbol": "src_std",
+        "source_element": null,
+        "source_conversion_loss": 0.0,
+        "source_synergy_active": false,
+        "loop_pulses": 1,
+        "loop_total_mult": 1.0,
+        "beam_line_falloff_mults": [],
+        "shield_duration_sec": 0.0,
+        "barrier_value": 0.0,
+        "retaliate_damage": 0.0,
+        "trap_arm_time_sec": 0.0,
+        "trap_duration_sec": 0.0,
+        "max_active_traps": 0
+      }
+    },
+    {
+      "id": "partA_09_instab_tier1_resonant",
+      "description": "Instability Tier 1 (INSTAB_RESONANT, 0.70 < U <= 1.00)",
+      "input": {
+        "circle": {
+          "schema_version": "1.0.0",
+          "circle_id": null,
+          "source": {
+            "symbol": "src_std",
+            "mana_in": 35.0,
+            "source_element": null
+          },
+          "elements": [
+            "elem_fire"
+          ],
+          "shape": {
+            "symbol": "shp_area",
+            "level": 2
+          },
+          "processing": [],
+          "impact": {
+            "symbol": "imp_blast",
+            "level": 2
+          },
+          "targeting_mode": "auto_lock",
+          "dialect_id": "dialect_harmony",
+          "familiarity_rank": 0,
+          "character_level": 3,
+          "character_affinity": null,
+          "available_symbols": null
+        },
+        "target_element": null,
+        "target_armor": 0.0
+      },
+      "expected": {
+        "is_valid": true,
+        "errors": [],
+        "warnings": [
+          "WARN_INTERRUPT_RISK_ABOVE_1_75S",
+          "WARN_LOW_MANA_EFFICIENCY"
+        ],
+        "m_in": 35.0,
+        "m_total": 47.0,
+        "l_total": 0.45,
+        "m_rem": 19.25,
+        "load_g": 11.25,
+        "mana_rated": 35.0,
+        "mana_charge_time_sec": 0.15,
+        "capacity_cp": 13.020000000000001,
+        "load_ratio_u": 0.8640552995391704,
+        "r_load_mult": 1.177342549923195,
+        "instability_tier": 1,
+        "instability_id": "INSTAB_RESONANT",
+        "instability_visual_state": "bright_pulse",
+        "backlash_damage_ratio": 0.0,
+        "backlash_damage": 0.0,
+        "overload_shattered": false,
+        "cast_time_sec": 1.9699999999999998,
+        "targeting_mode": "auto_lock",
+        "is_interruptible": true,
+        "accuracy_final": 0.94,
+        "stream_count": 1,
+        "split_total_mult": 1.0,
+        "s_final_total": 34.938582043010754,
+        "s_per_stream": 34.938582043010754,
+        "dot_ticks": 0,
+        "area_duration_sec": 3.0,
+        "s_per_tick": 0.0,
+        "dpm": 0.7433740860215055,
+        "dps_effective": 14.145174916198687,
+        "structural_signature": "src_std->elem_fire->shp_area@2->none->imp_blast@2[dialect_harmony|auto_lock]",
+        "radicals": [
+          "rad_core",
+          "rad_apex_up",
+          "rad_field",
+          "rad_burst_tip"
+        ],
+        "source_symbol": "src_std",
+        "source_element": null,
+        "source_conversion_loss": 0.0,
+        "source_synergy_active": false,
+        "loop_pulses": 1,
+        "loop_total_mult": 1.0,
+        "beam_line_falloff_mults": [],
+        "shield_duration_sec": 0.0,
+        "barrier_value": 0.0,
+        "retaliate_damage": 0.0,
+        "trap_arm_time_sec": 0.0,
+        "trap_duration_sec": 0.0,
+        "max_active_traps": 0
+      }
+    },
+    {
+      "id": "partA_10_instab_tier2_overloaded",
+      "description": "Instability Tier 2 (INSTAB_OVERLOADED, +5% loss, -5% acc, 5% backlash)",
+      "input": {
+        "circle": {
+          "schema_version": "1.0.0",
+          "circle_id": null,
+          "source": {
+            "symbol": "src_std",
+            "mana_in": 40.0,
+            "source_element": null
+          },
+          "elements": [
+            "elem_fire",
+            "elem_water"
+          ],
+          "shape": {
+            "symbol": "shp_area",
+            "level": 2
+          },
+          "processing": [
+            {
+              "symbol": "prc_split",
+              "level": 1
+            }
+          ],
+          "impact": {
+            "symbol": "imp_blast",
+            "level": 2
+          },
+          "targeting_mode": "auto_lock",
+          "dialect_id": "dialect_harmony",
+          "familiarity_rank": 0,
+          "character_level": 3,
+          "character_affinity": null,
+          "available_symbols": null
+        },
+        "target_element": null,
+        "target_armor": 0.0
+      },
+      "expected": {
+        "is_valid": true,
+        "errors": [],
+        "warnings": [
+          "WARN_INTERRUPT_RISK_ABOVE_1_75S",
+          "WARN_OVERLOAD_U_ABOVE_1_00",
+          "WARN_LOW_MANA_EFFICIENCY",
+          "WARN_AREA_SPLIT_OVERLAP_CAPPED"
+        ],
+        "m_in": 40.0,
+        "m_total": 55.0,
+        "l_total": 0.5710000000000001,
+        "m_rem": 17.159999999999997,
+        "load_g": 16.125,
+        "mana_rated": 35.0,
+        "mana_charge_time_sec": 0.2,
+        "capacity_cp": 13.020000000000001,
+        "load_ratio_u": 1.238479262672811,
+        "r_load_mult": 1.0092165898617511,
+        "instability_tier": 2,
+        "instability_id": "INSTAB_OVERLOADED",
+        "instability_visual_state": "flicker_sparks",
+        "backlash_damage_ratio": 0.05,
+        "backlash_damage": 2.0,
+        "overload_shattered": false,
+        "cast_time_sec": 2.3200000000000003,
+        "targeting_mode": "auto_lock",
+        "is_interruptible": true,
+        "accuracy_final": 0.8909999999999999,
+        "stream_count": 2,
+        "split_total_mult": 0.92,
+        "s_final_total": 22.17421353560183,
+        "s_per_stream": 11.087106767800915,
+        "dot_ticks": 0,
+        "area_duration_sec": 3.0,
+        "s_per_tick": 0.0,
+        "dpm": 0.40316751882912416,
+        "dps_effective": 7.8631962892205065,
+        "structural_signature": "src_std->elem_fire|elem_water->shp_area@2->prc_split@1->imp_blast@2[dialect_harmony|auto_lock]",
+        "radicals": [
+          "rad_core",
+          "rad_apex_up",
+          "rad_wave_down",
+          "rad_field",
+          "rad_fork",
+          "rad_burst_tip"
+        ],
+        "source_symbol": "src_std",
+        "source_element": null,
+        "source_conversion_loss": 0.0,
+        "source_synergy_active": false,
+        "loop_pulses": 1,
+        "loop_total_mult": 1.0,
+        "beam_line_falloff_mults": [],
+        "shield_duration_sec": 0.0,
+        "barrier_value": 0.0,
+        "retaliate_damage": 0.0,
+        "trap_arm_time_sec": 0.0,
+        "trap_duration_sec": 0.0,
+        "max_active_traps": 0
+      }
+    },
+    {
+      "id": "partA_11_instab_tier3_critical",
+      "description": "Instability Tier 3 (INSTAB_CRITICAL, +12% loss, -12% acc, 15% backlash)",
+      "input": {
+        "circle": {
+          "schema_version": "1.0.0",
+          "circle_id": null,
+          "source": {
+            "symbol": "src_std",
+            "mana_in": 40.0,
+            "source_element": null
+          },
+          "elements": [
+            "elem_fire",
+            "elem_water"
+          ],
+          "shape": {
+            "symbol": "shp_area",
+            "level": 3
+          },
+          "processing": [
+            {
+              "symbol": "prc_split",
+              "level": 2
+            }
+          ],
+          "impact": {
+            "symbol": "imp_blast",
+            "level": 3
+          },
+          "targeting_mode": "auto_lock",
+          "dialect_id": "dialect_harmony",
+          "familiarity_rank": 0,
+          "character_level": 4,
+          "character_affinity": null,
+          "available_symbols": null
+        },
+        "target_element": null,
+        "target_armor": 0.0
+      },
+      "expected": {
+        "is_valid": true,
+        "errors": [],
+        "warnings": [
+          "WARN_INTERRUPT_RISK_ABOVE_1_75S",
+          "WARN_OVERLOAD_U_ABOVE_1_00",
+          "WARN_LOW_MANA_EFFICIENCY",
+          "WARN_AREA_SPLIT_OVERLAP_CAPPED"
+        ],
+        "m_in": 40.0,
+        "m_total": 55.0,
+        "l_total": 0.771,
+        "m_rem": 9.16,
+        "load_g": 19.975000000000005,
+        "mana_rated": 45.0,
+        "mana_charge_time_sec": 0.2,
+        "capacity_cp": 13.755,
+        "load_ratio_u": 1.4521992002908035,
+        "r_load_mult": 0.8382406397673572,
+        "instability_tier": 3,
+        "instability_id": "INSTAB_CRITICAL",
+        "instability_visual_state": "fracture_red_arc",
+        "backlash_damage_ratio": 0.15,
+        "backlash_damage": 6.0,
+        "overload_shattered": false,
+        "cast_time_sec": 2.47,
+        "targeting_mode": "auto_lock",
+        "is_interruptible": true,
+        "accuracy_final": 0.871,
+        "stream_count": 2,
+        "split_total_mult": 0.9400000000000001,
+        "s_final_total": 10.385328488077352,
+        "s_per_stream": 5.192664244038676,
+        "dot_ticks": 0,
+        "area_duration_sec": 3.0,
+        "s_per_tick": 0.0,
+        "dpm": 0.18882415432867913,
+        "dps_effective": 3.496743598679243,
+        "structural_signature": "src_std->elem_fire|elem_water->shp_area@3->prc_split@2->imp_blast@3[dialect_harmony|auto_lock]",
+        "radicals": [
+          "rad_core",
+          "rad_apex_up",
+          "rad_wave_down",
+          "rad_field",
+          "rad_fork",
+          "rad_burst_tip"
+        ],
+        "source_symbol": "src_std",
+        "source_element": null,
+        "source_conversion_loss": 0.0,
+        "source_synergy_active": false,
+        "loop_pulses": 1,
+        "loop_total_mult": 1.0,
+        "beam_line_falloff_mults": [],
+        "shield_duration_sec": 0.0,
+        "barrier_value": 0.0,
+        "retaliate_damage": 0.0,
+        "trap_arm_time_sec": 0.0,
+        "trap_duration_sec": 0.0,
+        "max_active_traps": 0
+      }
+    },
+    {
+      "id": "partA_12_overload_shatter",
+      "description": "Overload Shatter (U > 1.50 -> ERR_CRITICAL_OVERLOAD_SHATTER, s_final=0)",
+      "input": {
+        "circle": {
+          "schema_version": "1.0.0",
+          "circle_id": null,
+          "source": {
+            "symbol": "src_std",
+            "mana_in": 46.0,
+            "source_element": null
+          },
+          "elements": [
+            "elem_fire",
+            "elem_water"
+          ],
+          "shape": {
+            "symbol": "shp_area",
+            "level": 3
+          },
+          "processing": [
+            {
+              "symbol": "prc_split",
+              "level": 3
+            }
+          ],
+          "impact": {
+            "symbol": "imp_blast",
+            "level": 3
+          },
+          "targeting_mode": "auto_lock",
+          "dialect_id": "dialect_harmony",
+          "familiarity_rank": 0,
+          "character_level": 3,
+          "character_affinity": null,
+          "available_symbols": null
+        },
+        "target_element": null,
+        "target_armor": 0.0
+      },
+      "expected": {
+        "is_valid": false,
+        "errors": [
+          {
+            "category": "RESOURCE_LIMIT_ERROR",
+            "code": "ERR_CRITICAL_OVERLOAD_SHATTER",
+            "message": "Load ratio U=1.645 exceeds shatter limit 1.50.",
+            "field": "load_ratio_u"
+          }
+        ],
+        "warnings": [
+          "WARN_INTERRUPT_RISK_ABOVE_1_75S",
+          "WARN_OVERLOAD_U_ABOVE_1_00",
+          "WARN_LOW_MANA_EFFICIENCY",
+          "WARN_AREA_SPLIT_OVERLAP_CAPPED"
+        ],
+        "m_in": 46.0,
+        "m_total": 61.0,
+        "l_total": 0.8,
+        "m_rem": 9.199999999999998,
+        "load_g": 21.421000000000003,
+        "mana_rated": 45.0,
+        "mana_charge_time_sec": 0.26,
+        "capacity_cp": 13.020000000000001,
+        "load_ratio_u": 1.6452380952380954,
+        "r_load_mult": 0.6838095238095236,
+        "instability_tier": 3,
+        "instability_id": "INSTAB_CRITICAL",
+        "instability_visual_state": "fracture_red_arc",
+        "backlash_damage_ratio": 0.15,
+        "backlash_damage": 6.8999999999999995,
+        "overload_shattered": true,
+        "cast_time_sec": 2.705,
+        "targeting_mode": "auto_lock",
+        "is_interruptible": true,
+        "accuracy_final": 0.8909999999999999,
+        "stream_count": 2,
+        "split_total_mult": 0.9550000000000001,
+        "s_final_total": 0.0,
+        "s_per_stream": 0.0,
+        "dot_ticks": 0,
+        "area_duration_sec": 3.0,
+        "s_per_tick": 0.0,
+        "dpm": 0.0,
+        "dps_effective": 0.0,
+        "structural_signature": "src_std->elem_fire|elem_water->shp_area@3->prc_split@3->imp_blast@3[dialect_harmony|auto_lock]",
+        "radicals": [
+          "rad_core",
+          "rad_apex_up",
+          "rad_wave_down",
+          "rad_field",
+          "rad_fork",
+          "rad_burst_tip"
+        ],
+        "source_symbol": "src_std",
+        "source_element": null,
+        "source_conversion_loss": 0.0,
+        "source_synergy_active": false,
+        "loop_pulses": 1,
+        "loop_total_mult": 1.0,
+        "beam_line_falloff_mults": [],
+        "shield_duration_sec": 0.0,
+        "barrier_value": 0.0,
+        "retaliate_damage": 0.0,
+        "trap_arm_time_sec": 0.0,
+        "trap_duration_sec": 0.0,
+        "max_active_traps": 0
+      }
+    },
+    {
+      "id": "partB_01_src_pure_single_synergy",
+      "description": "Part B src_pure Water -> Wood single (+0.05 conversion loss)",
+      "input": {
+        "circle": {
+          "schema_version": "1.0.0",
+          "circle_id": null,
+          "source": {
+            "symbol": "src_pure",
+            "mana_in": 40.0,
+            "source_element": "elem_water"
+          },
+          "elements": [
+            "elem_wood"
+          ],
+          "shape": {
+            "symbol": "shp_bolt",
+            "level": 1
+          },
+          "processing": [],
+          "impact": {
+            "symbol": "imp_blast",
+            "level": 1
+          },
+          "targeting_mode": "auto_lock",
+          "dialect_id": "dialect_harmony",
+          "familiarity_rank": 0,
+          "character_level": 3,
+          "character_affinity": null,
+          "available_symbols": null
+        },
+        "target_element": null,
+        "target_armor": 0.0
+      },
+      "expected": {
+        "is_valid": true,
+        "errors": [],
+        "warnings": [],
+        "m_in": 40.0,
+        "m_total": 49.0,
+        "l_total": 0.31,
+        "m_rem": 27.599999999999998,
+        "load_g": 8.15,
+        "mana_rated": 25.0,
+        "mana_charge_time_sec": 0.2,
+        "capacity_cp": 13.020000000000001,
+        "load_ratio_u": 0.6259600614439323,
+        "r_load_mult": 1.1341342988808425,
+        "instability_tier": 0,
+        "instability_id": "INSTAB_STABLE",
+        "instability_visual_state": "steady_glow",
+        "backlash_damage_ratio": 0.0,
+        "backlash_damage": 0.0,
+        "overload_shattered": false,
+        "cast_time_sec": 1.2,
+        "targeting_mode": "auto_lock",
+        "is_interruptible": false,
+        "accuracy_final": 0.85,
+        "stream_count": 1,
+        "split_total_mult": 1.0,
+        "s_final_total": 34.85489575378538,
+        "s_per_stream": 34.85489575378538,
+        "dot_ticks": 0,
+        "area_duration_sec": 0.0,
+        "s_per_tick": 0.0,
+        "dpm": 0.7113244031384771,
+        "dps_effective": 20.50287985516787,
+        "structural_signature": "src_pure:elem_water->elem_wood->shp_bolt@1->none->imp_blast@1[dialect_harmony|auto_lock]",
+        "radicals": [
+          "rad_core",
+          "rad_vein",
+          "rad_vector",
+          "rad_burst_tip",
+          "rad_apex_up"
+        ],
+        "source_symbol": "src_pure",
+        "source_element": "elem_water",
+        "source_conversion_loss": 0.05,
+        "source_synergy_active": false,
+        "loop_pulses": 1,
+        "loop_total_mult": 1.0,
+        "beam_line_falloff_mults": [],
+        "shield_duration_sec": 0.0,
+        "barrier_value": 0.0,
+        "retaliate_damage": 0.0,
+        "trap_arm_time_sec": 0.0,
+        "trap_duration_sec": 0.0,
+        "max_active_traps": 0
+      }
+    },
+    {
+      "id": "partB_02_src_pure_counter_loss",
+      "description": "Part B src_pure Water -> Fire single (+0.35 counter conversion loss)",
+      "input": {
+        "circle": {
+          "schema_version": "1.0.0",
+          "circle_id": null,
+          "source": {
+            "symbol": "src_pure",
+            "mana_in": 40.0,
+            "source_element": "elem_water"
+          },
+          "elements": [
+            "elem_fire"
+          ],
+          "shape": {
+            "symbol": "shp_bolt",
+            "level": 1
+          },
+          "processing": [],
+          "impact": {
+            "symbol": "imp_blast",
+            "level": 1
+          },
+          "targeting_mode": "auto_lock",
+          "dialect_id": "dialect_harmony",
+          "familiarity_rank": 0,
+          "character_level": 3,
+          "character_affinity": null,
+          "available_symbols": null
+        },
+        "target_element": null,
+        "target_armor": 0.0
+      },
+      "expected": {
+        "is_valid": true,
+        "errors": [],
+        "warnings": [
+          "WARN_LOW_MANA_EFFICIENCY"
+        ],
+        "m_in": 40.0,
+        "m_total": 50.0,
+        "l_total": 0.6699999999999999,
+        "m_rem": 13.200000000000003,
+        "load_g": 8.700000000000001,
+        "mana_rated": 25.0,
+        "mana_charge_time_sec": 0.2,
+        "capacity_cp": 13.020000000000001,
+        "load_ratio_u": 0.6682027649769585,
+        "r_load_mult": 1.1431863067807768,
+        "instability_tier": 0,
+        "instability_id": "INSTAB_STABLE",
+        "instability_visual_state": "steady_glow",
+        "backlash_damage_ratio": 0.0,
+        "backlash_damage": 0.0,
+        "overload_shattered": false,
+        "cast_time_sec": 1.1500000000000001,
+        "targeting_mode": "auto_lock",
+        "is_interruptible": false,
+        "accuracy_final": 0.82,
+        "stream_count": 1,
+        "split_total_mult": 1.0,
+        "s_final_total": 19.426942277814355,
+        "s_per_stream": 19.426942277814355,
+        "dot_ticks": 0,
+        "area_duration_sec": 0.0,
+        "s_per_tick": 0.0,
+        "dpm": 0.3885388455562871,
+        "dps_effective": 11.773904410796577,
+        "structural_signature": "src_pure:elem_water->elem_fire->shp_bolt@1->none->imp_blast@1[dialect_harmony|auto_lock]",
+        "radicals": [
+          "rad_core",
+          "rad_apex_up",
+          "rad_vector",
+          "rad_burst_tip"
+        ],
+        "source_symbol": "src_pure",
+        "source_element": "elem_water",
+        "source_conversion_loss": 0.35,
+        "source_synergy_active": false,
+        "loop_pulses": 1,
+        "loop_total_mult": 1.0,
+        "beam_line_falloff_mults": [],
+        "shield_duration_sec": 0.0,
+        "barrier_value": 0.0,
+        "retaliate_damage": 0.0,
+        "trap_arm_time_sec": 0.0,
+        "trap_duration_sec": 0.0,
+        "max_active_traps": 0
+      }
+    },
+    {
+      "id": "partB_03_src_pure_way2_fire_blast_affinity",
+      "description": "Part B src_pure Way 2 Fire+Blast synergy + 0.85x specialist affinity",
+      "input": {
+        "circle": {
+          "schema_version": "1.0.0",
+          "circle_id": null,
+          "source": {
+            "symbol": "src_pure",
+            "mana_in": 40.0,
+            "source_element": "elem_fire"
+          },
+          "elements": [
+            "elem_fire",
+            "elem_earth"
+          ],
+          "shape": {
+            "symbol": "shp_bolt",
+            "level": 1
+          },
+          "processing": [],
+          "impact": {
+            "symbol": "imp_blast",
+            "level": 1
+          },
+          "targeting_mode": "auto_lock",
+          "dialect_id": "dialect_harmony",
+          "familiarity_rank": 0,
+          "character_level": 3,
+          "character_affinity": {
+            "elem_fire": 0.85
+          },
+          "available_symbols": null
+        },
+        "target_element": null,
+        "target_armor": 0.0
+      },
+      "expected": {
+        "is_valid": true,
+        "errors": [],
+        "warnings": [],
+        "m_in": 40.0,
+        "m_total": 45.0,
+        "l_total": 0.31799999999999995,
+        "m_rem": 27.28,
+        "load_g": 9.455,
+        "mana_rated": 25.0,
+        "mana_charge_time_sec": 0.2,
+        "capacity_cp": 13.020000000000001,
+        "load_ratio_u": 0.7261904761904762,
+        "r_load_mult": 1.1543650793650793,
+        "instability_tier": 1,
+        "instability_id": "INSTAB_RESONANT",
+        "instability_visual_state": "bright_pulse",
+        "backlash_damage_ratio": 0.0,
+        "backlash_damage": 0.0,
+        "overload_shattered": false,
+        "cast_time_sec": 1.25,
+        "targeting_mode": "auto_lock",
+        "is_interruptible": false,
+        "accuracy_final": 0.82,
+        "stream_count": 1,
+        "split_total_mult": 1.0,
+        "s_final_total": 41.574522977777775,
+        "s_per_stream": 41.574522977777775,
+        "dot_ticks": 0,
+        "area_duration_sec": 0.0,
+        "s_per_tick": 0.0,
+        "dpm": 0.9238782883950617,
+        "dps_effective": 23.75687027301587,
+        "structural_signature": "src_pure:elem_fire->elem_fire|elem_earth->shp_bolt@1->none->imp_blast@1[dialect_harmony|auto_lock]",
+        "radicals": [
+          "rad_core",
+          "rad_apex_up",
+          "rad_block",
+          "rad_vector",
+          "rad_burst_tip"
+        ],
+        "source_symbol": "src_pure",
+        "source_element": "elem_fire",
+        "source_conversion_loss": 0.0,
+        "source_synergy_active": true,
+        "loop_pulses": 1,
+        "loop_total_mult": 1.0,
+        "beam_line_falloff_mults": [],
+        "shield_duration_sec": 0.0,
+        "barrier_value": 0.0,
+        "retaliate_damage": 0.0,
+        "trap_arm_time_sec": 0.0,
+        "trap_duration_sec": 0.0,
+        "max_active_traps": 0
+      }
+    },
+    {
+      "id": "partB_04_src_pure_way2_earth_pierce_armor40",
+      "description": "Part B src_pure Way 2 Earth+Pierce (+0.08 armor pen) vs 40% armor",
+      "input": {
+        "circle": {
+          "schema_version": "1.0.0",
+          "circle_id": null,
+          "source": {
+            "symbol": "src_pure",
+            "mana_in": 40.0,
+            "source_element": "elem_earth"
+          },
+          "elements": [
+            "elem_earth",
+            "elem_fire"
+          ],
+          "shape": {
+            "symbol": "shp_bolt",
+            "level": 1
+          },
+          "processing": [],
+          "impact": {
+            "symbol": "imp_pierce",
+            "level": 1
+          },
+          "targeting_mode": "auto_lock",
+          "dialect_id": "dialect_harmony",
+          "familiarity_rank": 0,
+          "character_level": 3,
+          "character_affinity": null,
+          "available_symbols": null
+        },
+        "target_element": null,
+        "target_armor": 0.4
+      },
+      "expected": {
+        "is_valid": true,
+        "errors": [],
+        "warnings": [],
+        "m_in": 40.0,
+        "m_total": 50.0,
+        "l_total": 0.272,
+        "m_rem": 29.119999999999997,
+        "load_g": 8.795,
+        "mana_rated": 25.0,
+        "mana_charge_time_sec": 0.2,
+        "capacity_cp": 13.020000000000001,
+        "load_ratio_u": 0.6754992319508448,
+        "r_load_mult": 1.144749835418038,
+        "instability_tier": 0,
+        "instability_id": "INSTAB_STABLE",
+        "instability_visual_state": "steady_glow",
+        "backlash_damage_ratio": 0.0,
+        "backlash_damage": 0.0,
+        "overload_shattered": false,
+        "cast_time_sec": 0.9000000000000001,
+        "targeting_mode": "auto_lock",
+        "is_interruptible": false,
+        "accuracy_final": 0.86,
+        "stream_count": 1,
+        "split_total_mult": 1.0,
+        "s_final_total": 31.723082372129028,
+        "s_per_stream": 31.723082372129028,
+        "dot_ticks": 0,
+        "area_duration_sec": 0.0,
+        "s_per_tick": 0.0,
+        "dpm": 0.6344616474425806,
+        "dps_effective": 22.659344551520732,
+        "structural_signature": "src_pure:elem_earth->elem_earth|elem_fire->shp_bolt@1->none->imp_pierce@1[dialect_harmony|auto_lock]",
+        "radicals": [
+          "rad_core",
+          "rad_block",
+          "rad_apex_up",
+          "rad_vector",
+          "rad_burst_tip"
+        ],
+        "source_symbol": "src_pure",
+        "source_element": "elem_earth",
+        "source_conversion_loss": 0.0,
+        "source_synergy_active": true,
+        "loop_pulses": 1,
+        "loop_total_mult": 1.0,
+        "beam_line_falloff_mults": [],
+        "shield_duration_sec": 0.0,
+        "barrier_value": 0.0,
+        "retaliate_damage": 0.0,
+        "trap_arm_time_sec": 0.0,
+        "trap_duration_sec": 0.0,
+        "max_active_traps": 0
+      }
+    },
+    {
+      "id": "partB_05_shp_beam_instant_line",
+      "description": "Part B shp_beam instant line with falloff [1.0, 0.75, 0.55]",
+      "input": {
+        "circle": {
+          "schema_version": "1.0.0",
+          "circle_id": null,
+          "source": {
+            "symbol": "src_std",
+            "mana_in": 30.0,
+            "source_element": null
+          },
+          "elements": [
+            "elem_water"
+          ],
+          "shape": {
+            "symbol": "shp_beam",
+            "level": 2
+          },
+          "processing": [],
+          "impact": {
+            "symbol": "imp_pierce",
+            "level": 1
+          },
+          "targeting_mode": "auto_lock",
+          "dialect_id": "dialect_harmony",
+          "familiarity_rank": 0,
+          "character_level": 3,
+          "character_affinity": null,
+          "available_symbols": null
+        },
+        "target_element": null,
+        "target_armor": 0.0
+      },
+      "expected": {
+        "is_valid": true,
+        "errors": [],
+        "warnings": [],
+        "m_in": 30.0,
+        "m_total": 38.0,
+        "l_total": 0.27,
+        "m_rem": 21.9,
+        "load_g": 8.1,
+        "mana_rated": 30.0,
+        "mana_charge_time_sec": 0.1,
+        "capacity_cp": 13.020000000000001,
+        "load_ratio_u": 0.6221198156682026,
+        "r_load_mult": 1.1333113890717577,
+        "instability_tier": 0,
+        "instability_id": "INSTAB_STABLE",
+        "instability_visual_state": "steady_glow",
+        "backlash_damage_ratio": 0.0,
+        "backlash_damage": 0.0,
+        "overload_shattered": false,
+        "cast_time_sec": 0.8900000000000001,
+        "targeting_mode": "auto_lock",
+        "is_interruptible": false,
+        "accuracy_final": 1.0,
+        "stream_count": 1,
+        "split_total_mult": 1.0,
+        "s_final_total": 29.783423304805787,
+        "s_per_stream": 29.783423304805787,
+        "dot_ticks": 0,
+        "area_duration_sec": 0.0,
+        "s_per_tick": 0.0,
+        "dpm": 0.7837742974948891,
+        "dps_effective": 21.42692324086747,
+        "structural_signature": "src_std->elem_water->shp_beam@2->none->imp_pierce@1[dialect_harmony|auto_lock]",
+        "radicals": [
+          "rad_core",
+          "rad_wave_down",
+          "rad_vector",
+          "rad_burst_tip"
+        ],
+        "source_symbol": "src_std",
+        "source_element": null,
+        "source_conversion_loss": 0.0,
+        "source_synergy_active": false,
+        "loop_pulses": 1,
+        "loop_total_mult": 1.0,
+        "beam_line_falloff_mults": [
+          1.0,
+          0.75,
+          0.55
+        ],
+        "shield_duration_sec": 0.0,
+        "barrier_value": 0.0,
+        "retaliate_damage": 0.0,
+        "trap_arm_time_sec": 0.0,
+        "trap_duration_sec": 0.0,
+        "max_active_traps": 0
+      }
+    },
+    {
+      "id": "partB_06_shp_shield_70_30_split",
+      "description": "Part B shp_shield 70% barrier + 30% retaliate (DL1 budget)",
+      "input": {
+        "circle": {
+          "schema_version": "1.0.0",
+          "circle_id": null,
+          "source": {
+            "symbol": "src_std",
+            "mana_in": 30.0,
+            "source_element": null
+          },
+          "elements": [
+            "elem_earth"
+          ],
+          "shape": {
+            "symbol": "shp_shield",
+            "level": 1
+          },
+          "processing": [],
+          "impact": {
+            "symbol": "imp_blast",
+            "level": 1
+          },
+          "targeting_mode": "auto_lock",
+          "dialect_id": "dialect_harmony",
+          "familiarity_rank": 0,
+          "character_level": 3,
+          "character_affinity": null,
+          "available_symbols": null
+        },
+        "target_element": null,
+        "target_armor": 0.0
+      },
+      "expected": {
+        "is_valid": true,
+        "errors": [],
+        "warnings": [],
+        "m_in": 30.0,
+        "m_total": 42.0,
+        "l_total": 0.31,
+        "m_rem": 20.7,
+        "load_g": 8.250000000000002,
+        "mana_rated": 25.0,
+        "mana_charge_time_sec": 0.1,
+        "capacity_cp": 13.020000000000001,
+        "load_ratio_u": 0.6336405529953918,
+        "r_load_mult": 1.1357801184990124,
+        "instability_tier": 0,
+        "instability_id": "INSTAB_STABLE",
+        "instability_visual_state": "steady_glow",
+        "backlash_damage_ratio": 0.0,
+        "backlash_damage": 0.0,
+        "overload_shattered": false,
+        "cast_time_sec": 1.1400000000000001,
+        "targeting_mode": "auto_lock",
+        "is_interruptible": false,
+        "accuracy_final": 0.87,
+        "stream_count": 1,
+        "split_total_mult": 1.0,
+        "s_final_total": 29.045055098749174,
+        "s_per_stream": 29.045055098749174,
+        "dot_ticks": 0,
+        "area_duration_sec": 0.0,
+        "s_per_tick": 0.0,
+        "dpm": 0.6915489309225994,
+        "dps_effective": 17.710399450456812,
+        "structural_signature": "src_std->elem_earth->shp_shield@1->none->imp_blast@1[dialect_harmony|auto_lock]",
+        "radicals": [
+          "rad_core",
+          "rad_block",
+          "rad_burst_tip",
+          "rad_apex_up"
+        ],
+        "source_symbol": "src_std",
+        "source_element": null,
+        "source_conversion_loss": 0.0,
+        "source_synergy_active": false,
+        "loop_pulses": 1,
+        "loop_total_mult": 1.0,
+        "beam_line_falloff_mults": [],
+        "shield_duration_sec": 3.5,
+        "barrier_value": 20.33153856912442,
+        "retaliate_damage": 8.713516529624751,
+        "trap_arm_time_sec": 0.0,
+        "trap_duration_sec": 0.0,
+        "max_active_traps": 0
+      }
+    },
+    {
+      "id": "partB_07_prc_split_plus_prc_loop",
+      "description": "Part B prc_split + prc_loop combined obeying M_split * M_loop <= 1.00",
+      "input": {
+        "circle": {
+          "schema_version": "1.0.0",
+          "circle_id": null,
+          "source": {
+            "symbol": "src_std",
+            "mana_in": 30.0,
+            "source_element": null
+          },
+          "elements": [
+            "elem_water"
+          ],
+          "shape": {
+            "symbol": "shp_bolt",
+            "level": 1
+          },
+          "processing": [
+            {
+              "symbol": "prc_split",
+              "level": 2
+            },
+            {
+              "symbol": "prc_loop",
+              "level": 2
+            }
+          ],
+          "impact": {
+            "symbol": "imp_cling",
+            "level": 1
+          },
+          "targeting_mode": "auto_lock",
+          "dialect_id": "dialect_harmony",
+          "familiarity_rank": 0,
+          "character_level": 5,
+          "character_affinity": null,
+          "available_symbols": null
+        },
+        "target_element": null,
+        "target_armor": 0.0
+      },
+      "expected": {
+        "is_valid": true,
+        "errors": [],
+        "warnings": [],
+        "m_in": 30.0,
+        "m_total": 42.0,
+        "l_total": 0.32,
+        "m_rem": 20.4,
+        "load_g": 12.350000000000001,
+        "mana_rated": 25.0,
+        "mana_charge_time_sec": 0.1,
+        "capacity_cp": 14.490000000000002,
+        "load_ratio_u": 0.8523119392684609,
+        "r_load_mult": 1.17538532321141,
+        "instability_tier": 1,
+        "instability_id": "INSTAB_RESONANT",
+        "instability_visual_state": "bright_pulse",
+        "backlash_damage_ratio": 0.0,
+        "backlash_damage": 0.0,
+        "overload_shattered": false,
+        "cast_time_sec": 1.03,
+        "targeting_mode": "auto_lock",
+        "is_interruptible": false,
+        "accuracy_final": 0.9299999999999999,
+        "stream_count": 3,
+        "split_total_mult": 0.96,
+        "s_final_total": 23.879992557714274,
+        "s_per_stream": 7.959997519238091,
+        "dot_ticks": 8,
+        "area_duration_sec": 0.0,
+        "s_per_tick": 2.9849990697142843,
+        "dpm": 0.5685712513741494,
+        "dps_effective": 15.607838273015865,
+        "structural_signature": "src_std->elem_water->shp_bolt@1->prc_loop@2,prc_split@2->imp_cling@1[dialect_harmony|auto_lock]",
+        "radicals": [
+          "rad_core",
+          "rad_wave_down",
+          "rad_vector",
+          "rad_fork",
+          "rad_anchor",
+          "rad_burst_tip",
+          "rad_vein"
+        ],
+        "source_symbol": "src_std",
+        "source_element": null,
+        "source_conversion_loss": 0.0,
+        "source_synergy_active": false,
+        "loop_pulses": 2,
+        "loop_total_mult": 0.97,
+        "beam_line_falloff_mults": [],
+        "shield_duration_sec": 0.0,
+        "barrier_value": 0.0,
+        "retaliate_damage": 0.0,
+        "trap_arm_time_sec": 0.0,
+        "trap_duration_sec": 0.0,
+        "max_active_traps": 0
+      }
+    },
+    {
+      "id": "partB_08_prc_comp_and_imp_trig",
+      "description": "Part B prc_comp + imp_trig Wood trap (10s duration, max 3 traps)",
+      "input": {
+        "circle": {
+          "schema_version": "1.0.0",
+          "circle_id": null,
+          "source": {
+            "symbol": "src_pure",
+            "mana_in": 30.0,
+            "source_element": "elem_wood"
+          },
+          "elements": [
+            "elem_wood",
+            "elem_water"
+          ],
+          "shape": {
+            "symbol": "shp_area",
+            "level": 1
+          },
+          "processing": [
+            {
+              "symbol": "prc_comp",
+              "level": 1
+            },
+            {
+              "symbol": "prc_stab",
+              "level": 1
+            }
+          ],
+          "impact": {
+            "symbol": "imp_trig",
+            "level": 2
+          },
+          "targeting_mode": "auto_lock",
+          "dialect_id": "dialect_harmony",
+          "familiarity_rank": 0,
+          "character_level": 4,
+          "character_affinity": null,
+          "available_symbols": null
+        },
+        "target_element": null,
+        "target_armor": 0.0
+      },
+      "expected": {
+        "is_valid": true,
+        "errors": [],
+        "warnings": [
+          "WARN_INTERRUPT_RISK_ABOVE_1_75S"
+        ],
+        "m_in": 30.0,
+        "m_total": 48.0,
+        "l_total": 0.378,
+        "m_rem": 18.66,
+        "load_g": 12.38,
+        "mana_rated": 45.0,
+        "mana_charge_time_sec": 0.1,
+        "capacity_cp": 16.38,
+        "load_ratio_u": 0.7557997557997559,
+        "r_load_mult": 1.1592999592999593,
+        "instability_tier": 1,
+        "instability_id": "INSTAB_RESONANT",
+        "instability_visual_state": "bright_pulse",
+        "backlash_damage_ratio": 0.0,
+        "backlash_damage": 0.0,
+        "overload_shattered": false,
+        "cast_time_sec": 1.88,
+        "targeting_mode": "auto_lock",
+        "is_interruptible": true,
+        "accuracy_final": 0.994,
+        "stream_count": 1,
+        "split_total_mult": 1.0,
+        "s_final_total": 31.221981408820515,
+        "s_per_stream": 31.221981408820515,
+        "dot_ticks": 0,
+        "area_duration_sec": 4.5,
+        "s_per_tick": 0.0,
+        "dpm": 0.6504579460170941,
+        "dps_effective": 13.118479583538033,
+        "structural_signature": "src_pure:elem_wood->elem_wood|elem_water->shp_area@1->prc_comp@1,prc_stab@1->imp_trig@2[dialect_harmony|auto_lock]",
+        "radicals": [
+          "rad_core",
+          "rad_vein",
+          "rad_wave_down",
+          "rad_field",
+          "rad_anchor",
+          "rad_burst_tip"
+        ],
+        "source_symbol": "src_pure",
+        "source_element": "elem_wood",
+        "source_conversion_loss": 0.0,
+        "source_synergy_active": true,
+        "loop_pulses": 1,
+        "loop_total_mult": 1.0,
+        "beam_line_falloff_mults": [],
+        "shield_duration_sec": 0.0,
+        "barrier_value": 0.0,
+        "retaliate_damage": 0.0,
+        "trap_arm_time_sec": 0.5,
+        "trap_duration_sec": 10.0,
+        "max_active_traps": 3
+      }
+    },
+    {
+      "id": "err_01_incompatible_split_comp",
+      "description": "TYPE_COMPATIBILITY_ERROR: prc_split incompatible with prc_comp",
+      "input": {
+        "circle": {
+          "schema_version": "1.0.0",
+          "circle_id": null,
+          "source": {
+            "symbol": "src_std",
+            "mana_in": 30.0,
+            "source_element": null
+          },
+          "elements": [
+            "elem_fire"
+          ],
+          "shape": {
+            "symbol": "shp_bolt",
+            "level": 1
+          },
+          "processing": [
+            {
+              "symbol": "prc_split",
+              "level": 1
+            },
+            {
+              "symbol": "prc_comp",
+              "level": 1
+            }
+          ],
+          "impact": {
+            "symbol": "imp_blast",
+            "level": 1
+          },
+          "targeting_mode": "auto_lock",
+          "dialect_id": "dialect_harmony",
+          "familiarity_rank": 0,
+          "character_level": 3,
+          "character_affinity": null,
+          "available_symbols": null
+        },
+        "target_element": null,
+        "target_armor": 0.0
+      },
+      "expected": {
+        "is_valid": false,
+        "errors": [
+          {
+            "category": "TYPE_COMPATIBILITY_ERROR",
+            "code": "ERR_INCOMPATIBLE_SYMBOLS",
+            "message": "Symbols 'prc_comp' and 'prc_split' are incompatible.",
+            "field": "symbols"
+          }
+        ],
+        "warnings": [],
+        "m_in": null,
+        "m_total": null,
+        "l_total": null,
+        "m_rem": null,
+        "load_g": null,
+        "mana_rated": null,
+        "mana_charge_time_sec": null,
+        "capacity_cp": null,
+        "load_ratio_u": null,
+        "r_load_mult": null,
+        "instability_tier": null,
+        "instability_id": null,
+        "instability_visual_state": null,
+        "backlash_damage_ratio": null,
+        "backlash_damage": null,
+        "overload_shattered": null,
+        "cast_time_sec": null,
+        "targeting_mode": null,
+        "is_interruptible": null,
+        "accuracy_final": null,
+        "stream_count": null,
+        "split_total_mult": null,
+        "s_final_total": null,
+        "s_per_stream": null,
+        "dot_ticks": null,
+        "area_duration_sec": null,
+        "s_per_tick": null,
+        "dpm": null,
+        "dps_effective": null,
+        "structural_signature": null,
+        "radicals": []
+      }
+    },
+    {
+      "id": "err_02_missing_required_tier",
+      "description": "SYNTAX_ERROR: missing tier-3 shape",
+      "input": {
+        "circle": {
+          "schema_version": "1.0.0",
+          "circle_id": null,
+          "source": {
+            "symbol": "src_std",
+            "mana_in": 20.0,
+            "source_element": null
+          },
+          "elements": [
+            "elem_fire"
+          ],
+          "processing": [],
+          "impact": {
+            "symbol": "imp_blast",
+            "level": 1
+          },
+          "targeting_mode": "auto_lock",
+          "dialect_id": "dialect_harmony",
+          "familiarity_rank": 0,
+          "character_level": 3,
+          "character_affinity": null,
+          "available_symbols": null
+        },
+        "target_element": null,
+        "target_armor": 0.0
+      },
+      "expected": {
+        "is_valid": false,
+        "errors": [
+          {
+            "category": "SYNTAX_ERROR",
+            "code": "ERR_MISSING_REQUIRED_TIER",
+            "message": "Tier 3 (shape) is required.",
+            "field": "shape"
+          }
+        ],
+        "warnings": [],
+        "m_in": null,
+        "m_total": null,
+        "l_total": null,
+        "m_rem": null,
+        "load_g": null,
+        "mana_rated": null,
+        "mana_charge_time_sec": null,
+        "capacity_cp": null,
+        "load_ratio_u": null,
+        "r_load_mult": null,
+        "instability_tier": null,
+        "instability_id": null,
+        "instability_visual_state": null,
+        "backlash_damage_ratio": null,
+        "backlash_damage": null,
+        "overload_shattered": null,
+        "cast_time_sec": null,
+        "targeting_mode": null,
+        "is_interruptible": null,
+        "accuracy_final": null,
+        "stream_count": null,
+        "split_total_mult": null,
+        "s_final_total": null,
+        "s_per_stream": null,
+        "dot_ticks": null,
+        "area_duration_sec": null,
+        "s_per_tick": null,
+        "dpm": null,
+        "dps_effective": null,
+        "structural_signature": null,
+        "radicals": []
+      }
+    },
+    {
+      "id": "err_03_duplicate_blend_element",
+      "description": "TYPE_COMPATIBILITY_ERROR: duplicate element in tier-2 blend",
+      "input": {
+        "circle": {
+          "schema_version": "1.0.0",
+          "circle_id": null,
+          "source": {
+            "symbol": "src_std",
+            "mana_in": 20.0,
+            "source_element": null
+          },
+          "elements": [
+            "elem_fire",
+            "elem_fire"
+          ],
+          "shape": {
+            "symbol": "shp_bolt",
+            "level": 1
+          },
+          "processing": [],
+          "impact": {
+            "symbol": "imp_blast",
+            "level": 1
+          },
+          "targeting_mode": "auto_lock",
+          "dialect_id": "dialect_harmony",
+          "familiarity_rank": 0,
+          "character_level": 3,
+          "character_affinity": null,
+          "available_symbols": null
+        },
+        "target_element": null,
+        "target_armor": 0.0
+      },
+      "expected": {
+        "is_valid": false,
+        "errors": [
+          {
+            "category": "TYPE_COMPATIBILITY_ERROR",
+            "code": "ERR_DUPLICATE_BLEND_ELEMENT",
+            "message": "Duplicate element in tier-2 blend: ['elem_fire', 'elem_fire'].",
+            "field": "elements"
+          }
+        ],
+        "warnings": [],
+        "m_in": null,
+        "m_total": null,
+        "l_total": null,
+        "m_rem": null,
+        "load_g": null,
+        "mana_rated": null,
+        "mana_charge_time_sec": null,
+        "capacity_cp": null,
+        "load_ratio_u": null,
+        "r_load_mult": null,
+        "instability_tier": null,
+        "instability_id": null,
+        "instability_visual_state": null,
+        "backlash_damage_ratio": null,
+        "backlash_damage": null,
+        "overload_shattered": null,
+        "cast_time_sec": null,
+        "targeting_mode": null,
+        "is_interruptible": null,
+        "accuracy_final": null,
+        "stream_count": null,
+        "split_total_mult": null,
+        "s_final_total": null,
+        "s_per_stream": null,
+        "dot_ticks": null,
+        "area_duration_sec": null,
+        "s_per_tick": null,
+        "dpm": null,
+        "dps_effective": null,
+        "structural_signature": null,
+        "radicals": []
+      }
+    },
+    {
+      "id": "err_04_symbol_not_unlocked",
+      "description": "RESOURCE_LIMIT_ERROR: roguelike available_symbols blocks locked symbol",
+      "input": {
+        "circle": {
+          "schema_version": "1.0.0",
+          "circle_id": null,
+          "source": {
+            "symbol": "src_std",
+            "mana_in": 20.0,
+            "source_element": null
+          },
+          "elements": [
+            "elem_fire"
+          ],
+          "shape": {
+            "symbol": "shp_beam",
+            "level": 1
+          },
+          "processing": [],
+          "impact": {
+            "symbol": "imp_blast",
+            "level": 1
+          },
+          "targeting_mode": "auto_lock",
+          "dialect_id": "dialect_harmony",
+          "familiarity_rank": 0,
+          "character_level": 3,
+          "character_affinity": null,
+          "available_symbols": [
+            "src_std",
+            "elem_fire",
+            "shp_bolt",
+            "imp_blast"
+          ]
+        },
+        "target_element": null,
+        "target_armor": 0.0
+      },
+      "expected": {
+        "is_valid": false,
+        "errors": [
+          {
+            "category": "RESOURCE_LIMIT_ERROR",
+            "code": "ERR_SYMBOL_NOT_UNLOCKED",
+            "message": "Symbol 'shp_beam' is not in available_symbols for this run.",
+            "field": "available_symbols"
+          }
+        ],
+        "warnings": [],
+        "m_in": null,
+        "m_total": null,
+        "l_total": null,
+        "m_rem": null,
+        "load_g": null,
+        "mana_rated": null,
+        "mana_charge_time_sec": null,
+        "capacity_cp": null,
+        "load_ratio_u": null,
+        "r_load_mult": null,
+        "instability_tier": null,
+        "instability_id": null,
+        "instability_visual_state": null,
+        "backlash_damage_ratio": null,
+        "backlash_damage": null,
+        "overload_shattered": null,
+        "cast_time_sec": null,
+        "targeting_mode": null,
+        "is_interruptible": null,
+        "accuracy_final": null,
+        "stream_count": null,
+        "split_total_mult": null,
+        "s_final_total": null,
+        "s_per_stream": null,
+        "dot_ticks": null,
+        "area_duration_sec": null,
+        "s_per_tick": null,
+        "dpm": null,
+        "dps_effective": null,
+        "structural_signature": null,
+        "radicals": []
+      }
+    }
+  ]
+}

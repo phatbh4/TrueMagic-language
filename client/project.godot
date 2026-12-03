@@ -1,0 +1,19 @@
+﻿; Engine configuration file.
+config_version=5
+
+[application]
+
+config/name="Arcane Language"
+config/description="Standalone Magic Circle Language (DSL 3.2.0-partB + 5-Tier Glyph Renderer & Shader)"
+config/features=PackedStringArray("4.7", "Mobile")
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[rendering]
+
+renderer/rendering_method="mobile"

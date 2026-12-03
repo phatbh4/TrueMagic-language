@@ -1,0 +1,146 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://arcane-pipe.local/schemas/circle_model.v1.schema.json",
+  "title": "Arcane Pipe CircleModel (Visual Ring Composition v1.0.0)",
+  "description": "Structured data model for a 5-tier concentric magic circle (DSL 3.1.1-partA) with forward-compatible extension fields for source element, character affinity, roguelike symbol inventory, and deck/slot familiarity.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "source",
+    "elements",
+    "shape",
+    "processing",
+    "impact"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "circle_id": {
+      "type": ["string", "null"],
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["symbol", "mana_in"],
+      "properties": {
+        "symbol": {
+          "type": "string",
+          "enum": ["src_std", "src_pure"]
+        },
+        "mana_in": {
+          "type": "number",
+          "minimum": 10,
+          "maximum": 100
+        },
+        "source_element": {
+          "type": ["string", "null"],
+          "enum": ["elem_fire", "elem_water", "elem_wood", "elem_earth", null]
+        }
+      }
+    },
+    "elements": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 2,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": ["elem_fire", "elem_water", "elem_wood", "elem_earth"]
+      }
+    },
+    "shape": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["symbol", "level"],
+      "properties": {
+        "symbol": {
+          "type": "string",
+          "enum": ["shp_bolt", "shp_area", "shp_beam", "shp_shield"]
+        },
+        "level": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3
+        }
+      }
+    },
+    "processing": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["symbol", "level"],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "enum": ["prc_split", "prc_stab", "prc_loop", "prc_comp"]
+          },
+          "level": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 3
+          }
+        }
+      }
+    },
+    "impact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["symbol", "level"],
+      "properties": {
+        "symbol": {
+          "type": "string",
+          "enum": ["imp_blast", "imp_pierce", "imp_cling", "imp_trig"]
+        },
+        "level": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3
+        }
+      }
+    },
+    "targeting_mode": {
+      "type": "string",
+      "enum": ["auto_lock", "manual_aim"]
+    },
+    "dialect_id": {
+      "type": "string",
+      "enum": ["dialect_swift", "dialect_ritual", "dialect_harmony"]
+    },
+    "familiarity_rank": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 5
+    },
+    "character_level": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10
+    },
+    "character_affinity": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "elem_fire": { "type": "number", "exclusiveMinimum": 0 },
+        "elem_water": { "type": "number", "exclusiveMinimum": 0 },
+        "elem_wood": { "type": "number", "exclusiveMinimum": 0 },
+        "elem_earth": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "available_symbols": {
+      "type": ["array", "null"],
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}

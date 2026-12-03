@@ -1,0 +1,873 @@
+{
+  "meta": {
+    "content_version": "1.0.0",
+    "dsl_version": "3.2.0-partB",
+    "run_structure": "room_by_room_3x5",
+    "combat_mode": "realtime_2d_topdown_bullet_time_aim",
+    "consumed_by": [
+      "simulator",
+      "godot_runtime",
+      "ui_composer"
+    ]
+  },
+  "characters": [
+    {
+      "id": "char_harmony_scholar",
+      "display_name": "Aurelia — Học Giả Hài Hòa",
+      "archetype": "balanced_generalist",
+      "recommended_for_beginners": true,
+      "base_hp": 100,
+      "base_mana_pool": 100,
+      "mana_regen_per_sec": 12.0,
+      "starting_deck_slots": 2,
+      "max_deck_slots": 4,
+      "starting_dialect": "dialect_harmony",
+      "character_affinity": {
+        "elem_fire": 0.97,
+        "elem_water": 0.97,
+        "elem_wood": 0.97,
+        "elem_earth": 0.97
+      },
+      "starting_symbols": [
+        "src_std",
+        "elem_fire",
+        "elem_water",
+        "shp_bolt",
+        "imp_blast"
+      ],
+      "starting_blueprint_id": "bp_safe_fire_bolt",
+      "emblem_passive": {
+        "id": "passive_scholar_insight",
+        "name": "Nhãn Quan Học Giả",
+        "upside": "+1 lựa chọn khi chọn thưởng sau phòng (4 thay vì 3).",
+        "downside": "Không có hệ chuyên sâu 0.85x (mọi hệ đồng đều 0.97x).",
+        "extra_reward_choices": 1
+      },
+      "signature_ult": {
+        "id": "ult_harmonic_reset",
+        "name": "Hòa Điệu Tức Thời",
+        "cooldown_sec": 18.0,
+        "mana_cost": 20.0,
+        "effect": "restore_mana_35_and_clear_lockout"
+      }
+    },
+    {
+      "id": "char_pyro_geo",
+      "display_name": "Ignis — Hỏa-Thổ Học Đồ",
+      "archetype": "burst_and_armor_breaker",
+      "recommended_for_beginners": false,
+      "base_hp": 105,
+      "base_mana_pool": 95,
+      "mana_regen_per_sec": 11.5,
+      "starting_deck_slots": 2,
+      "max_deck_slots": 4,
+      "starting_dialect": "dialect_ritual",
+      "character_affinity": {
+        "elem_fire": 0.85,
+        "elem_earth": 0.9,
+        "elem_wood": 1.05,
+        "elem_water": 1.15
+      },
+      "starting_symbols": [
+        "src_std",
+        "elem_fire",
+        "elem_earth",
+        "shp_bolt",
+        "imp_blast",
+        "imp_pierce"
+      ],
+      "starting_blueprint_id": "bp_armor_breaker",
+      "emblem_passive": {
+        "id": "passive_volatile_core",
+        "name": "Lõi Quá Áp",
+        "upside": "Phóng phép quá tải (U > 1.0) tỏa sóng xung kích +12% sát thương quanh bản thân.",
+        "downside": "Tăng +25% sát thương phản chấn khi quá tải và yếu hệ Thủy (1.15x).",
+        "overload_shockwave_ratio": 0.12,
+        "backlash_mult": 1.25
+      },
+      "signature_ult": {
+        "id": "ult_pressure_surge",
+        "name": "Xả Áp Cưỡng Bức",
+        "cooldown_sec": 20.0,
+        "mana_cost": 25.0,
+        "effect": "temp_cp_plus_2_5_for_4s"
+      }
+    },
+    {
+      "id": "char_hydro_flora",
+      "display_name": "Rivu — Thủy-Mộc Hành Giả",
+      "archetype": "mobile_dot_and_control",
+      "recommended_for_beginners": false,
+      "base_hp": 95,
+      "base_mana_pool": 105,
+      "mana_regen_per_sec": 13.0,
+      "starting_deck_slots": 2,
+      "max_deck_slots": 4,
+      "starting_dialect": "dialect_swift",
+      "character_affinity": {
+        "elem_water": 0.85,
+        "elem_wood": 0.9,
+        "elem_earth": 1.05,
+        "elem_fire": 1.15
+      },
+      "starting_symbols": [
+        "src_std",
+        "elem_water",
+        "elem_wood",
+        "shp_bolt",
+        "imp_cling"
+      ],
+      "starting_blueprint_id": "bp_safe_water_dot",
+      "emblem_passive": {
+        "id": "passive_flowing_step",
+        "name": "Lưu Thủy Bộ",
+        "upside": "+15% tốc độ di chuyển và giảm 10% thời gian niệm phép.",
+        "downside": "Máu tối đa thấp hơn (95 HP) và yếu hệ Hỏa (1.15x).",
+        "move_speed_mult": 1.15,
+        "cast_time_mult": 0.9
+      },
+      "signature_ult": {
+        "id": "ult_tidal_dash",
+        "name": "Lướt Sóng Lưu Chuyển",
+        "cooldown_sec": 16.0,
+        "mana_cost": 20.0,
+        "effect": "dash_without_cancelling_cast"
+      }
+    }
+  ],
+  "starter_blueprints": [
+    {
+      "id": "bp_safe_fire_bolt",
+      "display_name": "Hỏa Đạn Nhanh (Cơ bản)",
+      "unlock_stage": "stage_1_basics",
+      "lesson": "Vòng 4 tầng cơ bản, niệm dưới 1.75s an toàn trước đòn đánh thường.",
+      "circle": {
+        "schema_version": "1.0.0",
+        "circle_id": "bp_safe_fire_bolt",
+        "source": {
+          "symbol": "src_std",
+          "mana_in": 20.0,
+          "source_element": null
+        },
+        "elements": [
+          "elem_fire"
+        ],
+        "shape": {
+          "symbol": "shp_bolt",
+          "level": 1
+        },
+        "processing": [],
+        "impact": {
+          "symbol": "imp_blast",
+          "level": 1
+        },
+        "targeting_mode": "auto_lock",
+        "dialect_id": "dialect_harmony",
+        "familiarity_rank": 0,
+        "character_level": 1
+      }
+    },
+    {
+      "id": "bp_safe_water_dot",
+      "display_name": "Thủy Bám Cơ Động (DoT)",
+      "unlock_stage": "stage_1_basics",
+      "lesson": "Niệm cực nhanh, vừa chạy né vừa xả sát thương theo tick và làm chậm.",
+      "circle": {
+        "schema_version": "1.0.0",
+        "circle_id": "bp_safe_water_dot",
+        "source": {
+          "symbol": "src_std",
+          "mana_in": 20.0,
+          "source_element": null
+        },
+        "elements": [
+          "elem_water"
+        ],
+        "shape": {
+          "symbol": "shp_bolt",
+          "level": 1
+        },
+        "processing": [],
+        "impact": {
+          "symbol": "imp_cling",
+          "level": 1
+        },
+        "targeting_mode": "auto_lock",
+        "dialect_id": "dialect_swift",
+        "familiarity_rank": 0,
+        "character_level": 1
+      }
+    },
+    {
+      "id": "bp_armor_breaker",
+      "display_name": "Thổ Xuyên Phá Giáp",
+      "unlock_stage": "stage_1_basics",
+      "lesson": "Khắc chế quái bọc giáp 40% nhờ Thổ tăng xuyên giáp lên 50%.",
+      "circle": {
+        "schema_version": "1.0.0",
+        "circle_id": "bp_armor_breaker",
+        "source": {
+          "symbol": "src_std",
+          "mana_in": 20.0,
+          "source_element": null
+        },
+        "elements": [
+          "elem_earth"
+        ],
+        "shape": {
+          "symbol": "shp_bolt",
+          "level": 1
+        },
+        "processing": [],
+        "impact": {
+          "symbol": "imp_pierce",
+          "level": 1
+        },
+        "targeting_mode": "auto_lock",
+        "dialect_id": "dialect_harmony",
+        "familiarity_rank": 0,
+        "character_level": 1
+      }
+    },
+    {
+      "id": "bp_synergy_wave",
+      "display_name": "Thủy-Mộc Cộng Hưởng (Nâng cao)",
+      "unlock_stage": "stage_3_blending_and_source",
+      "lesson": "Nguồn Thuần + Hòa trộn tương sinh 70/30 kích hoạt thưởng lai Cách 2.",
+      "circle": {
+        "schema_version": "1.0.0",
+        "circle_id": "bp_synergy_wave",
+        "source": {
+          "symbol": "src_pure",
+          "mana_in": 35.0,
+          "source_element": "elem_water"
+        },
+        "elements": [
+          "elem_water",
+          "elem_wood"
+        ],
+        "shape": {
+          "symbol": "shp_area",
+          "level": 1
+        },
+        "processing": [
+          {
+            "symbol": "prc_split",
+            "level": 1
+          }
+        ],
+        "impact": {
+          "symbol": "imp_cling",
+          "level": 1
+        },
+        "targeting_mode": "auto_lock",
+        "dialect_id": "dialect_harmony",
+        "familiarity_rank": 0,
+        "character_level": 3
+      }
+    }
+  ],
+  "progressive_disclosure": [
+    {
+      "id": "stage_1_basics",
+      "unlock_at": {
+        "chapter": 1,
+        "room": 1
+      },
+      "unlocked_symbols": [
+        "src_std",
+        "elem_fire",
+        "elem_water",
+        "elem_wood",
+        "elem_earth",
+        "shp_bolt",
+        "shp_area",
+        "imp_blast",
+        "imp_pierce",
+        "imp_cling"
+      ],
+      "allow_tier4": false,
+      "allow_blending_70_30": false,
+      "max_refinement_level": 1,
+      "ui_mode": "simplified_bars_only"
+    },
+    {
+      "id": "stage_2_tier4",
+      "unlock_at": {
+        "chapter": 1,
+        "room": 3
+      },
+      "unlocked_symbols": [
+        "prc_split",
+        "prc_stab"
+      ],
+      "allow_tier4": true,
+      "allow_blending_70_30": false,
+      "max_refinement_level": 2,
+      "ui_mode": "bars_plus_load_zones"
+    },
+    {
+      "id": "stage_3_blending_and_source",
+      "unlock_at": {
+        "chapter": 2,
+        "room": 1
+      },
+      "unlocked_symbols": [
+        "src_pure"
+      ],
+      "allow_tier4": true,
+      "allow_blending_70_30": true,
+      "max_refinement_level": 2,
+      "ui_mode": "full_with_advanced_toggle"
+    },
+    {
+      "id": "stage_4_part_b_mastery",
+      "unlock_at": {
+        "chapter": 3,
+        "room": 1
+      },
+      "unlocked_symbols": [
+        "shp_beam",
+        "shp_shield",
+        "prc_loop",
+        "prc_comp",
+        "imp_trig"
+      ],
+      "allow_tier4": true,
+      "allow_blending_70_30": true,
+      "max_refinement_level": 3,
+      "ui_mode": "full_with_advanced_toggle"
+    }
+  ],
+  "enemies": [
+    {
+      "id": "mob_ember_wisp",
+      "display_name": "Tinh Linh Than",
+      "tier": "normal",
+      "chapter": 1,
+      "hp": 34,
+      "armor": 0.0,
+      "element": "elem_fire",
+      "move_speed_mps": 3.2,
+      "interrupt_threat": false,
+      "archetype": "swarmer"
+    },
+    {
+      "id": "mob_pebble_golem",
+      "display_name": "Golem Sỏi",
+      "tier": "normal",
+      "chapter": 1,
+      "hp": 42,
+      "armor": 0.4,
+      "element": "elem_earth",
+      "move_speed_mps": 1.8,
+      "interrupt_threat": false,
+      "archetype": "tanker"
+    },
+    {
+      "id": "mob_dart_stalker",
+      "display_name": "Sát Thủ Gai",
+      "tier": "normal",
+      "chapter": 1,
+      "hp": 30,
+      "armor": 0.0,
+      "element": "elem_wood",
+      "move_speed_mps": 4.2,
+      "interrupt_threat": true,
+      "archetype": "charger"
+    },
+    {
+      "id": "elite_iron_sentinel",
+      "display_name": "Vệ Binh Thiết Giáp",
+      "tier": "elite",
+      "chapter": 1,
+      "hp": 105,
+      "armor": 0.4,
+      "element": "elem_earth",
+      "move_speed_mps": 2.2,
+      "interrupt_threat": true,
+      "archetype": "tanker"
+    },
+    {
+      "id": "boss_ch1_cinder_warden",
+      "display_name": "Ngục Trưởng Tro Tàn",
+      "tier": "boss",
+      "chapter": 1,
+      "hp": 310,
+      "armor": 0.22,
+      "element": "elem_fire",
+      "move_speed_mps": 3.1,
+      "interrupt_threat": true,
+      "archetype": "boss_cinder"
+    },
+    {
+      "id": "mob_tide_archer",
+      "display_name": "Xạ Thủ Triều",
+      "tier": "normal",
+      "chapter": 2,
+      "hp": 68,
+      "armor": 0.1,
+      "element": "elem_water",
+      "move_speed_mps": 3.0,
+      "interrupt_threat": true,
+      "archetype": "spread_shooter"
+    },
+    {
+      "id": "mob_thorn_brute",
+      "display_name": "Khổng Lồ Gai",
+      "tier": "normal",
+      "chapter": 2,
+      "hp": 88,
+      "armor": 0.25,
+      "element": "elem_wood",
+      "move_speed_mps": 2.1,
+      "interrupt_threat": false,
+      "archetype": "swarmer"
+    },
+    {
+      "id": "mob_basalt_shielder",
+      "display_name": "Khiên Bazan",
+      "tier": "normal",
+      "chapter": 2,
+      "hp": 76,
+      "armor": 0.45,
+      "element": "elem_earth",
+      "move_speed_mps": 2.0,
+      "interrupt_threat": false,
+      "archetype": "tanker"
+    },
+    {
+      "id": "elite_steam_weaver",
+      "display_name": "Kẻ Dệt Hơi Nước",
+      "tier": "elite",
+      "chapter": 2,
+      "hp": 195,
+      "armor": 0.2,
+      "element": "elem_water",
+      "move_speed_mps": 3.1,
+      "interrupt_threat": true,
+      "archetype": "spread_shooter"
+    },
+    {
+      "id": "boss_ch2_verdant_colossus",
+      "display_name": "Cự Nhân Cổ Mộc",
+      "tier": "boss",
+      "chapter": 2,
+      "hp": 440,
+      "armor": 0.3,
+      "element": "elem_wood",
+      "move_speed_mps": 2.9,
+      "interrupt_threat": true,
+      "archetype": "boss_verdant"
+    },
+    {
+      "id": "mob_prism_lancer",
+      "display_name": "Thương Thủ Lăng Kính",
+      "tier": "normal",
+      "chapter": 3,
+      "hp": 115,
+      "armor": 0.2,
+      "element": null,
+      "move_speed_mps": 3.8,
+      "interrupt_threat": true,
+      "archetype": "charger"
+    },
+    {
+      "id": "mob_obsidian_knight",
+      "display_name": "Kỵ Sĩ Hắc Diện",
+      "tier": "normal",
+      "chapter": 3,
+      "hp": 135,
+      "armor": 0.45,
+      "element": "elem_earth",
+      "move_speed_mps": 2.4,
+      "interrupt_threat": true,
+      "archetype": "tanker"
+    },
+    {
+      "id": "elite_arcane_disruptor",
+      "display_name": "Kẻ Phá Vòng Pháp",
+      "tier": "elite",
+      "chapter": 3,
+      "hp": 310,
+      "armor": 0.3,
+      "element": "elem_fire",
+      "move_speed_mps": 3.5,
+      "interrupt_threat": true,
+      "archetype": "disruptor"
+    },
+    {
+      "id": "boss_ch3_archon_of_pipes",
+      "display_name": "Chấp Chính Ống Ma Pháp",
+      "tier": "boss",
+      "chapter": 3,
+      "hp": 620,
+      "armor": 0.32,
+      "element": null,
+      "move_speed_mps": 3.5,
+      "interrupt_threat": true,
+      "archetype": "boss_archon"
+    }
+  ],
+  "chapters": [
+    {
+      "chapter": 1,
+      "display_name": "Chương 1 — Hành Lang Tập Sự",
+      "expected_character_level": [
+        1,
+        2
+      ],
+      "rooms": [
+        {
+          "room": 1,
+          "type": "combat",
+          "spawns": [
+            {
+              "enemy_id": "mob_ember_wisp",
+              "count": 4
+            }
+          ],
+          "reward_pool": "pool_ch1_basic",
+          "duration_sec": 28.0,
+          "spawn_interval_sec": 2.5,
+          "max_alive": 11,
+          "kill_quota": 8
+        },
+        {
+          "room": 2,
+          "type": "combat",
+          "spawns": [
+            {
+              "enemy_id": "mob_pebble_golem",
+              "count": 2
+            },
+            {
+              "enemy_id": "mob_dart_stalker",
+              "count": 3
+            },
+            {
+              "enemy_id": "mob_ember_wisp",
+              "count": 2
+            }
+          ],
+          "reward_pool": "pool_ch1_basic",
+          "duration_sec": 32.0,
+          "spawn_interval_sec": 2.2,
+          "max_alive": 14,
+          "kill_quota": 10
+        },
+        {
+          "room": 3,
+          "type": "shop_and_forge",
+          "spawns": [],
+          "reward_pool": "pool_ch1_tier4"
+        },
+        {
+          "room": 4,
+          "type": "elite",
+          "spawns": [
+            {
+              "enemy_id": "elite_iron_sentinel",
+              "count": 1
+            },
+            {
+              "enemy_id": "mob_dart_stalker",
+              "count": 2
+            },
+            {
+              "enemy_id": "mob_tide_archer",
+              "count": 2
+            }
+          ],
+          "reward_pool": "pool_ch1_tier4",
+          "duration_sec": 36.0,
+          "spawn_interval_sec": 2.0,
+          "max_alive": 16,
+          "kill_quota": 12
+        },
+        {
+          "room": 5,
+          "type": "boss",
+          "spawns": [
+            {
+              "enemy_id": "boss_ch1_cinder_warden",
+              "count": 1
+            }
+          ],
+          "reward_pool": "pool_chapter_clear"
+        }
+      ]
+    },
+    {
+      "chapter": 2,
+      "display_name": "Chương 2 — Khu Rừng Giao Thoa",
+      "expected_character_level": [
+        3,
+        4
+      ],
+      "rooms": [
+        {
+          "room": 1,
+          "type": "combat",
+          "spawns": [
+            {
+              "enemy_id": "mob_tide_archer",
+              "count": 3
+            },
+            {
+              "enemy_id": "mob_thorn_brute",
+              "count": 2
+            },
+            {
+              "enemy_id": "elite_arcane_disruptor",
+              "count": 1
+            }
+          ],
+          "reward_pool": "pool_ch2_blend",
+          "duration_sec": 38.0,
+          "spawn_interval_sec": 1.9,
+          "max_alive": 17,
+          "kill_quota": 14
+        },
+        {
+          "room": 2,
+          "type": "combat",
+          "spawns": [
+            {
+              "enemy_id": "mob_basalt_shielder",
+              "count": 2
+            },
+            {
+              "enemy_id": "mob_tide_archer",
+              "count": 3
+            },
+            {
+              "enemy_id": "mob_dart_stalker",
+              "count": 2
+            }
+          ],
+          "reward_pool": "pool_ch2_blend",
+          "duration_sec": 40.0,
+          "spawn_interval_sec": 1.8,
+          "max_alive": 18,
+          "kill_quota": 15
+        },
+        {
+          "room": 3,
+          "type": "shop_and_forge",
+          "spawns": [],
+          "reward_pool": "pool_ch2_blend"
+        },
+        {
+          "room": 4,
+          "type": "elite",
+          "spawns": [
+            {
+              "enemy_id": "elite_steam_weaver",
+              "count": 1
+            },
+            {
+              "enemy_id": "mob_basalt_shielder",
+              "count": 2
+            },
+            {
+              "enemy_id": "mob_thorn_brute",
+              "count": 3
+            }
+          ],
+          "reward_pool": "pool_ch2_blend",
+          "duration_sec": 42.0,
+          "spawn_interval_sec": 1.7,
+          "max_alive": 19,
+          "kill_quota": 16
+        },
+        {
+          "room": 5,
+          "type": "boss",
+          "spawns": [
+            {
+              "enemy_id": "boss_ch2_verdant_colossus",
+              "count": 1
+            }
+          ],
+          "reward_pool": "pool_chapter_clear"
+        }
+      ]
+    },
+    {
+      "chapter": 3,
+      "display_name": "Chương 3 — Tháp Lõi Ma Pháp",
+      "expected_character_level": [
+        5,
+        7
+      ],
+      "rooms": [
+        {
+          "room": 1,
+          "type": "combat",
+          "spawns": [
+            {
+              "enemy_id": "mob_prism_lancer",
+              "count": 3
+            },
+            {
+              "enemy_id": "mob_obsidian_knight",
+              "count": 2
+            },
+            {
+              "enemy_id": "mob_tide_archer",
+              "count": 2
+            }
+          ],
+          "reward_pool": "pool_ch3_part_b",
+          "duration_sec": 44.0,
+          "spawn_interval_sec": 1.6,
+          "max_alive": 20,
+          "kill_quota": 17
+        },
+        {
+          "room": 2,
+          "type": "combat",
+          "spawns": [
+            {
+              "enemy_id": "mob_obsidian_knight",
+              "count": 3
+            },
+            {
+              "enemy_id": "mob_prism_lancer",
+              "count": 3
+            },
+            {
+              "enemy_id": "elite_arcane_disruptor",
+              "count": 1
+            }
+          ],
+          "reward_pool": "pool_ch3_part_b",
+          "duration_sec": 46.0,
+          "spawn_interval_sec": 1.5,
+          "max_alive": 21,
+          "kill_quota": 18
+        },
+        {
+          "room": 3,
+          "type": "shop_and_forge",
+          "spawns": [],
+          "reward_pool": "pool_ch3_part_b"
+        },
+        {
+          "room": 4,
+          "type": "elite",
+          "spawns": [
+            {
+              "enemy_id": "elite_arcane_disruptor",
+              "count": 1
+            },
+            {
+              "enemy_id": "elite_steam_weaver",
+              "count": 1
+            },
+            {
+              "enemy_id": "mob_prism_lancer",
+              "count": 3
+            },
+            {
+              "enemy_id": "mob_obsidian_knight",
+              "count": 2
+            }
+          ],
+          "reward_pool": "pool_ch3_part_b",
+          "duration_sec": 48.0,
+          "spawn_interval_sec": 1.45,
+          "max_alive": 22,
+          "kill_quota": 20
+        },
+        {
+          "room": 5,
+          "type": "boss",
+          "spawns": [
+            {
+              "enemy_id": "boss_ch3_archon_of_pipes",
+              "count": 1
+            }
+          ],
+          "reward_pool": "pool_run_victory"
+        }
+      ]
+    }
+  ],
+  "reward_pools": {
+    "pool_ch1_basic": {
+      "choices_offered": 3,
+      "entries": [
+        "unlock_symbol:shp_area",
+        "unlock_symbol:imp_pierce",
+        "unlock_symbol:imp_cling",
+        "unlock_symbol:elem_wood",
+        "unlock_symbol:elem_earth",
+        "level_up_character"
+      ]
+    },
+    "pool_ch1_tier4": {
+      "choices_offered": 3,
+      "entries": [
+        "unlock_symbol:prc_split",
+        "unlock_symbol:prc_stab",
+        "upgrade_refinement_lv2",
+        "level_up_character",
+        "heal_30_pct"
+      ]
+    },
+    "pool_ch2_blend": {
+      "choices_offered": 3,
+      "entries": [
+        "unlock_symbol:src_pure",
+        "unlock_dialect:dialect_swift",
+        "unlock_dialect:dialect_ritual",
+        "upgrade_refinement_lv2",
+        "level_up_character",
+        "add_deck_slot"
+      ]
+    },
+    "pool_ch3_part_b": {
+      "choices_offered": 3,
+      "entries": [
+        "unlock_symbol:shp_beam",
+        "unlock_symbol:shp_shield",
+        "unlock_symbol:prc_loop",
+        "unlock_symbol:prc_comp",
+        "unlock_symbol:imp_trig",
+        "upgrade_refinement_lv3",
+        "level_up_character"
+      ]
+    },
+    "pool_chapter_clear": {
+      "choices_offered": 3,
+      "entries": [
+        "add_deck_slot",
+        "level_up_character",
+        "heal_50_pct"
+      ]
+    },
+    "pool_run_victory": {
+      "choices_offered": 1,
+      "entries": [
+        "run_clear_trophy"
+      ]
+    }
+  },
+  "shop_config": {
+    "items_per_visit": 3,
+    "base_reroll_cost": 10,
+    "reroll_cost_scale": 1.5,
+    "rarity_bonus_per_reroll": 0.12,
+    "max_rarity_bonus": 0.6,
+    "mana_crystal_restore": 12.0,
+    "shard_drop_by_tier": {
+      "normal": 6,
+      "elite": 18,
+      "boss": 40
+    },
+    "meta_souls_per_room_cleared": 10,
+    "meta_souls_victory_bonus": 50
+  }
+}

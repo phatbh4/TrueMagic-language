@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://arcane-pipe.local/schemas/arcane_pipe_v3.1.0-partA.schema.json",
+  "title": "Arcane Pipe DSL 3.1.0-partA",
+  "description": "Structural validation schema for the read-only Part A DSL specification.",
+  "type": "object",
+  "required": ["meta", "config", "radicals", "symbols", "validation_targets"],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "required": ["dsl_name", "version", "scope", "status", "laws", "deferred_to_part_b", "consumed_by"],
+      "properties": {
+        "dsl_name": {"const": "Arcane Pipe DSL"},
+        "version": {"const": "3.1.0-partA"},
+        "scope": {"type": "string", "minLength": 1},
+        "status": {"type": "string", "minLength": 1},
+        "laws": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+        "deferred_to_part_b": {"type": "array", "items": {"type": "string"}},
+        "consumed_by": {"type": "array", "items": {"type": "string"}, "minItems": 1}
+      },
+      "additionalProperties": true
+    },
+    "config": {
+      "type": "object",
+      "required": [
+        "mana_economy",
+        "power_and_accuracy",
+        "pipeline_rules",
+        "load_capacity_model",
+        "cast_and_interrupt",
+        "element_relations",
+        "element_blending",
+        "area_split_rule",
+        "dot_tick_model",
+        "dialects",
+        "familiarity",
+        "type_system",
+        "error_codes",
+        "dry_run_ui_spec"
+      ],
+      "properties": {
+        "mana_economy": {
+          "type": "object",
+          "required": ["min_mana_in", "max_mana_in", "default_sim_mana_in", "min_loss_rate", "max_loss_rate", "max_loss_reduction", "level_mana_caps"],
+          "properties": {
+            "min_mana_in": {"type": "number", "minimum": 0},
+            "max_mana_in": {"type": "number", "exclusiveMinimum": 0},
+            "default_sim_mana_in": {"type": "number", "minimum": 0},
+            "min_loss_rate": {"type": "number", "minimum": 0, "maximum": 1},
+            "max_loss_rate": {"type": "number", "minimum": 0, "maximum": 1},
+            "max_loss_reduction": {"type": "number", "minimum": 0, "maximum": 1},
+            "level_mana_caps": {"type": "object", "minProperties": 1, "additionalProperties": {"type": "number", "minimum": 0}}
+          },
+          "additionalProperties": true
+        },
+        "power_and_accuracy": {"type": "object"},
+        "pipeline_rules": {"type": "object"},
+        "load_capacity_model": {
+          "type": "object",
+          "required": ["base_capacity_lv1", "capacity_per_character_level", "mana_load_free_threshold", "mana_load_per_point_above_threshold", "min_capacity", "overload_break_ratio", "r_load_curve", "instability_tiers"],
+          "properties": {
+            "base_capacity_lv1": {"type": "number", "exclusiveMinimum": 0},
+            "capacity_per_character_level": {"type": "number", "minimum": 0},
+            "mana_load_free_threshold": {"type": "number", "minimum": 0},
+            "mana_load_per_point_above_threshold": {"type": "number", "minimum": 0},
+            "min_capacity": {"type": "number", "exclusiveMinimum": 0},
+            "overload_break_ratio": {"type": "number", "exclusiveMinimum": 0},
+            "r_load_curve": {"type": "object", "minProperties": 1},
+            "instability_tiers": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["tier", "id", "u_min", "u_max", "extra_loss_rate", "accuracy_penalty", "backlash_damage_ratio"], "properties": {"tier": {"type": "integer", "minimum": 0}, "id": {"type": "string"}, "u_min": {"type": "number", "minimum": 0}, "u_max": {"type": "number", "minimum": 0}, "extra_loss_rate": {"type": "number"}, "accuracy_penalty": {"type": "number"}, "backlash_damage_ratio": {"type": "number", "minimum": 0}}, "additionalProperties": true}}
+          },
+          "additionalProperties": true
+        },
+        "cast_and_interrupt": {"type": "object", "required": ["interrupt_threshold_sec", "safe_below_threshold_immune_light_hit", "interrupt_mana_loss_ratio", "interrupt_lockout_sec"], "properties": {"interrupt_threshold_sec": {"type": "number", "exclusiveMinimum": 0}, "safe_below_threshold_immune_light_hit": {"type": "boolean"}, "interrupt_mana_loss_ratio": {"type": "number", "minimum": 0, "maximum": 1}, "interrupt_lockout_sec": {"type": "number", "minimum": 0}}, "additionalProperties": true},
+        "element_relations": {"type": "object"},
+        "element_blending": {"type": "object", "required": ["enabled", "default_mode", "max_elements", "allow_duplicate_element", "modes", "pair_overheads", "max_blended_k_rel"], "properties": {"enabled": {"type": "boolean"}, "default_mode": {"type": "string"}, "max_elements": {"type": "integer", "minimum": 1}, "allow_duplicate_element": {"type": "boolean"}, "modes": {"type": "object", "minProperties": 1}, "pair_overheads": {"type": "object"}, "max_blended_k_rel": {"type": "number", "exclusiveMinimum": 0}}, "additionalProperties": true},
+        "area_split_rule": {"type": "object"},
+        "dot_tick_model": {"type": "object", "required": ["tick_interval_sec", "first_tick_at_sec", "max_stacks"], "properties": {"tick_interval_sec": {"type": "number", "exclusiveMinimum": 0}, "first_tick_at_sec": {"type": "number", "minimum": 0}, "max_stacks": {"type": "integer", "minimum": 1}}, "additionalProperties": true},
+        "dialects": {"type": "array", "items": {"type": "object", "required": ["id", "cast_time_mult", "capacity_mult", "power_bonus_add", "blend_loss_reduction"], "properties": {"id": {"type": "string"}, "cast_time_mult": {"type": "number", "exclusiveMinimum": 0}, "capacity_mult": {"type": "number", "exclusiveMinimum": 0}, "power_bonus_add": {"type": "number"}, "blend_loss_reduction": {"type": "number", "minimum": 0}}, "additionalProperties": true}},
+        "familiarity": {"type": "object", "required": ["max_rank", "casts_per_rank", "cast_time_reduction_per_rank", "max_cast_time_reduction", "capacity_bonus_per_rank", "max_capacity_bonus"], "properties": {"max_rank": {"type": "integer", "minimum": 0}, "casts_per_rank": {"type": "array", "items": {"type": "integer", "minimum": 0}}, "cast_time_reduction_per_rank": {"type": "number", "minimum": 0}, "max_cast_time_reduction": {"type": "number", "minimum": 0}, "capacity_bonus_per_rank": {"type": "number", "minimum": 0}, "max_capacity_bonus": {"type": "number", "minimum": 0}}, "additionalProperties": true},
+        "type_system": {"type": "object"},
+        "error_codes": {"type": "array", "items": {"type": "object", "required": ["category", "codes"], "properties": {"category": {"type": "string"}, "codes": {"type": "array", "items": {"type": "string"}, "minItems": 1}}, "additionalProperties": true}},
+        "dry_run_ui_spec": {"type": "object", "required": ["required_outputs", "warning_flags"], "properties": {"required_outputs": {"type": "array", "items": {"type": "string"}, "minItems": 1}, "warning_flags": {"type": "array", "items": {"type": "string"}}}, "additionalProperties": true}
+      },
+      "additionalProperties": true
+    },
+    "radicals": {"type": "array", "minItems": 10, "maxItems": 10, "items": {"type": "object", "required": ["id", "name", "geometry", "meaning", "consumed_by"], "properties": {"id": {"type": "string", "pattern": "^rad_[a-z0-9_]+$"}, "name": {"type": "string", "minLength": 1}, "geometry": {"type": "string", "minLength": 1}, "meaning": {"type": "string"}, "consumed_by": {"type": "array", "items": {"type": "string"}}}, "additionalProperties": true}},
+    "symbols": {
+      "type": "array",
+      "minItems": 12,
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "required": ["id", "display_name", "tier", "input_type", "output_type", "mana_cost", "loss_rate", "cast_time", "power_bonus", "accuracy_mod", "load_cost", "capacity_bonus", "radicals", "incompatible_with", "refinement", "element_interactions", "symbol_synergies", "consumed_by"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+          "display_name": {"type": "string", "minLength": 1},
+          "tier": {"type": "integer", "minimum": 1, "maximum": 5},
+          "input_type": {"type": "string", "minLength": 1},
+          "output_type": {"type": "string", "minLength": 1},
+          "mana_cost": {"type": "number", "minimum": 0},
+          "loss_rate": {"type": "number"},
+          "cast_time": {"type": "number", "minimum": 0},
+          "power_bonus": {"type": "number"},
+          "accuracy_mod": {"type": "number"},
+          "load_cost": {"type": "number", "minimum": 0},
+          "capacity_bonus": {"type": "number", "minimum": 0},
+          "radicals": {"type": "array", "items": {"type": "string"}},
+          "incompatible_with": {"type": "array", "items": {"type": "string"}},
+          "refinement": {"oneOf": [{"type": "null"}, {"type": "object", "minProperties": 1, "additionalProperties": {"type": "object", "additionalProperties": {"type": ["number", "boolean"]}}}]},
+          "element_interactions": {"type": "object", "additionalProperties": {"type": "array", "items": {"type": "object", "required": ["type", "target", "value"], "properties": {"type": {"type": "string"}, "target": {"type": "string"}, "value": {"type": ["number", "boolean", "string"]}}, "additionalProperties": true}}},
+          "symbol_synergies": {"type": "object"},
+          "consumed_by": {"type": "array", "items": {"type": "string"}}
+        },
+        "additionalProperties": true
+      }
+    },
+    "validation_targets": {"type": "array", "minItems": 12, "maxItems": 12, "items": {"type": "object", "required": ["id", "name", "metric", "threshold"], "properties": {"id": {"type": "string", "pattern": "^M(1[0-2]|[1-9])$"}, "name": {"type": "string", "minLength": 1}, "metric": {"type": "string", "minLength": 1}, "threshold": {"type": "string", "minLength": 1}}, "additionalProperties": true}}
+  },
+  "additionalProperties": true
+}
