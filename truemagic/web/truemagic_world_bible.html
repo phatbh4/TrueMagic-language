@@ -372,6 +372,9 @@
       </div>
       <div id="itemGrid" class="grid-3" style="margin-bottom:26px;"></div>
 
+      <h3 style="margin:0 0 10px;font-size:1.12rem;">🏛️ 6 Công Trình &amp; Kiến Trúc Tiêu Biểu (Kèm Gợi Ý Màn Chơi Game)</h3>
+      <div id="archGrid" class="grid-2" style="margin-bottom:26px;"></div>
+
       <h3 style="margin:0 0 10px;font-size:1.12rem;">🎲 12 Mồi Cốt Truyện &amp; Ý Tưởng Game Theo Kỷ Nguyên</h3>
       <div class="filter-bar">
         <button class="btn active" data-hookera="all">Tất cả kỷ</button>
@@ -812,6 +815,24 @@
       });
     });
     renderItems();
+
+    const ARCHITECTURES = [
+      { tag: "Thành Astrolia", img: "../C%E1%BA%A5u%20tr%C3%BAc%20th%E1%BA%BF%20gi%E1%BB%9Bi/%C4%90%E1%BB%8Ba%20h%C3%ACnh/kien_truc/01_thap_tinh_ban_phap_vien.svg", name: "1. Tháp Tinh Bàn Pháp Viện", desc: "7 tầng mái xoay đồng tâm bằng đá trắng & đồng thau; sân trệt có rãnh đồng xả mana an toàn; kho tài liệu cấm lót sáp cách nhiễu.", game: "Tutorial Hub (Khóa Xả Mana) · Stealth/Heist (kho cách nhiễu vô hiệu nút Quét)." },
+      { tag: "Vành Đai Công Xưởng", img: "../C%E1%BA%A5u%20tr%C3%BAc%20th%E1%BA%BF%20gi%E1%BB%9Bi/%C4%90%E1%BB%8Ba%20h%C3%ACnh/kien_truc/02_xuong_lo_tu_truong.svg", name: "2. Xưởng Lò Từ Trường (Mag-Lev)", desc: "Mái vòm sắt khổng lồ với lõi treo từ tính 5–7 vòng, 24–40 ghế bơm mana theo ca nối tụ Đá Tụ Năng và cột đo ngưỡng quá tải U.", game: "Management Sim kiểu Frostpunk (cân bằng ca bơm mana vs. Bệnh Khô Hốc) · Boss Arena." },
+      { tag: "Đèo Dãy Núi Trung Tâm", img: "../C%E1%BA%A5u%20tr%C3%BAc%20th%E1%BA%BF%20gi%E1%BB%9Bi/%C4%90%E1%BB%8Ba%20h%C3%ACnh/kien_truc/03_phao_dai_deo_nui.svg", name: "3. Pháo Đài Đèo Núi & Cọc Tiếp Địa", desc: "Thành đá bazan lót sáp cách nhiễu, dựng rừng Cọc Tiếp Địa Hút Xả như cột thu lôi và buồng máy soi tiền giả 'Phiếu Mù Pha'.", game: "Document Sim kiểu Papers, Please (soi hàng lậu & tiền giả) · Tower Defense." },
+      { tag: "Giáp Ranh Dân Cư", img: "../C%E1%BA%A5u%20tr%C3%BAc%20th%E1%BA%BF%20gi%E1%BB%9Bi/%C4%90%E1%BB%8Ba%20h%C3%ACnh/kien_truc/04_thanh_duong_nhip_dieu.svg", name: "4. Thánh Đường Nhịp Điệu", desc: "Quảng trường tròn lộ thiên khảm vòng đồng cộng hưởng âm thanh cho lễ hội mùa màng; hành lang Đông có chẩn xá miễn phí cho thợ bệnh.", game: "RPG Safe Hub (hồi phục, nghe tin đồn đường phố, nhận nhiệm vụ cải cách)." },
+      { tag: "Đầm Lầy Vi Nấm", img: "../C%E1%BA%A5u%20tr%C3%BAc%20th%E1%BA%BF%20gi%E1%BB%9Bi/%C4%90%E1%BB%8Ba%20h%C3%ACnh/kien_truc/05_nha_san_chong_bao_tu.svg", name: "5. Nhà Sàn Chống Bào Tử & Trạm Than", desc: "Dựng cao trên cọc gỗ ngâm nhựa sáp, mái dốc thoát mưa gió mùa, cửa lưới phết nhựa chống bào tử Vi Nấm Rạn Mạch.", game: "Survival / Extraction (quản lý màng lọc bào tử, nhiễu pha cao, Lưu Tinh rã nhanh)." },
+      { tag: "Vùng Rìa & Bến Bãi", img: "../C%E1%BA%A5u%20tr%C3%BAc%20th%E1%BA%BF%20gi%E1%BB%9Bi/%C4%90%E1%BB%8Ba%20h%C3%ACnh/kien_truc/06_pho_vung_ria_ben_bai.svg", name: "6. Phố Ổ Chuột Vùng Rìa & Kho Cảng", desc: "Nhà ống hẹp treo đèn Khắc Tĩnh chập chờn, căng-tin 'Phiếu Xưởng', tiệm thuốc chắp vá, hầm in 'Phiếu Mù Pha' — và sân chung ấm ánh lửa.", game: "Detective / Noir RPG kiểu Disco Elysium (điều tra chợ đen & vận động nghiệp đoàn)." }
+    ];
+    document.getElementById('archGrid').innerHTML = ARCHITECTURES.map(a => `
+      <div class="card">
+        <img src="${a.img}" alt="${a.name}" style="width:100%;height:auto;border-radius:8px;border:1px solid var(--border);margin-bottom:10px;display:block;" loading="lazy" />
+        <span class="era-badge" style="margin-bottom:6px;">${a.tag}</span>
+        <h3 style="font-size:0.98rem;margin-bottom:6px;">${a.name}</h3>
+        <p style="margin:0 0 8px;font-size:0.85rem;color:var(--muted);">${a.desc}</p>
+        <p style="margin:0;font-size:0.82rem;color:var(--accent);"><strong>🎮 Game Indie:</strong> ${a.game}</p>
+      </div>
+    `).join('');
 
     let activeHookEra = 'all';
     const hookGrid = document.getElementById('hookGrid');

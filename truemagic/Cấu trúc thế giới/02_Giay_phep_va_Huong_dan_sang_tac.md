@@ -2,6 +2,8 @@
 
 > **Giấy phép Lore & Thế Giới Quan:** **Creative Commons Attribution 4.0 International (CC BY 4.0)**  
 > Bạn được **toàn quyền sử dụng miễn phí** thế giới quan, bản đồ, dòng thời gian, thuật ngữ và hệ thống ma pháp TrueMagic để viết tiểu thuyết, truyện ngắn, vẽ truyện tranh, làm game indie (kể cả **dự án thương mại**), chỉ cần ghi nguồn ngắn gọn: *"Dựa trên thế giới quan TrueMagic (github.com/phatbh4/TrueMagic-language)"*.
+>
+> **Tinh thần mở hoàn toàn:** Phần đắt giá nhất của dự án là **chuỗi logic của ngôn ngữ ma pháp** — giữ cho mọi phép thuật liên kết chặt chẽ, cân bằng và không rơi vào cảnh *"mỗi phép một kiểu"*. Còn lịch sử, kinh tế, bản đồ hay tôn giáo trong thư mục này chỉ là **khung thế giới quan gợi ý**: bạn hoàn toàn tự do bẻ lái, kể cả đẩy dòng thời gian đi thêm **30.000 năm** rồi cho **Bô Hoàng** xuất hiện, *tay phải đấm Đại Thừa, tay trái túm cổ Chaos God* cũng không thành vấn đề!
 
 ---
 

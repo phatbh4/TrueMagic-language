@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Bản vẽ kỹ thuật Thánh Đường Nhịp Điệu">
+  <defs>
+    <pattern id="g4" width="25" height="25" patternUnits="userSpaceOnUse">
+      <path d="M 25 0 L 0 0 0 25" fill="none" stroke="#1e3a5f" stroke-width="0.6" />
+    </pattern>
+  </defs>
+  <rect width="800" height="450" fill="#0b1426" />
+  <rect width="800" height="450" fill="url(#g4)" />
+  <rect x="16" y="16" width="768" height="418" fill="none" stroke="#38bdf8" stroke-width="1.2" stroke-opacity="0.55" />
+
+  <text x="34" y="46" fill="#f5b942" font-family="sans-serif" font-size="18" font-weight="700">04. THÁNH ĐƯỜNG NHỊP ĐIỆU — MẶT BẰNG ĐỒNG TÂM LỘ THIÊN</text>
+  <text x="34" y="66" fill="#93a4be" font-family="sans-serif" font-size="12">Thánh Điện Đại Tinh Bàn · Không gian mở 4 hướng gió · Chẩn xá từ thiện cho tầng lớp Cp thấp</text>
+
+  <!-- Open Circular Concentric Plaza -->
+  <g transform="translate(310, 242)">
+    <circle r="136" fill="#122138" stroke="#e6edf7" stroke-width="2" />
+    <!-- 4 Open Cardinal Portals -->
+    <rect x="-24" y="-142" width="48" height="14" fill="#0b1426" />
+    <rect x="-24" y="128" width="48" height="14" fill="#0b1426" />
+    <rect x="-142" y="-24" width="14" height="48" fill="#0b1426" />
+    <rect x="128" y="-24" width="14" height="48" fill="#0b1426" />
+
+    <!-- Inlaid Brass Acoustic/Light Resonance Rings -->
+    <circle r="102" fill="none" stroke="#f5b942" stroke-width="2" stroke-dasharray="10 6" />
+    <circle r="68" fill="none" stroke="#f5b942" stroke-width="1.8" />
+    <circle r="34" fill="#1c2f4d" stroke="#38bdf8" stroke-width="2" />
+    <circle r="8" fill="#f5b942" />
+    <text x="0" y="24" text-anchor="middle" fill="#e6edf7" font-family="sans-serif" font-size="12" font-weight="600">Tế Đàn Cộng Đồng</text>
+
+    <!-- Colonnade Pillars -->
+    <g fill="#e6edf7">
+      <circle cx="96" cy="-96" r="5" /><circle cx="-96" cy="-96" r="5" />
+      <circle cx="96" cy="96" r="5" /><circle cx="-96" cy="96" r="5" />
+    </g>
+  </g>
+
+  <!-- East Wing Charity Clinic (Chẩn xá từ thiện) -->
+  <rect x="515" y="165" width="235" height="150" rx="8" fill="#13223b" stroke="#34d399" stroke-width="1.8" />
+  <text x="632" y="196" text-anchor="middle" fill="#34d399" font-family="sans-serif" font-size="13.5" font-weight="700">HÀNH LANG ĐÔNG</text>
+  <text x="632" y="218" text-anchor="middle" fill="#e6edf7" font-family="sans-serif" font-size="12.5">Chẩn Xá Từ Thiện Cải Cách</text>
+  <text x="632" y="244" text-anchor="middle" fill="#93a4be" font-family="sans-serif" font-size="12">• Giường nghỉ miễn phí cho thợ Cp thấp</text>
+  <text x="632" y="266" text-anchor="middle" fill="#93a4be" font-family="sans-serif" font-size="12">• Thảo mộc ổn định nhịp thần kinh</text>
+  <text x="632" y="288" text-anchor="middle" fill="#93a4be" font-family="sans-serif" font-size="12">• Điểm hẹn lễ hội mùa màng hậu chiến</text>
+  <line x1="446" y1="242" x2="515" y2="242" stroke="#34d399" stroke-width="2" stroke-dasharray="5 3" />
+
+  <text x="34" y="420" fill="#93a4be" font-family="monospace" font-size="12">TRUEMAGIC BLUEPRINT // SANCTUARY OF RHYTHM // OPEN ASTROLABE COURTYARD</text>
+</svg>

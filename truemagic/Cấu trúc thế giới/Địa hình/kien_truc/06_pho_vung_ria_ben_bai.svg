@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Bản vẽ kỹ thuật Phố Ổ Chuột Vùng Rìa và Kho Bến Bãi">
+  <defs>
+    <pattern id="g6" width="25" height="25" patternUnits="userSpaceOnUse">
+      <path d="M 25 0 L 0 0 0 25" fill="none" stroke="#1e3a5f" stroke-width="0.6" />
+    </pattern>
+  </defs>
+  <rect width="800" height="450" fill="#0b1426" />
+  <rect width="800" height="450" fill="url(#g6)" />
+  <rect x="16" y="16" width="768" height="418" fill="none" stroke="#38bdf8" stroke-width="1.2" stroke-opacity="0.55" />
+
+  <text x="34" y="46" fill="#f5b942" font-family="sans-serif" font-size="18" font-weight="700">06. PHỐ VÙNG RÌA &amp; KHO BẾN BÃI — ĐỜI SỐNG TẦNG LỚP Cp THẤP</text>
+  <text x="34" y="66" fill="#93a4be" font-family="sans-serif" font-size="12">Tông "Chật vật có ánh sáng" · Nhà ống hẹp · Sân chung ấm đèn · Hầm in "Phiếu Mù Pha"</text>
+
+  <!-- Narrow Multi-Story Tenements (Left & Center) -->
+  <rect x="65" y="155" width="110" height="195" fill="#13223b" stroke="#e6edf7" stroke-width="1.8" />
+  <rect x="175" y="130" width="120" height="220" fill="#182a45" stroke="#e6edf7" stroke-width="1.8" />
+  <!-- Company Scrip Canteen & Apothecary -->
+  <rect x="75" y="295" width="90" height="55" fill="#1e293b" stroke="#f5b942" stroke-width="1.4" />
+  <text x="120" y="326" text-anchor="middle" fill="#f5b942" font-family="sans-serif" font-size="11.5">Phiếu Xưởng</text>
+  <rect x="188" y="295" width="94" height="55" fill="#1e293b" stroke="#f87171" stroke-width="1.4" />
+  <text x="235" y="326" text-anchor="middle" fill="#f87171" font-family="sans-serif" font-size="11.5">Tiệm Thuốc</text>
+
+  <!-- Secret Underground Cult Basement ("Phiếu Mù Pha") -->
+  <rect x="185" y="356" width="105" height="38" fill="#2a1528" stroke="#a78bfa" stroke-width="1.6" stroke-dasharray="4 2" />
+  <text x="237" y="379" text-anchor="middle" fill="#a78bfa" font-family="sans-serif" font-size="11.5">Hầm "Phiếu Mù Pha"</text>
+
+  <!-- Warm Community Courtyard ("Chật vật có ánh sáng") -->
+  <rect x="295" y="295" width="185" height="55" fill="#1c2738" stroke="#34d399" stroke-width="1.6" />
+  <path d="M 295 210 Q 388 238 480 210" fill="none" stroke="#f5b942" stroke-width="1.6" />
+  <circle cx="335" cy="222" r="5" fill="#f5b942" />
+  <circle cx="388" cy="228" r="5" fill="#f5b942" />
+  <circle cx="440" cy="222" r="5" fill="#f5b942" />
+  <text x="388" y="200" text-anchor="middle" fill="#f5b942" font-family="sans-serif" font-size="12">Dây đèn Khắc Tĩnh (hay chớp tắt)</text>
+  <text x="388" y="327" text-anchor="middle" fill="#34d399" font-family="sans-serif" font-size="12" font-weight="600">Sân Chung Ấm Ánh Lửa</text>
+
+  <!-- Port Warehouse & Shallow Bay Canal (Right) -->
+  <rect x="480" y="185" width="160" height="165" fill="#13223b" stroke="#e6edf7" stroke-width="1.8" />
+  <text x="560" y="268" text-anchor="middle" fill="#e6edf7" font-family="sans-serif" font-size="13" font-weight="600">Kho Bến Bãi</text>
+  <text x="560" y="288" text-anchor="middle" fill="#93a4be" font-family="sans-serif" font-size="11.5">Lót sáp chống ẩm</text>
+  <!-- Canal Water -->
+  <rect x="640" y="315" width="126" height="45" fill="#0c4a6e" fill-opacity="0.65" stroke="#38bdf8" stroke-width="1.5" />
+  <text x="703" y="342" text-anchor="middle" fill="#38bdf8" font-family="sans-serif" font-size="12">Kênh Thềm Biển</text>
+
+  <line x1="40" y1="350" x2="640" y2="350" stroke="#93a4be" stroke-width="2" />
+  <text x="34" y="420" fill="#93a4be" font-family="monospace" font-size="12">TRUEMAGIC BLUEPRINT // FRINGE TENEMENTS &amp; DOCKS // LOW-CP DISTRICT</text>
+</svg>

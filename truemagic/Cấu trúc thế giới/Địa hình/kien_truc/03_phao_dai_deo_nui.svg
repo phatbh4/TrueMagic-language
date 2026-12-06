@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Bản vẽ kỹ thuật Pháo Đài Đèo Núi và Hàng Cọc Tiếp Địa">
+  <defs>
+    <pattern id="g3" width="25" height="25" patternUnits="userSpaceOnUse">
+      <path d="M 25 0 L 0 0 0 25" fill="none" stroke="#1e3a5f" stroke-width="0.6" />
+    </pattern>
+  </defs>
+  <rect width="800" height="450" fill="#0b1426" />
+  <rect width="800" height="450" fill="url(#g3)" />
+  <rect x="16" y="16" width="768" height="418" fill="none" stroke="#38bdf8" stroke-width="1.2" stroke-opacity="0.55" />
+
+  <text x="34" y="46" fill="#f5b942" font-family="sans-serif" font-size="18" font-weight="700">03. PHÁO ĐÀI ĐÈO NÚI &amp; HÀNG CỌC TIẾP ĐỊA</text>
+  <text x="34" y="66" fill="#93a4be" font-family="sans-serif" font-size="12">Trạm biên phòng Viện Giám Sát · Đèo Dãy Núi Trung Tâm · Chống Kỵ binh &amp; Soi tiền giả</text>
+
+  <!-- Mountain Cliffs Flanking the Pass -->
+  <polygon points="34,370 34,120 155,210 185,370" fill="#1a2740" stroke="#93a4be" stroke-width="1.5" />
+  <polygon points="766,370 766,115 645,205 615,370" fill="#1a2740" stroke="#93a4be" stroke-width="1.5" />
+
+  <!-- Basalt Fortress Wall + Faraday Wax Lining -->
+  <rect x="175" y="235" width="450" height="135" fill="#13223b" stroke="#e6edf7" stroke-width="2" />
+  <rect x="183" y="243" width="434" height="12" fill="none" stroke="#f5b942" stroke-width="1.6" stroke-dasharray="6 3" />
+  <text x="400" y="253" text-anchor="middle" fill="#f5b942" font-family="sans-serif" font-size="11.5">Lớp lót Sáp Khoáng Cách Nhiễu (Lồng Faraday Ma Pháp)</text>
+
+  <!-- Grounding Rods (Cọc Tiếp Địa Hút Xả) -->
+  <g stroke="#38bdf8" stroke-width="2.4">
+    <line x1="230" y1="235" x2="230" y2="128" />
+    <line x1="340" y1="235" x2="340" y2="112" />
+    <line x1="460" y1="235" x2="460" y2="112" />
+    <line x1="570" y1="235" x2="570" y2="128" />
+  </g>
+  <g fill="#38bdf8">
+    <circle cx="230" cy="126" r="6" />
+    <circle cx="340" cy="110" r="6" />
+    <circle cx="460" cy="110" r="6" />
+    <circle cx="570" cy="126" r="6" />
+  </g>
+  <!-- Grounding Discharge Lines into Bedrock -->
+  <path d="M 230 235 L 230 392 M 570 235 L 570 392" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="4 3" />
+  <text x="400" y="98" text-anchor="middle" fill="#38bdf8" font-family="sans-serif" font-size="12.5" font-weight="600">Hàng Cọc Tiếp Địa Hút Xả (Triệt tiêu vòng địch xuống lòng núi)</text>
+
+  <!-- Inspection Gate & Counterfeit Scanner Room -->
+  <path d="M 355 370 L 355 295 Q 400 268 445 295 L 445 370 Z" fill="#0b1426" stroke="#f5b942" stroke-width="2" />
+  <text x="400" y="330" text-anchor="middle" fill="#e6edf7" font-family="sans-serif" font-size="12" font-weight="600">Cổng Kiểm Soát</text>
+  <rect x="468" y="298" width="128" height="58" rx="4" fill="#1e293b" stroke="#34d399" stroke-width="1.5" />
+  <text x="532" y="324" text-anchor="middle" fill="#34d399" font-family="sans-serif" font-size="12" font-weight="600">Buồng Soi Sâu</text>
+  <text x="532" y="342" text-anchor="middle" fill="#93a4be" font-family="sans-serif" font-size="11.5">Lọc "Phiếu Mù Pha"</text>
+
+  <text x="34" y="420" fill="#93a4be" font-family="monospace" font-size="12">TRUEMAGIC BLUEPRINT // PASS FORTRESS // HARD ANTI-MAGIC GROUNDING ARRAY</text>
+</svg>

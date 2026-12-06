@@ -1,6 +1,8 @@
 ﻿# TrueMagic — Ngôn Ngữ Vòng Ma Pháp 7 Tầng (`v0.1`)
 
 > **Sứ mệnh dự án:** Hệ thống hóa phép thuật thành một ngôn ngữ có tính logic chặt chẽ — giúp phép thuật trong các câu chuyện trở nên hợp lý, nhất quán và mang lại chiều sâu thực sự cho thế giới giả tưởng.
+>
+> **Triết lý cốt lõi:** Phần đắt giá nhất của TrueMagic nằm ở **chuỗi logic của ngôn ngữ ma pháp** — giúp mọi phép thuật có sự liên kết chặt chẽ và cân bằng, tránh cảnh nhân vật niệm hết phép này tới phép kia mà chẳng ăn nhập gì với nhau, mỗi phép một kiểu. Toàn bộ phần lịch sử, kinh tế, địa hình hay tôn giáo đi kèm chỉ là **thế giới quan gợi ý** để bạn tham khảo hoặc dùng ngay. Bạn hoàn toàn có thể tùy biến theo ý mình: kể cả đẩy dòng thời gian đi thêm **30.000 năm** rồi cho **Bô Hoàng** xuất hiện, *tay phải đấm Đại Thừa, tay trái túm cổ Chaos God* cũng chẳng sao cả!
 
 - **Chơi thử & Ghép phép trực tiếp trên Web (GitHub Pages):** https://phatbh4.github.io/TrueMagic-language/
 - **Mở thẳng TrueMagic Studio:** `./truemagic/web/truemagic_studio.html`

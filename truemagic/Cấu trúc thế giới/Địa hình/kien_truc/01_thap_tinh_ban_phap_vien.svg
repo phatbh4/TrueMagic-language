@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Bản vẽ kỹ thuật Tháp Tinh Bàn Pháp Viện">
+  <defs>
+    <pattern id="g" width="25" height="25" patternUnits="userSpaceOnUse">
+      <path d="M 25 0 L 0 0 0 25" fill="none" stroke="#1e3a5f" stroke-width="0.6" />
+    </pattern>
+  </defs>
+  <rect width="800" height="450" fill="#0b1426" />
+  <rect width="800" height="450" fill="url(#g)" />
+  <rect x="16" y="16" width="768" height="418" fill="none" stroke="#38bdf8" stroke-width="1.2" stroke-opacity="0.55" />
+
+  <!-- Title Block -->
+  <text x="34" y="46" fill="#f5b942" font-family="sans-serif" font-size="18" font-weight="700">01. THÁP TINH BÀN PHÁP VIỆN — MẶT CẮT KỸ THUẬT</text>
+  <text x="34" y="66" fill="#93a4be" font-family="sans-serif" font-size="12">Trụ sở Pháp viện Chuẩn hóa · Thành Astrolia · Kết cấu 7 bậc đồng tâm</text>
+
+  <!-- Ground & Drainage Channels -->
+  <line x1="60" y1="365" x2="500" y2="365" stroke="#93a4be" stroke-width="2" />
+  <rect x="125" y="365" width="22" height="34" fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="3 2" />
+  <rect x="413" y="365" width="22" height="34" fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="3 2" />
+  <path d="M 136 365 L 136 396 M 424 365 L 424 396" stroke="#38bdf8" stroke-width="2" />
+  <text x="280" y="395" text-anchor="middle" fill="#38bdf8" font-family="sans-serif" font-size="12">Rãnh đồng xả mana an toàn (Khóa Xả Mana Vỡ Lòng)</text>
+
+  <!-- 7-Tier Stepped Astrolabe Tower -->
+  <g fill="#13223b" stroke="#e6edf7" stroke-width="1.5">
+    <rect x="160" y="325" width="240" height="40" />
+    <rect x="180" y="290" width="200" height="35" />
+    <rect x="200" y="255" width="160" height="35" />
+    <rect x="216" y="222" width="128" height="33" />
+    <rect x="232" y="190" width="96" height="32" />
+    <rect x="246" y="160" width="68" height="30" />
+    <rect x="260" y="132" width="40" height="28" />
+  </g>
+  <!-- Central Void Shaft -->
+  <rect x="266" y="160" width="28" height="205" fill="#0b1426" stroke="#38bdf8" stroke-width="1" stroke-dasharray="4 3" />
+  <!-- Rotating Brass Astrolabe Rings at Top -->
+  <ellipse cx="280" cy="116" rx="54" ry="14" fill="none" stroke="#f5b942" stroke-width="2" />
+  <ellipse cx="280" cy="116" rx="34" ry="26" fill="none" stroke="#f5b942" stroke-width="1.5" stroke-dasharray="5 3" />
+  <circle cx="280" cy="116" r="8" fill="#f5b942" />
+  <!-- Shielded Vault (Faraday Wax Layer) -->
+  <rect x="168" y="331" width="54" height="28" fill="#1e293b" stroke="#f5b942" stroke-width="1.6" />
+  <text x="195" y="349" text-anchor="middle" fill="#f5b942" font-family="sans-serif" font-size="12">Kho cấm</text>
+
+  <!-- Top-Down Plan Inset (Right) -->
+  <g transform="translate(625, 220)">
+    <circle r="108" fill="none" stroke="#38bdf8" stroke-width="1" stroke-dasharray="4 3" />
+    <circle r="86" fill="none" stroke="#e6edf7" stroke-width="1.4" />
+    <circle r="64" fill="none" stroke="#e6edf7" stroke-width="1.2" />
+    <circle r="42" fill="none" stroke="#f5b942" stroke-width="1.5" />
+    <circle r="20" fill="none" stroke="#38bdf8" stroke-width="1.5" />
+    <line x1="-108" y1="0" x2="108" y2="0" stroke="#38bdf8" stroke-width="0.9" stroke-opacity="0.6" />
+    <line x1="0" y1="-108" x2="0" y2="108" stroke="#38bdf8" stroke-width="0.9" stroke-opacity="0.6" />
+    <text x="0" y="132" text-anchor="middle" fill="#e6edf7" font-family="sans-serif" font-size="12.5" font-weight="600">Mặt bằng 7 vòng đồng tâm</text>
+  </g>
+
+  <!-- Callouts -->
+  <line x1="334" y1="116" x2="420" y2="106" stroke="#f5b942" stroke-width="1.2" />
+  <text x="426" y="110" fill="#f5b942" font-family="sans-serif" font-size="12">Vành đồng xoay đo pha</text>
+  <line x1="294" y1="240" x2="415" y2="240" stroke="#38bdf8" stroke-width="1.2" />
+  <text x="421" y="244" fill="#38bdf8" font-family="sans-serif" font-size="12">Giếng thử phép thông tầng</text>
+  <text x="34" y="420" fill="#93a4be" font-family="monospace" font-size="12">TRUEMAGIC BLUEPRINT // ASTROLABE SPIRE // RATIO 1:250</text>
+</svg>
