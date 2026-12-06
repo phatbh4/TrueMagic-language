@@ -953,10 +953,11 @@
           <strong id="activeSpellTitle" style="color:var(--brass-light);font-size:13px;"></strong>
           <span id="activeSpellSub" style="color:var(--text-muted);font-size:11px;margin-left:8px;"></span>
         </div>
-        <div style="display:flex;gap:7px;">
+        <div style="display:flex;gap:7px;flex-wrap:wrap;">
           <button class="btn btn-primary" id="btnCastAnim">▶ Bắt Đầu Niệm</button>
           <button class="btn" id="btnToggleSpin">⏸ Tạm dừng xoay</button>
           <button class="btn" id="btnResetAnim">■ Dừng niệm</button>
+          <button class="btn" id="btnExportPng" title="Xuất ảnh ma pháp trận nét 2K (2048×2048)">📸 Lưu ảnh PNG</button>
         </div>
       </div>
 
@@ -3897,20 +3898,20 @@
 
     const ringLockState = { ms: [0, 0, 0, 0, 0, 0, 0, 0], prevWave: 0 };
 
-    function renderCanvas(nowMs) {
+    function renderCanvas(nowMs, exportOpts) {
       const wrap = document.getElementById("canvasWrap");
       const rect = wrap.getBoundingClientRect();
-      const dpr = window.devicePixelRatio || 1;
-      const w = Math.max(300, Math.floor(rect.width));
-      const h = Math.max(300, Math.floor(rect.height));
+      const dpr = exportOpts ? exportOpts.dpr : (window.devicePixelRatio || 1);
+      const w = exportOpts ? exportOpts.size : Math.max(300, Math.floor(rect.width));
+      const h = exportOpts ? exportOpts.size : Math.max(300, Math.floor(rect.height));
       if (canvas.width !== Math.floor(w * dpr) || canvas.height !== Math.floor(h * dpr)) {
         canvas.width = Math.floor(w * dpr);
         canvas.height = Math.floor(h * dpr);
       }
 
       if (!spinState.lastFrameMs) spinState.lastFrameMs = nowMs;
-      const dtSec = Math.min(0.05, Math.max(0, (nowMs - spinState.lastFrameMs) * 0.001));
-      spinState.lastFrameMs = nowMs;
+      const dtSec = exportOpts ? 0 : Math.min(0.05, Math.max(0, (nowMs - spinState.lastFrameMs) * 0.001));
+      if (!exportOpts) spinState.lastFrameMs = nowMs;
 
       const isInvalid = !currentResult.success;
       const tier = isInvalid
@@ -4050,6 +4051,14 @@
       ctx.save();
       ctx.scale(dpr, dpr);
       ctx.clearRect(0, 0, w, h);
+      if (exportOpts && exportOpts.bg) {
+        const bgGrad = ctx.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w * 0.56);
+        bgGrad.addColorStop(0, "#11192e");
+        bgGrad.addColorStop(0.68, "#0b0f1a");
+        bgGrad.addColorStop(1, "#070a12");
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, w, h);
+      }
 
       const cx = w / 2 + recoilX + jx;
       const cy = h / 2 + recoilY + jy;
@@ -4901,6 +4910,29 @@
       castAnim.running = false;
       shatterSim = null;
       syncCastButtonUI();
+    });
+    document.getElementById("btnExportPng").addEventListener("click", (e) => {
+      const btn = e.currentTarget;
+      const prevW = canvas.width;
+      const prevH = canvas.height;
+      const now = performance.now();
+      try {
+        renderCanvas(now, { size: 1024, dpr: 2, bg: true });
+        const dataUrl = canvas.toDataURL("image/png");
+        const safeName = String(currentCircle.id || "circle").replace(/[^a-zA-Z0-9_-]+/g, "_");
+        const link = document.createElement("a");
+        link.href = dataUrl;
+        link.download = `truemagic_${safeName}_2K.png`;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        btn.textContent = "✓ Đã lưu PNG 2K";
+        setTimeout(() => { btn.textContent = "📸 Lưu ảnh PNG"; }, 1800);
+      } finally {
+        canvas.width = prevW;
+        canvas.height = prevH;
+        renderCanvas(performance.now());
+      }
     });
 
     // Modal Ủng hộ dự án + VietQR động TPBank
