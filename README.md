@@ -6,6 +6,8 @@
 - **Mở thẳng TrueMagic Studio:** `./truemagic/web/truemagic_studio.html`
 - **Bách Khoa Thế Giới Quan & Dòng Thời Gian (Web):** https://phatbh4.github.io/TrueMagic-language/truemagic/web/truemagic_world_bible.html *(hoặc mở `./truemagic/web/truemagic_world_bible.html`)*
 - **Tổng quan Thế Giới Quan (Markdown):** `./truemagic/Cấu trúc thế giới/00_Tong_quan_the_gioi.md`
+- **Giấy phép Mở cho Lore & Thế Giới Quan (`CC BY 4.0`):** Tự do viết truyện, làm game (kể cả thương mại) chỉ cần ghi nguồn — xem `./truemagic/Cấu trúc thế giới/02_Giay_phep_va_Huong_dan_sang_tac.md`.
+- **Chính sách Đóng góp Canon & Chia sẻ Ủng hộ (`90% / 10%`):** Các cốt truyện, vật phẩm hoặc mảnh lore phù hợp do cộng đồng sáng tạo và chia sẻ có thể được tuyển chọn bổ sung vào dự án (ghi rõ credit tác giả); nếu nhận được kinh phí ủng hộ từ cộng đồng cho phần đó, dự án **chia lại 90% cho tác giả** và chỉ giữ **10% duy trì dự án**.
 
 ---
 
@@ -47,11 +49,13 @@ TrueMagic-language/
     │   └── experiments/verify_math_v0_1.py
     ├── tests/
     │   └── test_truemagic_compiler.py        # Bộ kiểm thử đơn vị (pytest)
-    ├── Cấu trúc thế giới/                    # Bách khoa Thế giới quan TrueMagic (18 tài liệu + bản đồ)
-    │   ├── 00_Tong_quan_the_gioi.md          # Tổng quan & bản đồ điều hướng 4 trụ cột
+    ├── Cấu trúc thế giới/                    # Bách khoa Thế giới quan TrueMagic (21 tài liệu + bản đồ)
+    │   ├── 00_Tong_quan_the_gioi.md          # Tổng quan & bản đồ điều hướng
     │   ├── 01_Ke_hoach_mo_rong_the_gioi.md   # Lộ trình mở rộng thế giới quan
+    │   ├── 02_Giay_phep_va_Huong_dan_sang_tac.md # Giấy phép mở CC BY 4.0 & Vùng Đất Trắng (Sandbox)
+    │   ├── 03_Moi_cot_truyen_va_Y_tuong_Game.md  # 12 Mồi cốt truyện & ý tưởng game theo từng kỷ nguyên
     │   ├── Địa hình/                         # Bản đồ nguyên bản chuẩn thủy văn–gió mùa & sinh thái
-    │   ├── Kinh tế/                          # 3 kỷ Giả Kim, Đá Tụ Năng, tiền tệ, Ngân Phiếu & Phiếu Mù Pha
+    │   ├── Kinh tế/                          # 3 kỷ Giả Kim, Sổ tay Tài nguyên & Vật phẩm, Tiền tệ & Phiếu Mù Pha
     │   ├── Dân cư/                           # Mảng 7 Văn hóa đời thường, Y học, Bệnh Khô Hốc & Xả Mana
     │   └── Chính trị - Tôn giáo/             # Kỹ trị Tam trụ, Hội Kín, Dòng thời gian 4 kỷ, Biên niên sử & Tôn giáo 4 tầng
     └── web/

@@ -23,6 +23,9 @@ Sự giao cắt giữa các giới hạn vật lý này với chênh lệch sứ
 
 | Trụ cột | Thư mục / Tài liệu | Nội dung trọng tâm |
 |---|---|---|
+| **Sáng tác & Game Dev** | [Giấy phép Mở (CC BY 4.0) & Hướng dẫn Sáng tác](./02_Giay_phep_va_Huong_dan_sang_tac.md) | Quyền dùng tự do cho truyện/game thương mại & phi thương mại, 3 luật thép và danh mục **Vùng Đất Trắng (Canon Sandbox)**. |
+| **Sáng tác & Game Dev** | [12 Mồi Cốt Truyện & Ý Tưởng Game](./03_Moi_cot_truyen_va_Y_tuong_Game.md) | 12 tình huống xung đột sẵn sàng dùng ngay trải dài từ Cổ Đại, Đêm Đứt Gãy, Trung Đại, Sơ–Hậu Cận Đại đến Kỷ Nguyên Khai Phá. |
+| **Kinh tế** | [Sổ Tay Tài Nguyên & Vật Phẩm](./Kinh%20t%E1%BA%BF/So_tay_Tai_nguyen_va_Vat_pham.md) | 8 tài nguyên chiến lược (*Đá Tụ Năng, Than Đầm Lầy, Muối Đỏ, Băng Tinh...*) & 10 vật phẩm/chế phẩm kèm giá và cái giá vật lý. |
 | **Kinh tế** | [Công nghiệp Giả Kim & Thị trường Tiêu hao](./Kinh%20t%E1%BA%BF/Cong_nghiep_gia_kim_va_thi_truong_tieu_hao.md) | 3 kỷ nguyên Giả Kim (Khắc Tĩnh → Cơ Khí → Từ Trường), cơ chế công nhân $C_p$ thấp bơm mana Vòng 1 cho máy Mag-Lev, thị trường đồ tiêu hao & khí cụ cao cấp. |
 | **Kinh tế** | [Tài nguyên Chiến lược: Đá Tụ Năng & Tinh thể](./Kinh%20t%E1%BA%BF/Tai_nguyen_chien_luoc_da_tu_nang_va_tinh_the.md) | Nguyên lý tụ điện bán tạm thời, hai phân khúc (mẫu nhỏ truyền tin vs. mảnh lớn Tế Đàn/đại ma pháp), chuỗi cung ứng và kiểm soát vật tư. |
 | **Kinh tế** | [Kinh tế Lao động & Phân hóa Giai cấp](./Kinh%20t%E1%BA%BF/Kinh_te_lao_dong_va_phan_hoa_giai_cap.md) | "Kẹt cứng cấu trúc" của lao động $C_p$ thấp, xưởng Cơ – Ma/mỏ/bến bãi, chênh lệch chi phí y tế & thị trường chắp vá/phụ tùng chiến trận. |

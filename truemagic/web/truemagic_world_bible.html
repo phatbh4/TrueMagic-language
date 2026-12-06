@@ -189,7 +189,8 @@
         <button class="btn active" data-tab="timeline">Dòng Thời Gian</button>
         <button class="btn" data-tab="map">Bản Đồ Thế Giới</button>
         <button class="btn" data-tab="bible">5 Trụ Cột Lore</button>
-        <button class="btn" data-tab="char">Tạo Hồ Sơ Nhân Vật</button>
+        <button class="btn" data-tab="creator">Sáng Tác &amp; Game Dev</button>
+        <button class="btn" data-tab="char">Tạo Nhân Vật</button>
         <button class="btn btn-gold" id="themeToggle" title="Đổi giao diện Sáng/Tối">☀/☾</button>
       </div>
     </div>
@@ -351,7 +352,39 @@
       <div id="bibleGrid" class="grid-2"></div>
     </section>
 
-    <!-- TAB 4: CHARACTER CONTEXT BUILDER -->
+    <!-- TAB 4: CREATOR & GAME DEV HUB -->
+    <section id="tab-creator" class="panel">
+      <div class="section-head">
+        <h2>Trung Tâm Tác Giả &amp; Game Dev (Giấy Phép Mở CC BY 4.0)</h2>
+        <p>Tự do sử dụng thế giới quan, bản đồ và hệ thống TrueMagic để viết truyện hoặc làm game (kể cả thương mại) — chỉ cần ghi nguồn <code class="mono">TrueMagic (github.com/phatbh4/TrueMagic-language)</code>.</p>
+      </div>
+
+      <div class="note-box" style="margin-top:0;margin-bottom:18px;">
+        <strong>Vùng Đất Trắng (Canon Sandbox):</strong> Bạn có toàn quyền tự đặt tên và sáng tạo cho các thị trấn ven sông, gia tộc trong <em>Các Hội Kín</em>, nhánh <em>Đa thần dân gian</em>, khoảng đứt gãy sử liệu Cổ Đại và toàn bộ cư dân/sinh vật bản địa tại <strong>Vùng Đất Mới Phía Đông</strong> mà không lo đụng độ canon chính.<br />
+        <strong>Đóng góp Canon &amp; Chia sẻ ủng hộ (90% / 10%):</strong> Các cốt truyện, vật phẩm hoặc mảnh lore phù hợp do bạn đóng góp công khai có thể được tuyển chọn bổ sung vào dự án chính thức (ghi đầy đủ tên tác giả). Nếu phần đóng góp đó nhận được kinh phí ủng hộ từ cộng đồng, dự án sẽ <strong>chia lại 90% cho chính tác giả</strong> và chỉ giữ <strong>10% để duy trì dự án</strong>.
+      </div>
+
+      <h3 style="margin:0 0 10px;font-size:1.12rem;">🧰 Sổ Tay Tài Nguyên &amp; Vật Phẩm (Kèm Giá &amp; Rủi Ro)</h3>
+      <div class="filter-bar">
+        <button class="btn active" data-itemcat="all">Tất cả (18)</button>
+        <button class="btn" data-itemcat="resource">8 Tài nguyên</button>
+        <button class="btn" data-itemcat="item">10 Vật phẩm &amp; Chế phẩm</button>
+      </div>
+      <div id="itemGrid" class="grid-3" style="margin-bottom:26px;"></div>
+
+      <h3 style="margin:0 0 10px;font-size:1.12rem;">🎲 12 Mồi Cốt Truyện &amp; Ý Tưởng Game Theo Kỷ Nguyên</h3>
+      <div class="filter-bar">
+        <button class="btn active" data-hookera="all">Tất cả kỷ</button>
+        <button class="btn" data-hookera="Kỷ 2">Cổ Đại</button>
+        <button class="btn" data-hookera="Kỷ 3">Trung Đại</button>
+        <button class="btn" data-hookera="Kỷ 4A">Sơ Cận Đại</button>
+        <button class="btn" data-hookera="Kỷ 4B">Hậu Cận Đại</button>
+        <button class="btn" data-hookera="Khai Phá">Kỷ Khai Phá</button>
+      </div>
+      <div id="hookGrid" class="grid-2"></div>
+    </section>
+
+    <!-- TAB 5: CHARACTER CONTEXT BUILDER -->
     <section id="tab-char" class="panel">
       <div class="section-head">
         <h2>Trình Tạo Bối Cảnh Nhân Vật Theo Kỷ Nguyên</h2>
@@ -716,6 +749,94 @@
     });
     bibleSearch.addEventListener('input', renderBible);
     renderBible();
+
+    // Creator Hub: Items & Story Hooks
+    const CATALOG = [
+      { type: "resource", name: "Đá Tụ Năng (Nhỏ / Lớn)", price: "1,5–4 Vàng (nhỏ) · Độc quyền (lớn)", use: "Tụ đệm truyền tin (nhỏ) & cấp nguồn vòng phụ Tế Đàn (lớn).", risk: "Rò rỉ theo thời gian; ép xả quá ngưỡng sẽ nứt vỡ phản chấn." },
+      { type: "resource", name: "Than Đầm Lầy", price: "Rẻ · Nguồn công nghiệp", use: "Nhiên liệu lò hơi cho máy Giả Kim Cơ Khí và luyện kim.", risk: "Khai thác ở vùng ẩm–nhiễu dễ nhiễm bào tử Vi Nấm Rạn Mạch." },
+      { type: "resource", name: "Sáp Kỵ Năng & Mô Khoáng", price: "Trung–Cao · Rừng Nguyên Sinh", use: "Chế Vật Liệu Cách Nhiễu (Lồng Faraday Ma Pháp, áo choàng).", risk: "Nặng, bí nhiệt khi dệt thành trang phục chiến đấu." },
+      { type: "resource", name: "Bào Tử Rạn Mạch & Nấm Móng Độc", price: "Kiểm soát tuyệt mật", use: "Anti-Magic sinh học (phá Tế Đàn, khóa niệm phép) & mực in 'Phiếu Mù Pha'.", risk: "Dễ phát tán ngược trong môi trường ẩm, ăn mòn mạch người chế tạo." },
+      { type: "resource", name: "Mai Rùa / Hạch Sâu Mạch", price: "Cao · Vành Đai Đứt Gãy", use: "Nguyên liệu đồ Khắc Tĩnh cao cấp chịu nhiệt ngắn hạn.", risk: "Rời cơ thể sống mất Xoay Ảo Thần Kinh → vẫn vỡ nếu nhồi tải cao." },
+      { type: "resource", name: "Muối Đỏ Lò Siêu Nóng", price: "Hiếm · Sa mạc Tây–Nam", use: "Xúc tác khuếch đại biên độ trục Nhiệt (Nóng) trong luyện kim/phép Hỏa.", risk: "Hút ẩm cực mạnh, dễ kích phản ứng nhiệt mất kiểm soát." },
+      { type: "resource", name: "Băng Tinh Cực Nam", price: "Đắt · Vận chuyển qua Cao Nguyên", use: "Lõi tản nhiệt kéo dài tuổi thọ rãnh bi cho Giả Kim Cơ Khí.", risk: "Tan nhanh ở vùng nóng, phụ thuộc tuyến vận tải đường dài." },
+      { type: "resource", name: "Lưu Tinh (Dư chấn tử vong)", price: "Thu tại chỗ trên chiến trường", use: "Hồi mana tức thời qua kỹ thuật Thực Tinh.", risk: "Tan sau vài giây–vài chục giây; mang mảnh vụn ý thức gây rối loạn thần kinh." },
+      { type: "item", name: "Đèn / Bùa Khắc Tĩnh", price: "2–5 Đồng Khắc", use: "Chiếu sáng, giữ ấm, đun nước (Vòng 1–2).", risk: "Nứt vỡ sau 1–3 lần dùng do ứng suất cắt." },
+      { type: "item", name: "Lọ 'Rượu Độc Giải Khát'", price: "3–6 Đồng Khắc / liều", use: "Át cảm giác rỗng kiệt tức thì để trụ qua ca bơm mana hoặc trận đánh.", risk: "Bào mòn thần kinh nặng, đẩy nhanh Bệnh Khô Hốc." },
+      { type: "item", name: "Kính Quét Lệch Pha", price: "18–35 Vàng Tinh", use: "Khuếch đại nút Quét để soi bẫy phép & kiểm tra Ngân Phiếu.", risk: "Vẫn có thể bị 'Phiếu Mù Pha' chất lượng cao qua mặt." },
+      { type: "item", name: "Áo Choàng Sáp Cách Nhiễu", price: "25–60 Vàng Tinh", use: "Che dao động mana trước vòng Quét cơ bản, chống móc điểm neo.", risk: "Nặng, bí nóng và không chặn sát thương vật lý thuần." },
+      { type: "item", name: "Lựu Đạn Nhiễu Pha", price: "Vũ khí tuyệt mật", use: "Đảo 2 trục trực giao phá vỡ đội hình Vũ Điệu Đồng Niệm.", risk: "Làm tê liệt cả khí cụ phe mình; nổ phản chấn nếu ép vỡ quá gần." },
+      { type: "item", name: "Đạn Khói Bào Tử Rạn Mạch", price: "Vũ khí tuyệt mật", use: "Ăn mòn mạch Giả Kim và làm tê liệt Tế Đàn đang vận hành.", risk: "Bị gió mạnh làm loãng; gây ô nhiễm lâu dài ở khu ẩm." },
+      { type: "item", name: "Ống Tiêm Độc Nấm Móng Độc", price: "8–15 Vàng (chợ đen)", use: "Khóa khả năng giữ hình chiếu ý thức của pháp sư nhiều giờ.", risk: "Cần tiếp xúc trực tiếp; quá liều gây tàn phế hoặc tử vong." },
+      { type: "item", name: "Bộ Hồi Mạch Chuẩn Tắc", price: "4–8 Bạc Mạch / liệu trình", use: "Điều trị Bệnh Khô Hốc và chấn thương vỡ vòng.", risk: "Tốn 3–6 tuần lương công nhân và bắt buộc nghỉ 2 tuần." },
+      { type: "item", name: "Xấp 'Phiếu Mù Pha'", price: "Phi pháp (giáo phái ngầm)", use: "Tiền giả qua mặt nút Quét phổ thông, rửa sang xu thật ở vùng rìa.", risk: "Bị máy giám định sâu phát hiện sẽ mang tội phản loạn." },
+      { type: "item", name: "Bộ Tụ Truyền Tin Xách Tay", price: "20–45 Vàng Tinh", use: "Gửi/nhận tín hiệu mã hóa đường dài qua trạm tiếp sóng.", risk: "Tụ tự rò rỉ; ép phát quá tải làm nứt tinh thể & lộ vị trí." }
+    ];
+
+    const STORY_HOOKS = [
+      { era: "Kỷ 2", genre: "Khám phá / Sinh tồn", title: "1. Dấu Chân Đầu Tiên Trên Vành Đai Đứt Gãy", desc: "Nhóm thợ săn du mục đi lạc vào Vành Đai Đứt Gãy, học cách khắc vòng đầu tiên từ mai Rùa Thạch Mạch nhưng bị bộ lạc coi là kẻ bị nguyền rủa." },
+      { era: "Kỷ 2", genre: "Dark Fantasy / Souls-like", title: "2. Đêm Đứt Gãy Cổ Đại", desc: "Giữa cuộc Sụp Đổ Các Đế Chế Cổ, một tư tế trẻ mang bản ghi chép ngữ pháp cuối cùng chạy trốn qua những Tế Đàn hoang đang rò rỉ năng lượng." },
+      { era: "Kỷ 3", genre: "Chiến tranh Tôn giáo", title: "3. Ngọn Hải Đăng Cửa Sông", desc: "Giữa Thánh Chiến Vịnh Sương Mù, một tu sĩ Đại Tinh Bàn phát hiện chỉ huy phe đối lập từ Cánh Nam là anh ruột mình — cả hai đang bị thế lực thứ ba giật dây." },
+      { era: "Kỷ 3", genre: "Chiến thuật / Sinh tồn", title: "4. Kẻ Sống Sót Trong Bẫy Đầm Lầy", desc: "Kỵ binh trẻ của Hãn Quốc Korgul bị rối loạn thần kinh do Thực Tinh phải bắt tay với thầy thuốc bản địa để thoát khỏi rừng bào tử Vi Nấm." },
+      { era: "Kỷ 3", genre: "Chính kịch / Khởi nghĩa", title: "5. Đêm Chuông Đỏ Châu Thổ", desc: "Thợ rèn bản địa đồng hành cùng Miren Vùng Rìa tuồn 100 bùa Khắc Tĩnh qua cổng thành trước nửa đêm để phát tín hiệu lật đổ Triều đại Kharan." },
+      { era: "Kỷ 4A", genre: "RPG Phiêu lưu / Buôn lậu", title: "6. Chuyến Tàu Hơi Nước Chở Băng Tinh", desc: "Thuyền trưởng tàu Giả Kim Cơ Khí chạy bám thềm biển nông từ Vespera chở Băng Tinh và một hành khách mang bản in lậu Bộ Chuẩn Ngữ Pháp của Học giả Veren." },
+      { era: "Kỷ 4A", genre: "Trinh thám / Bi kịch", title: "7. Mười Phút Trước Khi Tế Đàn Hoàng Gia Vỡ", desc: "Học giả trẻ phát hiện phép toán trên Tế Đàn của Hoàng đế Cassian IV vượt U=1.85 và chỉ có vài giờ để cứu người dân trước khi 3 trụ ập vào phế truất hoàng gia." },
+      { era: "Kỷ 4B", genre: "Trinh thám / Đời thường", title: "8. Tờ 'Phiếu Mù Pha' Trong Túi Thợ Bơm Mana", desc: "Công nhân Cp thấp chớm Bệnh Khô Hốc vô tình cầm phải tờ tiền giả của giáo phái ngầm đúng ngày Hiến binh Tốc Niệm phong tỏa khu ổ chuột." },
+      { era: "Kỷ 4B", genre: "Chính kịch / Quản lý", title: "9. Cuộc Đình Công Ở Lò Từ Trường Số 7", desc: "Kỹ sư trẻ Tổng cục Hạ tầng phải chọn giữa ép công nhân chạy quá tải cho Hội Kín, hay tuồn hồ sơ cho Thánh Điện Cải Cách và nghiệp đoàn." },
+      { era: "Kỷ 4B", genre: "Noir / Y học", title: "10. Chợ Đen 'Phụ Tùng Chiến Trận'", desc: "Bác sĩ vùng rìa điều tra lô thuốc 'Rượu Độc Giải Khát' gây chết hàng loạt ở bến bãi, lần dấu thẳng tới kho lót sáp cách nhiễu của một nhân vật cấp cao Tam trụ." },
+      { era: "Kỷ 4B", genre: "Học viện / Trưởng thành", title: "11. Bài Thi Cuối Khóa Xả Mana Vỡ Lòng", desc: "Học viên Cp vừa chạm 16.0 bước vào kỳ thi của Pháp viện Chuẩn hóa đúng lúc nhóm cực đoan tung đạn khói bào tử Rạn Mạch tấn công tháp huấn luyện." },
+      { era: "Khai Phá", genre: "Thám hiểm Đại dương", title: "12. Con Tàu Mag-Lev Đầu Tiên Xuyên Mắt Bão", desc: "Hoa tiêu Cp thấp, đại pháp sư và nhà tự nhiên học đặt chân lên Vùng Đông Mới, phát hiện bộ tộc bản địa vận hành ma pháp theo nhịp Xoay Ảo hoàn toàn khác." }
+    ];
+
+    let activeItemCat = 'all';
+    const itemGrid = document.getElementById('itemGrid');
+    function renderItems() {
+      const list = CATALOG.filter(x => activeItemCat === 'all' || x.type === activeItemCat);
+      itemGrid.innerHTML = list.map(x => `
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;">
+            <span class="era-badge" style="margin:0;">${x.type === 'resource' ? 'Tài nguyên' : 'Vật phẩm'}</span>
+            <span class="mono" style="font-size:0.74rem;color:var(--gold);">${x.price}</span>
+          </div>
+          <h3 style="font-size:0.96rem;margin-bottom:6px;">${x.name}</h3>
+          <p style="margin:0 0 6px;font-size:0.84rem;"><strong>Công dụng:</strong> ${x.use}</p>
+          <p style="margin:0;font-size:0.82rem;color:var(--danger);"><strong>Cái giá:</strong> ${x.risk}</p>
+        </div>
+      `).join('');
+    }
+    document.querySelectorAll('[data-itemcat]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeItemCat = btn.dataset.itemcat;
+        document.querySelectorAll('[data-itemcat]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderItems();
+      });
+    });
+    renderItems();
+
+    let activeHookEra = 'all';
+    const hookGrid = document.getElementById('hookGrid');
+    function renderHooks() {
+      const list = STORY_HOOKS.filter(h => activeHookEra === 'all' || h.era === activeHookEra);
+      hookGrid.innerHTML = list.map(h => `
+        <div class="card">
+          <div style="display:flex;gap:6px;margin-bottom:6px;flex-wrap:wrap;">
+            <span class="era-badge" style="margin:0;">${h.era}</span>
+            <span class="tag">${h.genre}</span>
+          </div>
+          <h3 style="font-size:0.98rem;margin-bottom:6px;">${h.title}</h3>
+          <p style="margin:0;font-size:0.86rem;color:var(--muted);">${h.desc}</p>
+        </div>
+      `).join('');
+    }
+    document.querySelectorAll('[data-hookera]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeHookEra = btn.dataset.hookera;
+        document.querySelectorAll('[data-hookera]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderHooks();
+      });
+    });
+    renderHooks();
 
     // Character Context Builder
     const cEra = document.getElementById('cEra');
