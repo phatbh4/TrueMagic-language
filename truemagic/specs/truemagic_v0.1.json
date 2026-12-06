@@ -1,0 +1,707 @@
+{
+  "schema_version": "0.1.0",
+  "project": "TrueMagic",
+  "spec_name_vi": "Đặc Tả Toán Học Tứ Tính, Bảo Toàn & Tải Vòng TrueMagic v0.1",
+  "laws": [
+    {
+      "id": "law_conservation",
+      "name_vi": "Định luật 1 — Bảo Toàn Năng Lượng",
+      "description_vi": "Mọi nhánh tách, vòng lặp hay vòng con đều dùng chung ngân sách năng lượng từ nguồn (và bơm phụ nếu có); không tự sinh năng lượng miễn phí. Năng lượng hiệu dụng luôn nhỏ hơn hoặc bằng tổng năng lượng đầu vào."
+    },
+    {
+      "id": "law_specificity_cost",
+      "name_vi": "Định luật 2 — Độ Cụ Thể Có Giá",
+      "description_vi": "Vòng càng nhiều tầng, nhiều nguyên tử, nhiều nhánh điều khiển, chồng Nén hoặc lồng Vòng Con thì Tải G và Thời gian niệm càng tăng; vượt ngưỡng tải sẽ gây bất ổn hoặc vỡ vòng."
+    }
+  ],
+  "data_types": [
+    {
+      "id": "Energy",
+      "name_vi": "Năng Lượng",
+      "description_vi": "Dòng mana mang kèm trạng thái Tứ Tính / Nguyên tố."
+    },
+    {
+      "id": "Pos",
+      "name_vi": "Tọa Độ",
+      "description_vi": "Một vị trí cụ thể trong không gian."
+    },
+    {
+      "id": "Dir",
+      "name_vi": "Hướng",
+      "description_vi": "Vector chỉ phương hướng di chuyển hoặc phóng thích."
+    },
+    {
+      "id": "Entity",
+      "name_vi": "Thực Thể",
+      "description_vi": "Một đối tượng sống hoặc vật thể cụ thể."
+    }
+  ],
+  "rings": {
+    "max_rings": 7,
+    "flow_direction": "inner_to_outer",
+    "same_ring_execution": "parallel",
+    "rules": {
+      "ring_1_locked_atom": "src_main",
+      "ring_1_stack_override_v0_2": "BottomPort",
+      "no_duplicate_atom_same_ring": true,
+      "max_src_boost_per_ring": 1,
+      "max_src_boost_total": 2
+    },
+    "slots_by_ring": [
+      { "ring": 1, "max_slots": 1, "frame_load_g": 0.4, "locked_atom": "src_main", "role_vi": "Tâm vòng — Khóa cứng Nguồn Mana Chính" },
+      { "ring": 2, "max_slots": 2, "frame_load_g": 0.6, "locked_atom": null, "role_vi": "Vành khởi tạo nguyên tố / cảm biến đầu vào" },
+      { "ring": 3, "max_slots": 3, "frame_load_g": 0.8, "locked_atom": null, "role_vi": "Vành hình thái / động học cơ bản" },
+      { "ring": 4, "max_slots": 4, "frame_load_g": 1.0, "locked_atom": null, "role_vi": "Vành biến đổi / rẽ nhánh / Vòng Con" },
+      { "ring": 5, "max_slots": 5, "frame_load_g": 1.3, "locked_atom": null, "role_vi": "Vành chiến thuật trung–cao" },
+      { "ring": 6, "max_slots": 6, "frame_load_g": 1.7, "locked_atom": null, "role_vi": "Vành đại ma pháp / ổn định & hội tụ" },
+      { "ring": 7, "max_slots": 8, "frame_load_g": 2.2, "locked_atom": null, "role_vi": "Vành ngoài cùng — Giải phóng đại ma pháp" }
+    ]
+  },
+  "elements": {
+    "axes": {
+      "heat": {
+        "name_vi": "Trục Nhiệt",
+        "positive_label_vi": "Nóng",
+        "negative_label_vi": "Lạnh"
+      },
+      "texture": {
+        "name_vi": "Trục Kết Cấu",
+        "positive_label_vi": "Khô",
+        "negative_label_vi": "Ẩm"
+      }
+    },
+    "distance_formula": "d(A, B) = (|heat_A - heat_B| + |texture_A - texture_B|) / 2",
+    "base_elements": [
+      {
+        "id": "elem_fire",
+        "name_vi": "Hỏa",
+        "heat": 1,
+        "texture": 1,
+        "qualities_vi": ["Nóng", "Khô"],
+        "selectable_by_infuse": true,
+        "trait_vi": "Bùng nổ, thiêu đốt, tiêu hao nhanh, sát thương cao"
+      },
+      {
+        "id": "elem_air",
+        "name_vi": "Khí",
+        "heat": 1,
+        "texture": -1,
+        "qualities_vi": ["Nóng", "Ẩm"],
+        "selectable_by_infuse": true,
+        "trait_vi": "Tốc độ cao, lan truyền rộng, đẩy/cuốn, dẫn truyền xa"
+      },
+      {
+        "id": "elem_water",
+        "name_vi": "Thủy",
+        "heat": -1,
+        "texture": -1,
+        "qualities_vi": ["Lạnh", "Ẩm"],
+        "selectable_by_infuse": true,
+        "trait_vi": "Dẻo dai, làm chậm, thấm ướt, duy trì và dẫn trạng thái"
+      },
+      {
+        "id": "elem_earth",
+        "name_vi": "Thổ",
+        "heat": -1,
+        "texture": 1,
+        "qualities_vi": ["Lạnh", "Khô"],
+        "selectable_by_infuse": true,
+        "trait_vi": "Cứng chắc, nặng, hấp thụ/chắn đòn, xuyên phá và đè nén"
+      }
+    ],
+    "transcendent_phase": {
+      "id": "aether",
+      "name_vi": "Tinh Chất",
+      "heat": 0,
+      "texture": 0,
+      "selectable_by_infuse": false,
+      "trait_vi": "Vượt lên trên 2 trục Tứ Tính; bỏ qua kháng nguyên tố & giáp thường, tạo Vụ Nổ Sụp Đổ hoặc Tia Phân Rã",
+      "activation_conditions": {
+        "required_distinct_elements": 4,
+        "min_share_per_element": 0.15,
+        "min_focus_stacks": 2,
+        "max_load_ratio_u": 1.25
+      },
+      "effects": {
+        "damage_multiplier": 1.8,
+        "ignore_element_resist": true,
+        "ignore_normal_armor": true,
+        "side_effect_overloaded_vi": "Rạn vòng & kiệt sức pháp sư khi kích hoạt trong vùng Quá tải (1.0 < U <= 1.25)"
+      }
+    }
+  },
+  "atoms": [
+    {
+      "id": "src_main",
+      "name_vi": "Nguồn Mana Chính",
+      "category": "source",
+      "category_vi": "Nguồn",
+      "slots": 1,
+      "base_load_g": 0.5,
+      "cast_time_sec": 0.25,
+      "in_types": [],
+      "out_types": ["Energy"],
+      "allowed_rings": [1],
+      "version": "0.1"
+    },
+    {
+      "id": "src_boost",
+      "name_vi": "Bơm Mana Phụ",
+      "category": "source",
+      "category_vi": "Nguồn",
+      "slots": 2,
+      "base_load_g": 2.5,
+      "cast_time_sec": 0.45,
+      "in_types": ["Energy"],
+      "out_types": ["Energy"],
+      "allowed_rings": [2, 3, 4, 5, 6, 7],
+      "version": "0.1"
+    },
+    {
+      "id": "Infuse",
+      "name_vi": "Nhuộm Hệ",
+      "category": "elemental",
+      "category_vi": "Nguyên tố",
+      "slots": 1,
+      "base_load_g": 0.8,
+      "cast_time_sec": 0.2,
+      "in_types": ["Energy"],
+      "out_types": ["Energy"],
+      "allowed_rings": [2, 3, 4, 5, 6, 7],
+      "version": "0.1"
+    },
+    {
+      "id": "InvertQuality",
+      "name_vi": "Đảo Tính Chất",
+      "category": "elemental",
+      "category_vi": "Nguyên tố",
+      "slots": 1,
+      "base_load_g": 1.2,
+      "cast_time_sec": 0.25,
+      "in_types": ["Energy"],
+      "out_types": ["Energy"],
+      "allowed_rings": [2, 3, 4, 5, 6, 7],
+      "version": "0.1"
+    },
+    {
+      "id": "Blend",
+      "name_vi": "Hòa Trộn",
+      "category": "elemental",
+      "category_vi": "Nguyên tố",
+      "slots": 2,
+      "base_load_g": 2.0,
+      "cast_time_sec": 0.4,
+      "in_types": ["Energy", "Energy"],
+      "out_types": ["Energy"],
+      "allowed_rings": [2, 3, 4, 5, 6, 7],
+      "version": "0.1"
+    },
+    {
+      "id": "Point",
+      "name_vi": "Điểm",
+      "category": "form",
+      "category_vi": "Hình thái",
+      "slots": 1,
+      "base_load_g": 0.8,
+      "cast_time_sec": 0.15,
+      "in_types": ["Energy", "Pos"],
+      "out_types": ["Energy", "Pos"],
+      "allowed_rings": [2, 3, 4, 5, 6, 7],
+      "version": "0.1"
+    },
+    {
+      "id": "Field",
+      "name_vi": "Vùng",
+      "category": "form",
+      "category_vi": "Hình thái",
+      "slots": 1,
+      "base_load_g": 1.4,
+      "cast_time_sec": 0.25,
+      "in_types": ["Energy", "Pos"],
+      "out_types": ["Energy", "Pos"],
+      "allowed_rings": [2, 3, 4, 5, 6, 7],
+      "version": "0.1"
+    },
+    {
+      "id": "Shell",
+      "name_vi": "Vỏ",
+      "category": "form",
+      "category_vi": "Hình thái",
+      "slots": 1,
+      "base_load_g": 1.4,
+      "cast_time_sec": 0.25,
+      "in_types": ["Energy", "Pos"],
+      "out_types": ["Energy", "Pos"],
+      "allowed_rings": [2, 3, 4, 5, 6, 7],
+      "version": "0.1"
+    },
+    {
+      "id": "Propel",
+      "name_vi": "Phóng",
+      "category": "kinematics",
+      "category_vi": "Động học",
+      "slots": 1,
+      "base_load_g": 1.0,
+      "cast_time_sec": 0.2,
+      "in_types": ["Energy", "Dir"],
+      "out_types": ["Energy", "Pos", "Dir"],
+      "allowed_rings": [2, 3, 4, 5, 6, 7],
+      "version": "0.1"
+    },
+    {
+      "id": "Anchor",
+      "name_vi": "Neo",
+      "category": "kinematics",
+      "category_vi": "Động học",
+      "slots": 1,
+      "base_load_g": 1.0,
+      "cast_time_sec": 0.2,
+      "in_types": ["Energy", "Pos", "Entity"],
+      "out_types": ["Energy", "Pos", "Entity"],
+      "allowed_rings": [2, 3, 4, 5, 6, 7],
+      "version": "0.1"
+    },
+    {
+      "id": "Fork",
+      "name_vi": "Tách",
+      "category": "transform",
+      "category_vi": "Biến đổi",
+      "slots": 1,
+      "base_load_g": 1.8,
+      "cast_time_sec": 0.3,
+      "in_types": ["Energy"],
+      "out_types": ["Energy", "Energy"],
+      "allowed_rings": [2, 3, 4, 5, 6, 7],
+      "version": "0.1"
+    },
+    {
+      "id": "Pulse",
+      "name_vi": "Nhịp",
+      "category": "transform",
+      "category_vi": "Biến đổi",
+      "slots": 1,
+      "base_load_g": 2.0,
+      "cast_time_sec": 0.35,
+      "in_types": ["Energy"],
+      "out_types": ["Energy"],
+      "allowed_rings": [2, 3, 4, 5, 6, 7],
+      "version": "0.1"
+    },
+    {
+      "id": "Focus",
+      "name_vi": "Nén",
+      "category": "transform",
+      "category_vi": "Biến đổi",
+      "slots": 1,
+      "base_load_g": 1.2,
+      "cast_time_sec": 0.3,
+      "in_types": ["Energy"],
+      "out_types": ["Energy"],
+      "allowed_rings": [2, 3, 4, 5, 6, 7],
+      "version": "0.1"
+    },
+    {
+      "id": "Stabilize",
+      "name_vi": "Ổn Định",
+      "category": "transform",
+      "category_vi": "Biến đổi",
+      "slots": 1,
+      "base_load_g": 0.5,
+      "cast_time_sec": 0.35,
+      "in_types": ["Energy"],
+      "out_types": ["Energy"],
+      "allowed_rings": [2, 3, 4, 5, 6, 7],
+      "version": "0.1"
+    },
+    {
+      "id": "Discharge",
+      "name_vi": "Xả",
+      "category": "impact",
+      "category_vi": "Tác động",
+      "slots": 1,
+      "base_load_g": 1.2,
+      "cast_time_sec": 0.2,
+      "in_types": ["Energy", "Pos"],
+      "out_types": [],
+      "allowed_rings": [2, 3, 4, 5, 6, 7],
+      "version": "0.1"
+    },
+    {
+      "id": "Absorb",
+      "name_vi": "Chắn",
+      "category": "impact",
+      "category_vi": "Tác động",
+      "slots": 1,
+      "base_load_g": 1.2,
+      "cast_time_sec": 0.2,
+      "in_types": ["Energy", "Entity"],
+      "out_types": [],
+      "allowed_rings": [2, 3, 4, 5, 6, 7],
+      "version": "0.1"
+    },
+    {
+      "id": "Impulse",
+      "name_vi": "Xung Lực",
+      "category": "impact",
+      "category_vi": "Tác động",
+      "slots": 1,
+      "base_load_g": 1.4,
+      "cast_time_sec": 0.25,
+      "in_types": ["Energy", "Pos", "Dir"],
+      "out_types": ["Entity"],
+      "allowed_rings": [2, 3, 4, 5, 6, 7],
+      "version": "0.1"
+    },
+    {
+      "id": "Bind",
+      "name_vi": "Trói",
+      "category": "impact",
+      "category_vi": "Tác động",
+      "slots": 1,
+      "base_load_g": 1.5,
+      "cast_time_sec": 0.25,
+      "in_types": ["Energy", "Entity"],
+      "out_types": ["Entity"],
+      "allowed_rings": [2, 3, 4, 5, 6, 7],
+      "version": "0.1"
+    },
+    {
+      "id": "Transmute",
+      "name_vi": "Biến Đổi Địa Hình",
+      "category": "impact",
+      "category_vi": "Tác động",
+      "slots": 1,
+      "base_load_g": 1.8,
+      "cast_time_sec": 0.35,
+      "in_types": ["Energy", "Pos"],
+      "out_types": ["Pos"],
+      "allowed_rings": [2, 3, 4, 5, 6, 7],
+      "version": "0.1"
+    },
+    {
+      "id": "Conduct",
+      "name_vi": "Truyền Dẫn",
+      "category": "impact",
+      "category_vi": "Tác động",
+      "slots": 1,
+      "base_load_g": 1.6,
+      "cast_time_sec": 0.25,
+      "in_types": ["Energy", "Entity"],
+      "out_types": ["Energy", "Entity"],
+      "allowed_rings": [2, 3, 4, 5, 6, 7],
+      "version": "0.1"
+    },
+    {
+      "id": "Extract",
+      "name_vi": "Rút / Triệt Tiêu",
+      "category": "impact",
+      "category_vi": "Tác động",
+      "slots": 1,
+      "base_load_g": 2.0,
+      "cast_time_sec": 0.35,
+      "in_types": ["Energy", "Pos"],
+      "out_types": ["Energy", "Pos"],
+      "allowed_rings": [2, 3, 4, 5, 6, 7],
+      "version": "0.1"
+    },
+    {
+      "id": "Self",
+      "name_vi": "Bản Thân",
+      "category": "sensor",
+      "category_vi": "Cảm biến",
+      "slots": 1,
+      "base_load_g": 0.4,
+      "cast_time_sec": 0.1,
+      "in_types": [],
+      "out_types": ["Entity", "Pos", "Dir"],
+      "allowed_rings": [2, 3, 4, 5, 6, 7],
+      "version": "0.1"
+    },
+    {
+      "id": "Scan",
+      "name_vi": "Quét",
+      "category": "sensor",
+      "category_vi": "Cảm biến",
+      "slots": 1,
+      "base_load_g": 1.2,
+      "cast_time_sec": 0.2,
+      "in_types": ["Pos"],
+      "out_types": ["Entity", "Pos"],
+      "allowed_rings": [2, 3, 4, 5, 6, 7],
+      "version": "0.1"
+    },
+    {
+      "id": "SenseState",
+      "name_vi": "Đọc Trạng Thái",
+      "category": "sensor",
+      "category_vi": "Cảm biến",
+      "slots": 1,
+      "base_load_g": 1.0,
+      "cast_time_sec": 0.15,
+      "in_types": ["Entity"],
+      "out_types": ["Entity"],
+      "allowed_rings": [2, 3, 4, 5, 6, 7],
+      "version": "0.1"
+    },
+    {
+      "id": "SenseEvent",
+      "name_vi": "Sự Kiện",
+      "category": "sensor",
+      "category_vi": "Cảm biến",
+      "slots": 1,
+      "base_load_g": 1.0,
+      "cast_time_sec": 0.15,
+      "in_types": ["Pos", "Entity"],
+      "out_types": ["Pos", "Entity"],
+      "allowed_rings": [2, 3, 4, 5, 6, 7],
+      "version": "0.1"
+    },
+    {
+      "id": "When",
+      "name_vi": "Chờ Đến Khi",
+      "category": "control",
+      "category_vi": "Điều khiển",
+      "slots": 2,
+      "base_load_g": 1.5,
+      "cast_time_sec": 0.3,
+      "in_types": ["Energy", "Pos"],
+      "out_types": ["Energy", "Pos", "Entity"],
+      "allowed_rings": [2, 3, 4, 5, 6, 7],
+      "version": "0.1"
+    },
+    {
+      "id": "BranchIf",
+      "name_vi": "Nếu – Thì",
+      "category": "control",
+      "category_vi": "Điều khiển",
+      "slots": 2,
+      "base_load_g": 1.8,
+      "cast_time_sec": 0.35,
+      "in_types": ["Energy", "Entity"],
+      "out_types": ["Energy", "Energy"],
+      "allowed_rings": [2, 3, 4, 5, 6, 7],
+      "version": "0.1"
+    },
+    {
+      "id": "RepeatWhile",
+      "name_vi": "Lặp Có Hạn",
+      "category": "control",
+      "category_vi": "Điều khiển",
+      "slots": 2,
+      "base_load_g": 2.2,
+      "cast_time_sec": 0.4,
+      "in_types": ["Energy"],
+      "out_types": ["Energy"],
+      "allowed_rings": [2, 3, 4, 5, 6, 7],
+      "version": "0.1"
+    },
+    {
+      "id": "DefCircle",
+      "name_vi": "Đóng Gói Vòng",
+      "category": "subcircle",
+      "category_vi": "Vòng Con",
+      "slots": 0,
+      "base_load_g": 0.0,
+      "cast_time_sec": 0.0,
+      "in_types": ["Energy"],
+      "out_types": ["Energy"],
+      "allowed_rings": [],
+      "version": "0.1"
+    },
+    {
+      "id": "Invoke",
+      "name_vi": "Gọi Vòng Con",
+      "category": "subcircle",
+      "category_vi": "Vòng Con",
+      "slots": 2,
+      "base_load_g": 1.5,
+      "cast_time_sec": 0.35,
+      "in_types": ["Energy", "Pos"],
+      "out_types": ["Energy", "Pos", "Entity"],
+      "allowed_rings": [2, 3, 4, 5, 6, 7],
+      "version": "0.1"
+    },
+    {
+      "id": "TopPort",
+      "name_vi": "Cổng Đỉnh",
+      "category": "port",
+      "category_vi": "Cổng Kết Nối (v0.2)",
+      "slots": 2,
+      "base_load_g": 1.5,
+      "cast_time_sec": 0.3,
+      "in_types": ["Energy", "Pos", "Dir"],
+      "out_types": ["Energy", "Pos", "Dir"],
+      "allowed_rings": [2, 3, 4, 5, 6, 7],
+      "version": "0.2"
+    },
+    {
+      "id": "BottomPort",
+      "name_vi": "Cổng Đáy",
+      "category": "port",
+      "category_vi": "Cổng Kết Nối (v0.2)",
+      "slots": 1,
+      "base_load_g": 0.8,
+      "cast_time_sec": 0.2,
+      "in_types": ["Energy", "Pos", "Dir"],
+      "out_types": ["Energy", "Pos", "Dir"],
+      "allowed_rings": [1],
+      "version": "0.2"
+    },
+    {
+      "id": "SyncPort",
+      "name_vi": "Cổng Đồng Niệm",
+      "category": "port",
+      "category_vi": "Cổng Kết Nối (v0.2)",
+      "slots": 2,
+      "base_load_g": 1.8,
+      "cast_time_sec": 0.35,
+      "in_types": ["Energy"],
+      "out_types": ["Energy"],
+      "allowed_rings": [2, 3, 4, 5, 6, 7],
+      "version": "0.2"
+    }
+  ],
+  "formulas": {
+    "axis_transition": {
+      "description_vi": "Hao hụt năng lượng và tải bổ sung theo khoảng cách trục Tứ Tính d trong {0, 1, 2}",
+      "by_distance": {
+        "0": { "relation_vi": "Đồng hệ", "energy_loss_rate": 0.0, "extra_load_g": 0.0 },
+        "1": { "relation_vi": "Kề nhau (Tương sinh)", "energy_loss_rate": 0.06, "extra_load_g": 1.5 },
+        "2": { "relation_vi": "Đối đỉnh (Xung khắc)", "energy_loss_rate": 0.18, "extra_load_g": 5.5 }
+      }
+    },
+    "mana_pressure": {
+      "description_vi": "Tải áp suất dòng chảy từ tổng ngân sách năng lượng: (M_total / reference_mana) ^ exponent",
+      "reference_mana": 25.0,
+      "exponent": 1.15
+    },
+    "src_boost_penalty": {
+      "description_vi": "Phạt quá tải áp suất và xung đột trục khi dùng Bơm Mana Phụ (Tế Đàn giảm 50% phạt & hao hụt trục; nhân đôi độc lập x2.0 nếu đặt trong Vòng Con, không bị giảm bởi hệ số truyền tải nội bộ)",
+      "pressure_coeff": 6.0,
+      "pressure_ratio_exponent": 1.5,
+      "subcircle_penalty_multiplier": 2.0,
+      "by_axis_distance": {
+        "0": { "extra_load_g": 0.5, "energy_loss_rate": 0.03 },
+        "1": { "extra_load_g": 2.0, "energy_loss_rate": 0.08 },
+        "2": { "extra_load_g": 6.5, "energy_loss_rate": 0.22 }
+      }
+    },
+    "focus_stacking": {
+      "description_vi": "Chồng nhiều tầng Nén (Focus): tăng mạnh mật độ sát thương đơn mục tiêu & xuyên giáp (chặn trần max_armor_penetration) nhưng tải G tăng theo hàm mũ",
+      "single_target_density_formula": "1 + 0.45 * n + 0.15 * n * (n - 1)",
+      "density_linear": 0.45,
+      "density_quadratic": 0.15,
+      "armor_penetration_by_stacks": {
+        "1": 0.15,
+        "2": 0.35,
+        "3": 0.60,
+        "4": 0.85
+      },
+      "max_armor_penetration": 0.85,
+      "radius_multiplier_per_stack": 0.65,
+      "extra_load_formula": "load_base * (load_exp_base ^ (n - 1) - 1)",
+      "load_base": 2.2,
+      "load_exp_base": 2.15
+    },
+    "stabilize_capacity": {
+      "description_vi": "Mỗi nút Ổn Định tăng sức chứa tải Cp theo lợi suất giảm dần",
+      "first_bonus_ratio": 0.22,
+      "diminishing_decay": 0.75
+    },
+    "subcircle_nesting": {
+      "description_vi": "Phí tải điều phối và hệ số truyền tải theo độ sâu lồng Vòng Con",
+      "max_inner_rings": 3,
+      "inner_ring_frame_loads": [0.3, 0.6, 0.8],
+      "max_depth_solo_v0_1": 2,
+      "max_depth_altar_or_sync_v0_2": 3,
+      "by_depth": {
+        "1": { "coordination_fee_g": 1.5, "inner_load_multiplier": 0.75, "cast_time_overhead_sec": 0.2 },
+        "2": { "coordination_fee_g": 3.8, "inner_load_multiplier": 0.90, "cast_time_overhead_sec": 0.4 },
+        "3": { "coordination_fee_g": 7.5, "inner_load_multiplier": 1.15, "cast_time_overhead_sec": 0.7 }
+      }
+    },
+    "capacity_hosts_and_sync": {
+      "default_caster_cp_base": 22.0,
+      "caster_tiers": {
+        "novice": { "name_vi": "Tân thủ", "cp_base": 16.0 },
+        "standard": { "name_vi": "Pháp sư chuẩn", "cp_base": 22.0 },
+        "archmage": { "name_vi": "Đại pháp sư", "cp_base": 28.0 }
+      },
+      "hosts": {
+        "hand_cast": {
+          "name_vi": "Niệm Tay",
+          "cp_multiplier": 1.0,
+          "axis_load_discount": 0.0,
+          "axis_loss_discount": 0.0,
+          "version": "0.1"
+        },
+        "altar_standard": {
+          "name_vi": "Tế Đàn Chuẩn",
+          "cp_multiplier": 1.6,
+          "axis_load_discount": 0.5,
+          "axis_loss_discount": 0.5,
+          "version": "0.2"
+        }
+      },
+      "sync_casters": {
+        "1": { "name_vi": "Đơn lẻ (1 pháp sư)", "cp_multiplier": 1.0, "sync_window_sec": 0.0 },
+        "2": { "name_vi": "Đồng Niệm 2 người", "cp_multiplier": 1.65, "sync_window_sec": 0.5 },
+        "3": { "name_vi": "Đồng Niệm 3 người", "cp_multiplier": 2.2, "sync_window_sec": 0.5 }
+      }
+    },
+    "cast_time": {
+      "description_vi": "Các ký hiệu trên CÙNG 1 vành chạy song song nên thời gian niệm mỗi vành = max(cast_time các nút trên vành) + phụ phí đồng bộ mỗi nút thêm; tổng thời gian niệm = tổng các vành",
+      "parallel_node_overhead_sec": 0.08
+    },
+    "instability_scale": {
+      "formula": "U = G / Cp",
+      "tiers": [
+        {
+          "id": "stable",
+          "name_vi": "Ổn định",
+          "min_u": 0.0,
+          "max_u": 0.75,
+          "max_inclusive": false,
+          "extra_energy_leak": 0.0,
+          "backlash_risk_vi": "Không có (0%)"
+        },
+        {
+          "id": "strained",
+          "name_vi": "Căng tải",
+          "min_u": 0.75,
+          "max_u": 1.0,
+          "max_inclusive": true,
+          "extra_energy_leak": 0.0,
+          "backlash_risk_vi": "Rung nhẹ, hiệu suất chiến thuật tối ưu"
+        },
+        {
+          "id": "overloaded",
+          "name_vi": "Quá tải",
+          "min_u": 1.0,
+          "max_u": 1.25,
+          "max_inclusive": true,
+          "extra_energy_leak": 0.05,
+          "backlash_risk_vi": "Phản chấn nhẹ, rạn tia lửa; vẫn đủ ngưỡng giữ chuyển pha Aether"
+        },
+        {
+          "id": "critical",
+          "name_vi": "Nguy kịch",
+          "min_u": 1.25,
+          "max_u": 1.5,
+          "max_inclusive": true,
+          "extra_energy_leak": 0.15,
+          "backlash_risk_vi": "Phản chấn mạnh, nguy cơ vỡ vòng cao (>50%); không thể giữ Aether"
+        },
+        {
+          "id": "shattered",
+          "name_vi": "Vỡ vòng",
+          "min_u": 1.5,
+          "max_u": null,
+          "max_inclusive": false,
+          "extra_energy_leak": 1.0,
+          "backlash_risk_vi": "Vòng sụp đổ hoàn toàn, nổ ngược vào người niệm"
+        }
+      ]
+    }
+  }
+}

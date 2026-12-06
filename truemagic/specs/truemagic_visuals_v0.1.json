@@ -1,0 +1,789 @@
+{
+  "schema_version": "0.1.0",
+  "project": "TrueMagic",
+  "spec_name_vi": "Đặc Tả Thị Giác & Hệ Ký Hiệu Hình Học TrueMagic v0.1",
+  "aesthetic_theme": {
+    "id": "western_alchemy_astrolabe",
+    "name_vi": "Giả Kim Thuật & Thiên Văn Phương Tây (Astrolabe & Ars Magna)",
+    "canvas_bg": "#0B0F1A",
+    "ring_stroke_base": "#C8A86B",
+    "ring_stroke_alpha": 0.35,
+    "tick_mark_color": "#E6CFA0",
+    "text_primary": "#F1F5F9",
+    "text_muted": "#94A3B8",
+    "font_ui_vi": "Be Vietnam Pro, Inter, sans-serif",
+    "font_mono": "JetBrains Mono, monospace"
+  },
+  "slot_geometry": {
+    "0": {
+      "layout_type": "blueprint_medallion",
+      "name_vi": "Huy hiệu đóng gói (0 ô — ngoài vành)",
+      "arc_span_slots": 0,
+      "radius_px": 20,
+      "description_vi": "Hiển thị trong thư viện Vòng Con hoặc tiêu đề trình soạn thảo hàm, không chiếm ô trên vành vòng cha."
+    },
+    "1": {
+      "layout_type": "single_node",
+      "name_vi": "Khung đơn gọn (1 ô)",
+      "arc_span_slots": 1,
+      "radius_px": 20,
+      "description_vi": "Khung hình học đối xứng tâm nhỏ gọn, nằm trọn trong 1 ô trên chu vi vành."
+    },
+    "2": {
+      "layout_type": "double_arc_capsule",
+      "name_vi": "Viên nang cong đồng tâm (2 ô)",
+      "arc_span_slots": 2,
+      "capsule_thickness_px": 34,
+      "rivet_radius_px": 3.5,
+      "description_vi": "Khung viên nang cong bám theo cung tròn của vành, chiếm trọn 2 ô liền kề với 2 chốt đồng ở hai đầu."
+    }
+  },
+  "data_types": {
+    "Energy": {
+      "id": "Energy",
+      "name_vi": "Năng Lượng",
+      "color": "#F5D061",
+      "dynamic_element_tint": true,
+      "stroke_width": 3.5,
+      "line_style": "solid",
+      "dash_pattern": [],
+      "glow": true,
+      "arrow_style": "filled_chevron",
+      "flow_particles": true,
+      "readability_cue_vi": "Nét liền dày rực sáng, đổi màu theo nguyên tố đang chảy"
+    },
+    "Pos": {
+      "id": "Pos",
+      "name_vi": "Tọa Độ",
+      "color": "#34D399",
+      "dynamic_element_tint": false,
+      "stroke_width": 1.75,
+      "line_style": "dotted",
+      "dash_pattern": [2, 5],
+      "glow": false,
+      "arrow_style": "crosshair_dot",
+      "flow_particles": false,
+      "readability_cue_vi": "Nét chấm tròn xanh ngọc, đầu tâm ngắm chữ thập"
+    },
+    "Dir": {
+      "id": "Dir",
+      "name_vi": "Hướng",
+      "color": "#F472B6",
+      "dynamic_element_tint": false,
+      "stroke_width": 2.0,
+      "line_style": "dashed",
+      "dash_pattern": [8, 5],
+      "glow": false,
+      "arrow_style": "open_vector_arrow",
+      "flow_particles": false,
+      "readability_cue_vi": "Nét gạch đứt hồng thiên văn, mũi tên vector rỗng sắc nét"
+    },
+    "Entity": {
+      "id": "Entity",
+      "name_vi": "Thực Thể",
+      "color": "#A78BFA",
+      "dynamic_element_tint": false,
+      "stroke_width": 2.25,
+      "line_style": "dash_dot",
+      "dash_pattern": [10, 4, 2, 4],
+      "glow": false,
+      "arrow_style": "diamond_node",
+      "flow_particles": false,
+      "readability_cue_vi": "Nét gạch–chấm tím oải hương, đầu hình thoi có chấm tâm"
+    }
+  },
+  "elements": {
+    "axes_visual_rules": {
+      "heat": {
+        "positive_hot": "triangle_up",
+        "negative_cold": "triangle_down",
+        "rule_vi": "Tam giác đỉnh LÊN = Nóng (+1); Tam giác đỉnh XUỐNG = Lạnh (-1)"
+      },
+      "texture": {
+        "positive_dry": "no_crossbar_crisp",
+        "negative_wet": "with_crossbar_fluid",
+        "rule_vi": "Không gạch ngang & góc sắc = Khô (+1); Có gạch ngang cắt 1/3 từ đỉnh = Ẩm (-1)"
+      }
+    },
+    "base_elements": {
+      "elem_fire": {
+        "id": "elem_fire",
+        "name_vi": "Hỏa",
+        "heat": 1,
+        "texture": 1,
+        "color_primary": "#FF5A26",
+        "color_highlight": "#FFB36B",
+        "color_bg": "#2D1108",
+        "glyph_shape": "triangle_up_plain",
+        "primitives": [
+          { "type": "polygon", "points": [[0, -0.78], [0.72, 0.56], [-0.72, 0.56]], "closed": true },
+          { "type": "circle", "cx": 0, "cy": 0.12, "r": 0.12, "fill": true }
+        ],
+        "description_vi": "Tam giác đều đỉnh lên, không gạch ngang, chấm lõi sáng ở giữa"
+      },
+      "elem_air": {
+        "id": "elem_air",
+        "name_vi": "Khí",
+        "heat": 1,
+        "texture": -1,
+        "color_primary": "#5CE1E6",
+        "color_highlight": "#CCF9FF",
+        "color_bg": "#0B2830",
+        "glyph_shape": "triangle_up_barred",
+        "primitives": [
+          { "type": "polygon", "points": [[0, -0.78], [0.72, 0.56], [-0.72, 0.56]], "closed": true },
+          { "type": "line", "x1": -0.58, "y1": -0.18, "x2": 0.58, "y2": -0.18 }
+        ],
+        "description_vi": "Tam giác đều đỉnh lên, có gạch ngang cắt ở 1/3 phía đỉnh"
+      },
+      "elem_water": {
+        "id": "elem_water",
+        "name_vi": "Thủy",
+        "heat": -1,
+        "texture": -1,
+        "color_primary": "#2E7CF6",
+        "color_highlight": "#93C5FD",
+        "color_bg": "#0A1D3D",
+        "glyph_shape": "triangle_down_barred",
+        "primitives": [
+          { "type": "polygon", "points": [[0, 0.78], [0.72, -0.56], [-0.72, -0.56]], "closed": true },
+          { "type": "line", "x1": -0.58, "y1": 0.18, "x2": 0.58, "y2": 0.18 }
+        ],
+        "description_vi": "Tam giác đều đỉnh xuống, có gạch ngang cắt ở 1/3 phía đáy đỉnh"
+      },
+      "elem_earth": {
+        "id": "elem_earth",
+        "name_vi": "Thổ",
+        "heat": -1,
+        "texture": 1,
+        "color_primary": "#C99A49",
+        "color_highlight": "#F3D58D",
+        "color_bg": "#2B200D",
+        "glyph_shape": "triangle_down_plain",
+        "primitives": [
+          { "type": "polygon", "points": [[0, 0.78], [0.72, -0.56], [-0.72, -0.56]], "closed": true },
+          { "type": "rect", "x": -0.14, "y": -0.24, "w": 0.28, "h": 0.28, "fill": true }
+        ],
+        "description_vi": "Tam giác đều đỉnh xuống, không gạch ngang, khối vuông đặc ở lõi"
+      }
+    },
+    "transcendent_phase": {
+      "aether": {
+        "id": "aether",
+        "name_vi": "Tinh Chất",
+        "heat": 0,
+        "texture": 0,
+        "color_primary": "#E8D5FF",
+        "color_highlight": "#FFFFFF",
+        "color_aura": "#B266FF",
+        "color_bg": "#1A0E2E",
+        "glyph_shape": "octagram_celestial_core",
+        "primitives": [
+          { "type": "polygon", "points": [[0, -0.82], [0.22, -0.22], [0.82, 0], [0.22, 0.22], [0, 0.82], [-0.22, 0.22], [-0.82, 0], [-0.22, -0.22]], "closed": true },
+          { "type": "polygon", "points": [[0.56, -0.56], [0.56, 0.56], [-0.56, 0.56], [-0.56, -0.56]], "closed": true, "dashed": true },
+          { "type": "circle", "cx": 0, "cy": 0, "r": 0.22, "fill": true }
+        ],
+        "description_vi": "Ngôi sao bát giác bạch kim–tím tinh vân (4 cực hội tụ vào lõi tròn sáng)"
+      }
+    }
+  },
+  "category_frames": {
+    "source": {
+      "name_vi": "Nguồn",
+      "frame_shape": "double_circle",
+      "color": "#F5D061",
+      "bg_fill": "#261E0A"
+    },
+    "elemental": {
+      "name_vi": "Nguyên tố",
+      "frame_shape": "hexagon",
+      "color": "#EAB308",
+      "bg_fill": "#241D09"
+    },
+    "form": {
+      "name_vi": "Hình thái",
+      "frame_shape": "rounded_square",
+      "color": "#94A3B8",
+      "bg_fill": "#131C2B"
+    },
+    "kinematics": {
+      "name_vi": "Động học",
+      "frame_shape": "diamond",
+      "color": "#2DD4BF",
+      "bg_fill": "#0B2423"
+    },
+    "transform": {
+      "name_vi": "Biến đổi",
+      "frame_shape": "octagon",
+      "color": "#818CF8",
+      "bg_fill": "#141630"
+    },
+    "impact": {
+      "name_vi": "Tác động",
+      "frame_shape": "starburst_shield",
+      "color": "#FB7185",
+      "bg_fill": "#290F17"
+    },
+    "sensor": {
+      "name_vi": "Cảm biến",
+      "frame_shape": "vesica_eye",
+      "color": "#34D399",
+      "bg_fill": "#09241B"
+    },
+    "control": {
+      "name_vi": "Điều khiển",
+      "frame_shape": "beveled_capsule",
+      "color": "#F59E0B",
+      "bg_fill": "#261807"
+    },
+    "subcircle": {
+      "name_vi": "Vòng Con",
+      "frame_shape": "epicycle_orbit",
+      "color": "#C084FC",
+      "bg_fill": "#1D102E"
+    },
+    "port": {
+      "name_vi": "Cổng Kết Nối (v0.2)",
+      "frame_shape": "sacred_portal",
+      "color": "#38BDF8",
+      "bg_fill": "#0B2033"
+    }
+  },
+  "atoms": {
+    "src_main": {
+      "id": "src_main",
+      "name_vi": "Nguồn Mana Chính",
+      "category": "source",
+      "slots": 1,
+      "layout_type": "single_node",
+      "symbol_code": "SUN",
+      "primitives": [
+        { "type": "circle", "cx": 0, "cy": 0, "r": 0.42 },
+        { "type": "circle", "cx": 0, "cy": 0, "r": 0.14, "fill": true },
+        { "type": "radial_rays", "count": 8, "r_in": 0.50, "r_out": 0.78 }
+      ],
+      "description_vi": "Đĩa Mặt Trời giả kim 8 tia hướng tâm bao quanh hạt nhân Prima Materia"
+    },
+    "src_boost": {
+      "id": "src_boost",
+      "name_vi": "Bơm Mana Phụ",
+      "category": "source",
+      "slots": 2,
+      "layout_type": "double_arc_capsule",
+      "symbol_code": "BST",
+      "primitives": [
+        { "type": "circle", "cx": -0.85, "cy": 0, "r": 0.28 },
+        { "type": "circle", "cx": 0.85, "cy": 0, "r": 0.28 },
+        { "type": "circle", "cx": 0, "cy": 0, "r": 0.42 },
+        { "type": "chevron", "cx": -0.16, "cy": 0, "size": 0.24, "dir": "up" },
+        { "type": "chevron", "cx": 0.16, "cy": 0, "size": 0.24, "dir": "up" }
+      ],
+      "description_vi": "Viên nang 2 ô gồm 2 khoang tích mana hai bên dồn vào lõi tăng áp kép ở giữa"
+    },
+    "Infuse": {
+      "id": "Infuse",
+      "name_vi": "Nhuộm Hệ",
+      "category": "elemental",
+      "slots": 1,
+      "layout_type": "single_node",
+      "symbol_code": "INF",
+      "primitives": [
+        { "type": "polygon", "points": [[0, -0.58], [0.52, 0.42], [-0.52, 0.42]], "closed": true },
+        { "type": "circle", "cx": 0, "cy": 0.08, "r": 0.16 }
+      ],
+      "description_vi": "Tam giác nguyên tố đặt trong khung lục giác (tự đổi hình & màu theo nguyên tố chọn)"
+    },
+    "InvertQuality": {
+      "id": "InvertQuality",
+      "name_vi": "Đảo Tính Chất",
+      "category": "elemental",
+      "slots": 1,
+      "layout_type": "single_node",
+      "symbol_code": "INV",
+      "primitives": [
+        { "type": "arc_arrow", "cx": 0, "cy": 0, "r": 0.56, "start_deg": 20, "end_deg": 160 },
+        { "type": "arc_arrow", "cx": 0, "cy": 0, "r": 0.56, "start_deg": 200, "end_deg": 340 },
+        { "type": "line", "x1": -0.32, "y1": 0, "x2": 0.32, "y2": 0 }
+      ],
+      "description_vi": "Hai cung mũi tên đảo chiều ôm trục chia đôi sáng/tối (dọc = Đảo Nhiệt, ngang = Đảo Kết Cấu)"
+    },
+    "Blend": {
+      "id": "Blend",
+      "name_vi": "Hòa Trộn",
+      "category": "elemental",
+      "slots": 2,
+      "layout_type": "double_arc_capsule",
+      "symbol_code": "BLD",
+      "primitives": [
+        { "type": "circle", "cx": -0.45, "cy": 0, "r": 0.52 },
+        { "type": "circle", "cx": 0.45, "cy": 0, "r": 0.52 },
+        { "type": "circle", "cx": 0, "cy": 0, "r": 0.16, "fill": true }
+      ],
+      "description_vi": "Viên nang 2 ô chứa hai vòng tròn giao thoa Venn hội tụ thành thấu kính trung tâm"
+    },
+    "Point": {
+      "id": "Point",
+      "name_vi": "Điểm",
+      "category": "form",
+      "slots": 1,
+      "layout_type": "single_node",
+      "symbol_code": "PNT",
+      "primitives": [
+        { "type": "circle", "cx": 0, "cy": 0, "r": 0.22, "fill": true },
+        { "type": "line", "x1": 0, "y1": -0.68, "x2": 0, "y2": -0.34 },
+        { "type": "line", "x1": 0, "y1": 0.34, "x2": 0, "y2": 0.68 },
+        { "type": "line", "x1": -0.68, "y1": 0, "x2": -0.34, "y2": 0 },
+        { "type": "line", "x1": 0.34, "y1": 0, "x2": 0.68, "y2": 0 }
+      ],
+      "description_vi": "Tâm điểm đặc kèm 4 vạch chữ thập hội tụ vào 1 tọa độ duy nhất"
+    },
+    "Field": {
+      "id": "Field",
+      "name_vi": "Vùng",
+      "category": "form",
+      "slots": 1,
+      "layout_type": "single_node",
+      "symbol_code": "FLD",
+      "primitives": [
+        { "type": "circle", "cx": 0, "cy": 0, "r": 0.64, "dashed": true },
+        { "type": "circle", "cx": 0, "cy": 0, "r": 0.36, "dashed": true },
+        { "type": "circle", "cx": 0, "cy": 0, "r": 0.10, "fill": true }
+      ],
+      "description_vi": "Hai vòng tròn đồng tâm nét đứt mở rộng vùng không gian từ tâm"
+    },
+    "Shell": {
+      "id": "Shell",
+      "name_vi": "Vỏ",
+      "category": "form",
+      "slots": 1,
+      "layout_type": "single_node",
+      "symbol_code": "SHL",
+      "primitives": [
+        { "type": "arc", "cx": 0, "cy": 0, "r": 0.62, "start_deg": -215, "end_deg": 35, "stroke_scale": 1.6 },
+        { "type": "arc", "cx": 0, "cy": 0, "r": 0.42, "start_deg": -215, "end_deg": 35 }
+      ],
+      "description_vi": "Hai vòng cung dày đồng tâm ôm che chắn lớp vỏ bảo vệ"
+    },
+    "Propel": {
+      "id": "Propel",
+      "name_vi": "Phóng",
+      "category": "kinematics",
+      "slots": 1,
+      "layout_type": "single_node",
+      "symbol_code": "PRP",
+      "primitives": [
+        { "type": "chevron", "cx": 0, "cy": -0.18, "size": 0.42, "dir": "up" },
+        { "type": "chevron", "cx": 0, "cy": 0.24, "size": 0.42, "dir": "up" }
+      ],
+      "description_vi": "Hai mũi tên chữ V kép hướng ra ngoài biểu thị lực phóng động học"
+    },
+    "Anchor": {
+      "id": "Anchor",
+      "name_vi": "Neo",
+      "category": "kinematics",
+      "slots": 1,
+      "layout_type": "single_node",
+      "symbol_code": "ANC",
+      "primitives": [
+        { "type": "circle", "cx": 0, "cy": -0.45, "r": 0.15 },
+        { "type": "line", "x1": 0, "y1": -0.30, "x2": 0, "y2": 0.55 },
+        { "type": "line", "x1": -0.32, "y1": -0.10, "x2": 0.32, "y2": -0.10 },
+        { "type": "arc", "cx": 0, "cy": 0.15, "r": 0.44, "start_deg": 20, "end_deg": 160 }
+      ],
+      "description_vi": "Biểu tượng mỏ neo thiên văn cố định vào tọa độ hoặc thực thể"
+    },
+    "Fork": {
+      "id": "Fork",
+      "name_vi": "Tách",
+      "category": "transform",
+      "slots": 1,
+      "layout_type": "single_node",
+      "symbol_code": "FRK",
+      "primitives": [
+        { "type": "line", "x1": 0, "y1": 0.60, "x2": 0, "y2": 0.05 },
+        { "type": "line", "x1": 0, "y1": 0.05, "x2": -0.46, "y2": -0.50 },
+        { "type": "line", "x1": 0, "y1": 0.05, "x2": 0.46, "y2": -0.50 },
+        { "type": "circle", "cx": -0.46, "cy": -0.50, "r": 0.10, "fill": true },
+        { "type": "circle", "cx": 0.46, "cy": -0.50, "r": 0.10, "fill": true }
+      ],
+      "description_vi": "Nhánh chữ Y đối xứng chia một dòng năng lượng thành hai luồng song song"
+    },
+    "Pulse": {
+      "id": "Pulse",
+      "name_vi": "Nhịp",
+      "category": "transform",
+      "slots": 1,
+      "layout_type": "single_node",
+      "symbol_code": "PLS",
+      "primitives": [
+        { "type": "polyline", "points": [[-0.65, 0], [-0.35, 0], [-0.18, -0.52], [0.12, 0.52], [0.32, 0], [0.65, 0]] }
+      ],
+      "description_vi": "Đường sóng xung nhịp đều đặn theo chu kỳ thời gian"
+    },
+    "Focus": {
+      "id": "Focus",
+      "name_vi": "Nén",
+      "category": "transform",
+      "slots": 1,
+      "layout_type": "single_node",
+      "symbol_code": "FCS",
+      "primitives": [
+        { "type": "circle", "cx": 0, "cy": 0, "r": 0.16, "fill": true },
+        { "type": "arrow", "x1": -0.62, "y1": -0.62, "x2": -0.22, "y2": -0.22 },
+        { "type": "arrow", "x1": 0.62, "y1": -0.62, "x2": 0.22, "y2": -0.22 },
+        { "type": "arrow", "x1": -0.62, "y1": 0.62, "x2": -0.22, "y2": 0.22 },
+        { "type": "arrow", "x1": 0.62, "y1": 0.62, "x2": 0.22, "y2": 0.22 }
+      ],
+      "description_vi": "Bốn mũi tên từ 4 góc ép chặt năng lượng vào một điểm lõi mật độ cao"
+    },
+    "Stabilize": {
+      "id": "Stabilize",
+      "name_vi": "Ổn Định",
+      "category": "transform",
+      "slots": 1,
+      "layout_type": "single_node",
+      "symbol_code": "STB",
+      "primitives": [
+        { "type": "ellipse", "cx": 0, "cy": 0, "rx": 0.62, "ry": 0.26, "rot_deg": 45 },
+        { "type": "ellipse", "cx": 0, "cy": 0, "rx": 0.62, "ry": 0.26, "rot_deg": -45 },
+        { "type": "circle", "cx": 0, "cy": 0, "r": 0.14, "fill": true }
+      ],
+      "description_vi": "Hai vòng con quay hồi chuyển chéo nhau giữ ổn định trục vòng ma pháp"
+    },
+    "Discharge": {
+      "id": "Discharge",
+      "name_vi": "Xả",
+      "category": "impact",
+      "slots": 1,
+      "layout_type": "single_node",
+      "symbol_code": "DSC",
+      "primitives": [
+        { "type": "radial_rays", "count": 6, "r_in": 0.18, "r_out": 0.68 },
+        { "type": "circle", "cx": 0, "cy": 0, "r": 0.16, "fill": true }
+      ],
+      "description_vi": "Sáu tia phóng thích bùng nổ tỏa ra ngoài từ tâm năng lượng"
+    },
+    "Absorb": {
+      "id": "Absorb",
+      "name_vi": "Chắn",
+      "category": "impact",
+      "slots": 1,
+      "layout_type": "single_node",
+      "symbol_code": "ABS",
+      "primitives": [
+        { "type": "polygon", "points": [[0, -0.58], [0.52, -0.32], [0.42, 0.28], [0, 0.64], [-0.42, 0.28], [-0.52, -0.32]], "closed": true },
+        { "type": "line", "x1": 0, "y1": -0.34, "x2": 0, "y2": 0.34 }
+      ],
+      "description_vi": "Biểu tượng khiên lục giác cổ điển hấp thụ đòn tấn công"
+    },
+    "Impulse": {
+      "id": "Impulse",
+      "name_vi": "Xung Lực",
+      "category": "impact",
+      "slots": 1,
+      "layout_type": "single_node",
+      "symbol_code": "IMP",
+      "primitives": [
+        { "type": "arc", "cx": -0.25, "cy": 0, "r": 0.36, "start_deg": -55, "end_deg": 55 },
+        { "type": "arc", "cx": -0.10, "cy": 0, "r": 0.56, "start_deg": -55, "end_deg": 55 },
+        { "type": "arrow", "x1": -0.55, "y1": 0, "x2": 0.58, "y2": 0 }
+      ],
+      "description_vi": "Sóng xung kích hai lớp kèm mũi tên lực đẩy/kéo cơ học"
+    },
+    "Bind": {
+      "id": "Bind",
+      "name_vi": "Trói",
+      "category": "impact",
+      "slots": 1,
+      "layout_type": "single_node",
+      "symbol_code": "BND",
+      "primitives": [
+        { "type": "ellipse", "cx": -0.22, "cy": 0, "rx": 0.36, "ry": 0.22, "rot_deg": -35 },
+        { "type": "ellipse", "cx": 0.22, "cy": 0, "rx": 0.36, "ry": 0.22, "rot_deg": -35 }
+      ],
+      "description_vi": "Hai mắt xích lồng khóa chặt giữ chân hoặc phong tỏa thực thể"
+    },
+    "Transmute": {
+      "id": "Transmute",
+      "name_vi": "Biến Đổi Địa Hình",
+      "category": "impact",
+      "slots": 1,
+      "layout_type": "single_node",
+      "symbol_code": "TRM",
+      "primitives": [
+        { "type": "polygon", "points": [[0, -0.60], [0.55, -0.28], [0.55, 0.28], [0, 0.60], [-0.55, 0.28], [-0.55, -0.28]], "closed": true },
+        { "type": "line", "x1": -0.55, "y1": 0, "x2": 0.55, "y2": 0 },
+        { "type": "line", "x1": -0.28, "y1": 0.28, "x2": 0.28, "y2": 0.28 }
+      ],
+      "description_vi": "Khối địa tầng lục giác chia lớp trên–dưới biểu thị chuyển hóa bề mặt"
+    },
+    "Conduct": {
+      "id": "Conduct",
+      "name_vi": "Truyền Dẫn",
+      "category": "impact",
+      "slots": 1,
+      "layout_type": "single_node",
+      "symbol_code": "CND",
+      "primitives": [
+        { "type": "circle", "cx": -0.52, "cy": 0.18, "r": 0.14, "fill": true },
+        { "type": "circle", "cx": 0.52, "cy": -0.18, "r": 0.14, "fill": true },
+        { "type": "polyline", "points": [[-0.40, 0.12], [-0.08, -0.24], [0.08, 0.24], [0.40, -0.12]] }
+      ],
+      "description_vi": "Tia dẫn truyền zíc-zắc nối hai điểm thực thể (phép chuỗi / tiếp mana)"
+    },
+    "Extract": {
+      "id": "Extract",
+      "name_vi": "Rút / Triệt Tiêu",
+      "category": "impact",
+      "slots": 1,
+      "layout_type": "single_node",
+      "symbol_code": "EXT",
+      "primitives": [
+        { "type": "circle", "cx": 0, "cy": 0, "r": 0.24 },
+        { "type": "arc_arrow", "cx": 0, "cy": 0, "r": 0.56, "start_deg": 0, "end_deg": 100 },
+        { "type": "arc_arrow", "cx": 0, "cy": 0, "r": 0.56, "start_deg": 120, "end_deg": 220 },
+        { "type": "arc_arrow", "cx": 0, "cy": 0, "r": 0.56, "start_deg": 240, "end_deg": 340 }
+      ],
+      "description_vi": "Ba cung xoáy hút rút ngược vào khoảng trống chân không ở tâm"
+    },
+    "Self": {
+      "id": "Self",
+      "name_vi": "Bản Thân",
+      "category": "sensor",
+      "slots": 1,
+      "layout_type": "single_node",
+      "symbol_code": "SLF",
+      "primitives": [
+        { "type": "circle", "cx": 0, "cy": -0.26, "r": 0.20 },
+        { "type": "arc", "cx": 0, "cy": 0.50, "r": 0.44, "start_deg": -155, "end_deg": -25 }
+      ],
+      "description_vi": "Biểu tượng pháp sư tại tâm (đầu & cung vai) lấy ngữ cảnh bản thân"
+    },
+    "Scan": {
+      "id": "Scan",
+      "name_vi": "Quét",
+      "category": "sensor",
+      "slots": 1,
+      "layout_type": "single_node",
+      "symbol_code": "SCN",
+      "primitives": [
+        { "type": "line", "x1": -0.45, "y1": 0.45, "x2": 0.45, "y2": -0.45 },
+        { "type": "arc", "cx": -0.45, "cy": 0.45, "r": 0.52, "start_deg": -85, "end_deg": -5 },
+        { "type": "arc", "cx": -0.45, "cy": 0.45, "r": 0.85, "start_deg": -85, "end_deg": -5 },
+        { "type": "circle", "cx": 0.20, "cy": -0.10, "r": 0.10, "fill": true }
+      ],
+      "description_vi": "Quạt quét radar thiên văn kèm chấm dò tìm thực thể trong vùng"
+    },
+    "SenseState": {
+      "id": "SenseState",
+      "name_vi": "Đọc Trạng Thái",
+      "category": "sensor",
+      "slots": 1,
+      "layout_type": "single_node",
+      "symbol_code": "STA",
+      "primitives": [
+        { "type": "line", "x1": -0.58, "y1": 0, "x2": 0.58, "y2": 0 },
+        { "type": "line", "x1": 0, "y1": -0.58, "x2": 0, "y2": 0.58 },
+        { "type": "circle", "cx": 0.28, "cy": -0.28, "r": 0.14, "fill": true }
+      ],
+      "description_vi": "Hệ trục chữ thập Tứ Tính với điểm đo định vị trạng thái thực thể"
+    },
+    "SenseEvent": {
+      "id": "SenseEvent",
+      "name_vi": "Sự Kiện",
+      "category": "sensor",
+      "slots": 1,
+      "layout_type": "single_node",
+      "symbol_code": "EVT",
+      "primitives": [
+        { "type": "circle", "cx": 0, "cy": 0.16, "r": 0.34, "dashed": true },
+        { "type": "polyline", "points": [[0.14, -0.60], [-0.14, -0.05], [0.12, -0.05], [-0.12, 0.46]] }
+      ],
+      "description_vi": "Tia kích hoạt chạm vào vòng cảm biến bắt khoảnh khắc va chạm/sự kiện"
+    },
+    "When": {
+      "id": "When",
+      "name_vi": "Chờ Đến Khi",
+      "category": "control",
+      "slots": 2,
+      "layout_type": "double_arc_capsule",
+      "symbol_code": "WHN",
+      "primitives": [
+        { "type": "polygon", "points": [[-0.28, -0.45], [0.28, -0.45], [-0.28, 0.45], [0.28, 0.45]], "closed": true },
+        { "type": "arrow", "x1": 0.48, "y1": 0, "x2": 1.05, "y2": 0 },
+        { "type": "circle", "cx": -0.82, "cy": 0, "r": 0.18, "dashed": true }
+      ],
+      "description_vi": "Viên nang 2 ô gồm điểm chờ sự kiện, đồng hồ cát ở tâm và mũi tên mở cổng xả"
+    },
+    "BranchIf": {
+      "id": "BranchIf",
+      "name_vi": "Nếu – Thì",
+      "category": "control",
+      "slots": 2,
+      "layout_type": "double_arc_capsule",
+      "symbol_code": "IFB",
+      "primitives": [
+        { "type": "polygon", "points": [[0, -0.42], [0.42, 0], [0, 0.42], [-0.42, 0]], "closed": true },
+        { "type": "line", "x1": 0.42, "y1": -0.10, "x2": 1.02, "y2": -0.34 },
+        { "type": "line", "x1": 0.42, "y1": 0.10, "x2": 1.02, "y2": 0.34, "dashed": true },
+        { "type": "line", "x1": -1.02, "y1": 0, "x2": -0.42, "y2": 0 }
+      ],
+      "description_vi": "Viên nang 2 ô có hình thoi quyết định ở tâm rẽ ra nhánh Đúng (nét liền) và Sai (nét đứt)"
+    },
+    "RepeatWhile": {
+      "id": "RepeatWhile",
+      "name_vi": "Lặp Có Hạn",
+      "category": "control",
+      "slots": 2,
+      "layout_type": "double_arc_capsule",
+      "symbol_code": "RPT",
+      "primitives": [
+        { "type": "arc_arrow", "cx": 0, "cy": 0, "r": 0.46, "start_deg": 25, "end_deg": 325 },
+        { "type": "line", "x1": -0.18, "y1": -0.16, "x2": -0.18, "y2": 0.16 },
+        { "type": "line", "x1": 0, "y1": -0.16, "x2": 0, "y2": 0.16 },
+        { "type": "line", "x1": 0.18, "y1": -0.16, "x2": 0.18, "y2": 0.16 }
+      ],
+      "description_vi": "Viên nang 2 ô chứa vòng lặp mũi tên khép kín với vạch đếm giới hạn bên trong"
+    },
+    "DefCircle": {
+      "id": "DefCircle",
+      "name_vi": "Đóng Gói Vòng",
+      "category": "subcircle",
+      "slots": 0,
+      "layout_type": "blueprint_medallion",
+      "symbol_code": "DEF",
+      "primitives": [
+        { "type": "circle", "cx": 0, "cy": 0, "r": 0.64 },
+        { "type": "circle", "cx": 0, "cy": 0, "r": 0.40, "dashed": true },
+        { "type": "circle", "cx": 0, "cy": 0, "r": 0.16, "fill": true }
+      ],
+      "description_vi": "Con dấu thư viện 3 vành đồng tâm thu nhỏ dùng để định nghĩa và lưu trữ Vòng Con"
+    },
+    "Invoke": {
+      "id": "Invoke",
+      "name_vi": "Gọi Vòng Con",
+      "category": "subcircle",
+      "slots": 2,
+      "layout_type": "double_arc_capsule",
+      "symbol_code": "INVk",
+      "epicycle_render": true,
+      "primitives": [
+        { "type": "circle", "cx": 0, "cy": 0, "r": 0.56 },
+        { "type": "circle", "cx": 0, "cy": 0, "r": 0.34, "dashed": true },
+        { "type": "circle", "cx": 0, "cy": 0, "r": 0.12, "fill": true },
+        { "type": "circle", "cx": -0.88, "cy": 0, "r": 0.14 },
+        { "type": "circle", "cx": 0.88, "cy": 0, "r": 0.14 }
+      ],
+      "description_vi": "Viên nang quỹ đạo 2 ô mang đĩa Vòng Con 3 vành xoay quanh tâm theo mô hình Epicycle"
+    },
+    "TopPort": {
+      "id": "TopPort",
+      "name_vi": "Cổng Đỉnh",
+      "category": "port",
+      "slots": 2,
+      "layout_type": "double_arc_capsule",
+      "symbol_code": "TOP",
+      "primitives": [
+        { "type": "ellipse", "cx": 0, "cy": 0.18, "rx": 0.68, "ry": 0.24 },
+        { "type": "arrow", "x1": 0, "y1": 0.22, "x2": 0, "y2": -0.58 },
+        { "type": "chevron", "cx": 0, "cy": -0.32, "size": 0.34, "dir": "up" }
+      ],
+      "description_vi": "Viên nang 2 ô dạng cổng mở chiếu cột sáng mũi tên kép thẳng lên vòng tầng trên (v0.2)"
+    },
+    "BottomPort": {
+      "id": "BottomPort",
+      "name_vi": "Cổng Đáy",
+      "category": "port",
+      "slots": 1,
+      "layout_type": "single_node",
+      "symbol_code": "BTM",
+      "primitives": [
+        { "type": "circle", "cx": 0, "cy": 0, "r": 0.58, "dashed": true },
+        { "type": "polygon", "points": [[-0.42, -0.35], [0.42, -0.35], [0.16, 0.35], [-0.16, 0.35]], "closed": true },
+        { "type": "circle", "cx": 0, "cy": 0, "r": 0.14, "fill": true }
+      ],
+      "description_vi": "Đĩa thu tâm Vòng 1 dạng phễu hứng dòng năng lượng từ tầng dưới lên (v0.2)"
+    },
+    "SyncPort": {
+      "id": "SyncPort",
+      "name_vi": "Cổng Đồng Niệm",
+      "category": "port",
+      "slots": 2,
+      "layout_type": "double_arc_capsule",
+      "symbol_code": "SNC",
+      "primitives": [
+        { "type": "circle", "cx": -0.40, "cy": 0, "r": 0.42 },
+        { "type": "circle", "cx": 0.40, "cy": 0, "r": 0.42 },
+        { "type": "polyline", "points": [[-0.85, 0], [-0.55, -0.20], [-0.25, 0.20], [0.25, -0.20], [0.55, 0.20], [0.85, 0]] }
+      ],
+      "description_vi": "Viên nang 2 ô gồm 2 vòng tròn khóa giao pha kèm đường sóng đồng bộ đa pháp sư (v0.2)"
+    }
+  },
+  "epicycle_states": {
+    "idle": {
+      "name_vi": "Trạng thái chờ (Idle / Armed)",
+      "scale": 0.85,
+      "opacity": 0.65,
+      "rotation_deg_per_sec": -12.0,
+      "orbit_line_style": "dashed",
+      "glow_intensity": 0.2,
+      "description_vi": "Vòng Con thu nhẹ, quay chậm ngược chiều kim đồng hồ dọc vành chờ tín hiệu kích hoạt"
+    },
+    "active": {
+      "name_vi": "Trạng thái kích hoạt (Active / Firing)",
+      "scale": 1.15,
+      "opacity": 1.0,
+      "rotation_deg_per_sec": 90.0,
+      "orbit_line_style": "solid",
+      "glow_intensity": 1.0,
+      "description_vi": "Vòng Con phóng nhẹ, bừng sáng theo màu nguyên tố, tăng tốc xoay và giải phóng hiệu ứng"
+    }
+  },
+  "instability_visuals": {
+    "stable": {
+      "id": "stable",
+      "name_vi": "Ổn định",
+      "color": "#34D399",
+      "jitter_px": 0.0,
+      "crack_level": 0,
+      "pulse_hz": 0.0,
+      "description_vi": "Ánh sáng đều, khung đồng thau sắc gọn, vòng quay êm"
+    },
+    "strained": {
+      "id": "strained",
+      "name_vi": "Căng tải",
+      "color": "#FBBF24",
+      "jitter_px": 0.5,
+      "crack_level": 0,
+      "pulse_hz": 1.0,
+      "description_vi": "Ánh vàng rực hơn, rung cực nhẹ — vùng hiệu suất chiến thuật tối ưu"
+    },
+    "overloaded": {
+      "id": "overloaded",
+      "name_vi": "Quá tải",
+      "color": "#FB923C",
+      "jitter_px": 1.5,
+      "crack_level": 1,
+      "pulse_hz": 2.2,
+      "description_vi": "Rung rõ, phát tia lửa rạn li ti dọc vành; vẫn giữ được ngưỡng Aether"
+    },
+    "critical": {
+      "id": "critical",
+      "name_vi": "Nguy kịch",
+      "color": "#EF4444",
+      "jitter_px": 3.0,
+      "crack_level": 2,
+      "pulse_hz": 4.0,
+      "description_vi": "Rung giật mạnh, vết nứt đỏ cắt ngang vành, nhấp nháy cảnh báo nhanh"
+    },
+    "shattered": {
+      "id": "shattered",
+      "name_vi": "Vỡ vòng",
+      "color": "#DC2626",
+      "jitter_px": 6.0,
+      "crack_level": 3,
+      "pulse_hz": 8.0,
+      "description_vi": "Các cung vành gãy rời tản ra ngoài, lõi tắt sáng và phát xung nổ ngược"
+    }
+  }
+}

@@ -1,0 +1,83 @@
+"""TrueMagic v0.1 — Bộ Biên Dịch & Mô Phỏng Lõi Python."""
+
+from .engine import (
+    PARALLEL_IMPACT_COMBOS,
+    ComboEffect,
+    SimulationResult,
+    compile_and_simulate,
+)
+from .model import (
+    CircleGraph,
+    Edge,
+    ExecutionHost,
+    RingNode,
+    SubCircleDef,
+)
+from .presets import (
+    get_all_presets,
+    preset_1_fire_bolt,
+    preset_2_vortex_chain,
+    preset_3_hyper_focus_beam,
+    preset_4_firebolt_vacuum_subcircle,
+    preset_5a_aether_solo_hand,
+    preset_5b_aether_altar_stab,
+    preset_5c_aether_sync2_altar,
+    preset_6_smart_counter_shield,
+)
+from .spec import (
+    AETHER_ID,
+    BASE_ELEMENT_IDS,
+    SPEC_PATH,
+    VALID_INVERT_AXES,
+    TrueMagicSpec,
+    axis_distance,
+    invert_quality,
+    load_spec,
+)
+from .validator import (
+    DEAD_CODE,
+    INPUT_PORT_NODE_ID,
+    RESOURCE_LIMIT_ERROR,
+    SYNTAX_ERROR,
+    TYPE_COMPATIBILITY_ERROR,
+    Diagnostic,
+    ValidationResult,
+    validate_circle,
+)
+
+__all__ = [
+    "AETHER_ID",
+    "BASE_ELEMENT_IDS",
+    "DEAD_CODE",
+    "INPUT_PORT_NODE_ID",
+    "PARALLEL_IMPACT_COMBOS",
+    "RESOURCE_LIMIT_ERROR",
+    "SPEC_PATH",
+    "SYNTAX_ERROR",
+    "TYPE_COMPATIBILITY_ERROR",
+    "VALID_INVERT_AXES",
+    "CircleGraph",
+    "ComboEffect",
+    "Diagnostic",
+    "Edge",
+    "ExecutionHost",
+    "RingNode",
+    "SimulationResult",
+    "SubCircleDef",
+    "TrueMagicSpec",
+    "ValidationResult",
+    "axis_distance",
+    "compile_and_simulate",
+    "get_all_presets",
+    "invert_quality",
+    "load_spec",
+    "preset_1_fire_bolt",
+    "preset_2_vortex_chain",
+    "preset_3_hyper_focus_beam",
+    "preset_4_firebolt_vacuum_subcircle",
+    "preset_5a_aether_solo_hand",
+    "preset_5b_aether_altar_stab",
+    "preset_5c_aether_sync2_altar",
+    "preset_6_smart_counter_shield",
+    "validate_circle",
+]
