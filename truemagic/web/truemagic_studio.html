@@ -728,6 +728,139 @@
       border-color: #fde68a !important;
       box-shadow: 0 0 14px rgba(245, 158, 11, 0.45);
     }
+    .btn-support {
+      border-color: rgba(251, 113, 133, 0.55);
+      background: linear-gradient(135deg, rgba(251, 113, 133, 0.2), rgba(245, 158, 11, 0.14));
+      color: #ffe4e6;
+    }
+    .btn-support:hover {
+      border-color: #fda4af;
+      background: linear-gradient(135deg, rgba(251, 113, 133, 0.34), rgba(245, 158, 11, 0.24));
+    }
+    .support-modal-box {
+      width: min(560px, 94vw);
+      background: #0d1323;
+      border: 1px solid var(--brass);
+      border-radius: 12px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72);
+    }
+    .support-mission {
+      background: rgba(200, 168, 107, 0.08);
+      border-left: 3px solid var(--brass);
+      border-radius: 6px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      color: #e2e8f0;
+      line-height: 1.55;
+    }
+    .support-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .support-card {
+      background: #0b0f1a;
+      border: 1px solid rgba(200, 168, 107, 0.25);
+      border-radius: 8px;
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .support-card h4 { font-size: 12px; color: var(--brass-light); }
+    .support-card p { font-size: 11px; color: var(--text-muted); line-height: 1.4; }
+    .support-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: auto;
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border-brass-strong);
+      background: rgba(200, 168, 107, 0.14);
+      color: var(--brass-light);
+      cursor: pointer;
+    }
+    .support-link:hover { background: rgba(200, 168, 107, 0.28); }
+    .support-qr-box {
+      background: #0b0f1a;
+      border: 1px solid rgba(200, 168, 107, 0.35);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: grid;
+      grid-template-columns: 168px 1fr;
+      gap: 14px;
+      align-items: center;
+    }
+    @media (max-width: 540px) {
+      .support-qr-box { grid-template-columns: 1fr; text-align: center; }
+    }
+    .vietqr-frame {
+      background: #ffffff;
+      border-radius: 8px;
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 168px;
+    }
+    .vietqr-frame img {
+      width: 100%;
+      max-width: 156px;
+      height: auto;
+      display: block;
+      border-radius: 4px;
+    }
+    .bank-details {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+    .bank-details strong { color: var(--brass-light); }
+    .bank-acct-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .bank-acct-num {
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #f8fafc;
+      letter-spacing: 0.5px;
+    }
+    .qr-amount-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 2px;
+    }
+    .qr-amt-btn {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      padding: 3px 7px;
+      border-radius: 5px;
+      border: 1px solid rgba(200, 168, 107, 0.3);
+      background: #131b30;
+      color: #cbd5e1;
+      cursor: pointer;
+    }
+    .qr-amt-btn.active, .qr-amt-btn:hover {
+      border-color: var(--brass-light);
+      background: rgba(200, 168, 107, 0.24);
+      color: var(--brass-light);
+    }
     .muted-empty {
       color: var(--text-muted);
       font-size: 11px;
@@ -754,6 +887,7 @@
       </div>
     </div>
     <div class="topbar-actions">
+      <button class="btn btn-support" id="btnSupportModal">♥ Ủng hộ</button>
       <button class="btn" id="btnGlyphGuide">📖 Bảng Ký Hiệu</button>
       <button class="btn" id="btnJsonModal">⇄ Xuất / Nhập JSON</button>
       <button class="btn btn-danger" id="btnClearToRing1">↺ Xóa sạch về Vòng 1</button>
@@ -913,6 +1047,55 @@
       </section>
     </aside>
   </main>
+
+  <!-- MODAL ỦNG HỘ & SỨ MỆNH DỰ ÁN -->
+  <div class="modal-backdrop" id="supportModal">
+    <div class="support-modal-box">
+      <div class="section-title" style="margin-bottom:0;">
+        <span>♥ Ủng Hộ Dự Án TrueMagic</span>
+        <button class="btn btn-sm" id="btnCloseSupport">✕ Đóng</button>
+      </div>
+      <div class="support-mission">
+        <strong>Sứ mệnh dự án:</strong> TrueMagic được xây dựng nhằm <strong>hệ thống hóa phép thuật</strong> thành một ngôn ngữ có cấu trúc logic chặt chẽ — giúp phép thuật trong các câu chuyện trở nên hợp lý hơn và mang lại <strong>chiều sâu thực sự cho thế giới giả tưởng</strong>.
+      </div>
+      <div class="support-cards">
+        <div class="support-card">
+          <h4>★ Tặng Sao trên GitHub</h4>
+          <p>Cách ủng hộ miễn phí và thiết thực nhất để giúp nhiều tác giả và người làm thế giới giả tưởng biết tới TrueMagic.</p>
+          <a class="support-link" href="https://github.com/phatbh4/TrueMagic-language" target="_blank" rel="noopener noreferrer">★ Mở GitHub &amp; Star</a>
+        </div>
+        <div class="support-card">
+          <h4>✦ Góp Ý &amp; Đề Xuất Phép Mới</h4>
+          <p>Chia sẻ ý tưởng tổ hợp, quy luật nguyên tố hoặc lỗi bạn gặp phải để cùng hoàn thiện mốc v0.2 (Tháp Vòng &amp; Giả Kim).</p>
+          <a class="support-link" href="https://github.com/phatbh4/TrueMagic-language/issues" target="_blank" rel="noopener noreferrer">✎ Gửi Góp Ý (Issues)</a>
+        </div>
+      </div>
+      <!-- VIETQR ĐỘNG TPBANK -->
+      <div class="support-qr-box">
+        <div class="vietqr-frame">
+          <img id="studioVietQrImg" alt="Mã VietQR ủng hộ TrueMagic — TPBank 10001189727" loading="lazy" />
+        </div>
+        <div class="bank-details">
+          <div><strong>☕ Mời Tác Giả Một Ly Cà Phê (VietQR Động)</strong></div>
+          <div>Ngân hàng: <strong style="color:#f8fafc;">TPBank</strong> · Chủ TK: <strong style="color:#f8fafc;">Đoàn Việt Phát</strong></div>
+          <div class="bank-acct-row">
+            <span>STK:</span>
+            <span class="bank-acct-num">1000 1189 727</span>
+            <button class="btn btn-sm" id="btnCopyBankAcct">📋 Sao chép STK</button>
+          </div>
+          <div>Nội dung: <code style="color:var(--brass-light);">Ung ho du an TrueMagic</code></div>
+          <div class="qr-amount-row" id="studioQrAmounts">
+            <button class="qr-amt-btn active" data-amt="0">Tự nhập</button>
+            <button class="qr-amt-btn" data-amt="20000">20k</button>
+            <button class="qr-amt-btn" data-amt="50000">50k</button>
+            <button class="qr-amt-btn" data-amt="100000">100k</button>
+            <button class="qr-amt-btn" data-amt="200000">200k</button>
+          </div>
+          <div id="bankCopyMsg" style="font-size:10.5px;color:#34d399;min-height:14px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- MODAL BẢNG HƯỚNG DẪN NGÔN NGỮ KÝ HIỆU TRUEMAGIC -->
   <div class="modal-backdrop" id="glyphGuideModal">
@@ -4718,6 +4901,45 @@
       castAnim.running = false;
       shatterSim = null;
       syncCastButtonUI();
+    });
+
+    // Modal Ủng hộ dự án + VietQR động TPBank
+    const supportModal = document.getElementById("supportModal");
+    const studioVietQrImg = document.getElementById("studioVietQrImg");
+    const bankCopyMsg = document.getElementById("bankCopyMsg");
+
+    function updateStudioVietQr(amount) {
+      const amtNum = Number(amount) || 0;
+      const params = new URLSearchParams({
+        addInfo: "Ung ho du an TrueMagic",
+        accountName: "DOAN VIET PHAT"
+      });
+      if (amtNum > 0) params.set("amount", String(amtNum));
+      studioVietQrImg.src = `https://img.vietqr.io/image/TPB-10001189727-compact2.png?${params.toString()}`;
+    }
+
+    document.getElementById("btnSupportModal").addEventListener("click", () => {
+      if (!studioVietQrImg.src) updateStudioVietQr(0);
+      supportModal.classList.add("open");
+    });
+    document.getElementById("btnCloseSupport").addEventListener("click", () => supportModal.classList.remove("open"));
+    supportModal.addEventListener("click", (e) => { if (e.target === supportModal) supportModal.classList.remove("open"); });
+
+    document.querySelectorAll("#studioQrAmounts .qr-amt-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#studioQrAmounts .qr-amt-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        updateStudioVietQr(btn.dataset.amt);
+      });
+    });
+
+    document.getElementById("btnCopyBankAcct").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText("10001189727");
+        bankCopyMsg.textContent = "✓ Đã sao chép STK TPBank: 10001189727";
+      } catch {
+        bankCopyMsg.textContent = "STK TPBank: 10001189727 (Đoàn Việt Phát)";
+      }
     });
 
     // Modal Bảng Hướng Dẫn Ngôn Ngữ Ký Hiệu TrueMagic (render trực tiếp bằng Canvas từ spec)

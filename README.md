@@ -1,28 +1,71 @@
-﻿# Arcane Language — Hệ Ngôn Ngữ Ma Pháp 5 Tầng (Standalone)
+﻿# TrueMagic — Ngôn Ngữ Vòng Ma Pháp 7 Tầng (`v0.1`)
 
-Dự án độc lập tách riêng phần **Ngôn ngữ Ma Pháp** từ *Arcane Pipe* để nghiên cứu, mở rộng và phát triển song song (cả logic biên dịch DSL lẫn hệ thống hoa văn thị giác).
+> **Sứ mệnh dự án:** Hệ thống hóa phép thuật thành một ngôn ngữ có tính logic chặt chẽ — giúp phép thuật trong các câu chuyện trở nên hợp lý, nhất quán và mang lại chiều sâu thực sự cho thế giới giả tưởng.
 
-## Cấu trúc dự án
-- `simulator/` & `specs/`: Bộ biên dịch & đặc tả chuẩn Python cho **Arcane Pipe DSL `3.2.0-partB`** (5 tầng: Nguồn → Nguyên tố → Thể truyền → Xử lý → Tác động, 18 ký hiệu, công thức quá tải `U`, phân nhánh, vòng lặp, ổn định).
-- `tests/`: Bộ 83 bài kiểm thử Python (`pytest`).
-- `client/`: Dự án Godot 4.7 gọn nhẹ gồm:
-  - `scripts/core/`: Port GDScript 100% tương đương (`ArcaneCircleCompiler`, `ArcaneSpecLoader`, `ArcanePipelineEngine`...).
-  - `scripts/visuals/arcane_circle_renderer.gd`: Bộ vẽ **Ngôn ngữ Hoa văn Vòng Ma Pháp 5 tầng** (18 ký hiệu + 3 Phù hiệu tâm + 16 biến thể song nguyên tố 70/30).
-  - `shaders/arcane_circle_instability.gdshader`: Shader 4 tầng bất ổn theo tỷ số tải `U`.
-  - `tests/run_golden_tests.gd`: Bộ 24 Golden Parity tests xác minh kết quả Python ↔ GDScript khớp tuyệt đối.
-- `web/`:
-  - `arcane_circle_5tier_grammar.html`: **Bản HTML thử nghiệm tương tác** (xem từng ký hiệu lẻ theo 5 tầng và thử kết hợp trực tiếp trong trình duyệt).
-  - `arcane_pipe_motifs_sheet.jpg`: Bảng tư liệu hoa văn tham khảo.
-- `docs/game_design/`: Đặc tả đầy đủ DSL (`v3.1.0-partA` → `v3.2.0-partB`).
-- `.agents/rules/MAGIC_CIRCLE_GRAMMAR_LOCK.md`: Quy tắc khóa cứng hình học 18 ký hiệu & 3 Phù hiệu tâm (yêu cầu xác nhận 2 lần trước khi sửa).
+- **Chơi thử & Ghép phép trực tiếp trên Web (GitHub Pages):** https://phatbh4.github.io/TrueMagic-language/
+- **Mở thẳng TrueMagic Studio:** `./truemagic/web/truemagic_studio.html`
 
-## Cách chạy nhanh
-1. **Mở bản HTML thử nghiệm:** Mở trực tiếp `web/arcane_circle_5tier_grammar.html` bằng trình duyệt bất kỳ.
-2. **Chạy Python tests:**
-   ```powershell
-   d:\Code\arcane-pipe\.venv\Scripts\pytest -q
-   ```
-3. **Chạy Godot Golden Parity tests (24/24):**
-   ```powershell
-   Godot_v4.7.2-stable_win64_console.exe --headless --path d:\Code\arcane-language\client --script res://tests/run_golden_tests.gd
-   ```
+---
+
+## 1. Triết Lý & Đặc Điểm Cốt Lõi
+
+- **Visual Dataflow trên 7 vòng đồng tâm:** Vòng 1 khóa cứng làm `Nguồn Mana Chính`, Vòng 2–7 sắp xếp tự do với sức chứa theo chu vi (`1, 2, 3, 4, 5, 6, 8` ô), hỗ trợ 4 loại dữ liệu ngữ cảnh (`Năng Lượng`, `Tọa Độ`, `Hướng`, `Thực Thể`).
+- **Đại số Tứ Đại & Tứ Tính Aristotle:** 4 nguyên tố (*Hỏa – Khí – Thủy – Thổ*) sinh ra từ 2 trục tính chất (*Nóng/Lạnh × Khô/Ẩm*), kết hợp trạng thái chuyển pha **`Tinh Chất (Aether)`** khi hội tụ cân bằng cả 4 hệ.
+- **Hàm Ma Pháp (Vòng Con — Epicycle):** Đóng gói chuỗi phép thành Vòng Con xoay quanh quỹ đạo vành cha với cơ chế kiểm tra chống đệ quy vô hạn.
+- **2 Định luật bất biến:**
+  1. **Bảo toàn năng lượng:** Mọi nhánh tách, vòng lặp hay vòng con đều chia sẻ chung ngân sách từ nguồn.
+  2. **Độ cụ thể có giá:** Càng nhiều nhánh, điều kiện, chuyển trục, nén áp hay lồng vòng con → tải `G` càng tăng; tỷ số `U = G / Cp` quyết định 5 trạng thái bất ổn từ *Ổn định* tới *Vỡ vòng*.
+
+---
+
+## 2. Cấu Trúc Thư Mục
+
+```text
+TrueMagic-language/
+├── index.html                                # Trang giới thiệu chính (GitHub Pages)
+├── README.md
+├── docs/
+│   └── language_v2_research_notes.md         # Ghi chú nghiên cứu triết học & 6 trụ cột
+└── truemagic/
+    ├── docs/
+    │   ├── TRUEMAGIC_CHARTER.md              # Hiến chương khởi tạo dự án
+    │   ├── TRUEMAGIC_MASTER_SPEC.md          # Tài liệu tổng ngôn ngữ v0.1
+    │   ├── TRUEMAGIC_PLAN.md                 # Lộ trình v0.1 -> v0.2
+    │   ├── TRUEMAGIC_HANDOVER.md             # Tóm tắt tiến độ & bàn giao
+    │   ├── 01A_7RINGS_AND_IMPACTS.md         # 7 vòng, khóa V1, 7 Tác động & Tổ hợp
+    │   ├── 01B_SUBCIRCLE_FUNCTIONS.md        # Vòng Con (Epicycle) & chống đệ quy
+    │   ├── 01C_STACK_AND_SYNC_PORTS.md       # Chuẩn 3 cổng v0.2 (Xếp chồng & Đồng niệm)
+    │   ├── 02_MATH_AND_BALANCE.md            # Công thức tải G, Cp, U & cân bằng
+    │   └── 03_GLYPH_ALPHABET.md              # 33 ký hiệu, 10 khung nhóm & chuẩn Hybrid B+A
+    ├── specs/
+    │   ├── truemagic_v0.1.json               # Đặc tả toán học & 33 nguyên tử
+    │   └── truemagic_visuals_v0.1.json       # Tọa độ hình học chuẩn hóa của 33 ký hiệu
+    ├── simulator/                            # Bộ biên dịch & mô phỏng lõi Python
+    │   ├── model.py, spec.py, validator.py, engine.py, presets.py
+    │   └── experiments/verify_math_v0_1.py
+    ├── tests/
+    │   └── test_truemagic_compiler.py        # Bộ kiểm thử đơn vị (pytest)
+    └── web/
+        └── truemagic_studio.html             # Phòng Thí Nghiệm Web tiếng Việt (chạy offline/online)
+```
+
+---
+
+## 3. Cách Chạy Thử Trên Máy
+
+### Mở Web Studio (Không cần cài đặt)
+Mở trực tiếp file `truemagic/web/truemagic_studio.html` (hoặc `index.html`) bằng Chrome / Edge / Firefox.
+
+### Chạy Bộ Mô Phỏng & Kiểm Thử Python
+```bash
+python -m pytest truemagic/tests
+```
+
+---
+
+## 4. Ủng Hộ & Đóng Góp
+
+Nếu **TrueMagic** giúp ích cho câu chuyện, thế giới giả tưởng hoặc dự án game của bạn:
+- ★ **Tặng 1 Star** cho kho lưu trữ này trên GitHub.
+- ✎ Mở **Issues** để đề xuất tổ hợp phép mới hoặc góp ý cân bằng công thức.
+- ♥ Nhấn nút **`♥ Ủng hộ`** ngay trên thanh công cụ của **TrueMagic Studio**.

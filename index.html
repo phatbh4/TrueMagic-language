@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TrueMagic — Hệ Thống Hóa Ngôn Ngữ Ma Pháp 7 Vòng</title>
+  <meta name="description" content="Hệ thống hóa phép thuật thành ngôn ngữ luồng dữ liệu trực quan 7 vòng đồng tâm — giúp phép thuật trong các câu chuyện logic hơn và mang lại chiều sâu cho thế giới giả tưởng." />
+  <meta property="og:title" content="TrueMagic — Ngôn Ngữ Vòng Ma Pháp 7 Tầng" />
+  <meta property="og:description" content="Hệ thống hóa phép thuật có tính logic chặt chẽ cho thế giới giả tưởng. Ghép vòng phép 7 tầng, chạy mô phỏng tải U và xem vòng ma pháp Astrolabe trực tiếp trên trình duyệt." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #070a12;
+      --bg-card: rgba(16, 22, 38, 0.84);
+      --brass: #c8a86b;
+      --brass-light: #e8ce96;
+      --ivory: #fbf0d4;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at 50% 24%, #141d38 0%, #0b0f1a 50%, var(--bg-deep) 100%);
+      color: var(--text-main);
+      font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+    }
+    .container {
+      width: min(980px, 92vw);
+      margin: 0 auto;
+      padding: 44px 0 56px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+    .hero {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      padding: 28px 20px;
+      border-radius: 16px;
+      background: linear-gradient(180deg, rgba(20, 28, 52, 0.65), rgba(11, 15, 26, 0.85));
+      border: 1px solid rgba(200, 168, 107, 0.32);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    }
+    .sigil {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      border: 1.5px solid var(--brass);
+      display: grid;
+      place-items: center;
+      color: var(--ivory);
+      font-size: 30px;
+      box-shadow: 0 0 28px rgba(200, 168, 107, 0.3), inset 0 0 16px rgba(200, 168, 107, 0.15);
+    }
+    .eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--brass-light);
+    }
+    h1 {
+      font-size: clamp(26px, 4.2vw, 40px);
+      font-weight: 700;
+      color: var(--ivory);
+      letter-spacing: -0.3px;
+    }
+    .mission {
+      max-width: 680px;
+      font-size: 15px;
+      color: #cbd5e1;
+    }
+    .mission strong { color: var(--brass-light); }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 8px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid rgba(200, 168, 107, 0.4);
+      background: #131b30;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .btn:hover { background: #1c2745; border-color: var(--brass-light); transform: translateY(-1px); }
+    .btn-primary {
+      background: linear-gradient(135deg, #e8ce96, #b88c42);
+      color: #090d16;
+      border-color: #fbf0d4;
+      box-shadow: 0 0 22px rgba(200, 168, 107, 0.35);
+    }
+    .btn-primary:hover { background: linear-gradient(135deg, #fbf0d4, #d2a454); color: #090d16; }
+    .btn-support {
+      border-color: rgba(251, 113, 133, 0.55);
+      background: linear-gradient(135deg, rgba(251, 113, 133, 0.2), rgba(245, 158, 11, 0.14));
+      color: #ffe4e6;
+    }
+    .btn-support:hover { border-color: #fda4af; background: linear-gradient(135deg, rgba(251, 113, 133, 0.32), rgba(245, 158, 11, 0.24)); }
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid rgba(200, 168, 107, 0.22);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+    .card h2 {
+      font-size: 14.5px;
+      color: var(--brass-light);
+      margin-bottom: 8px;
+    }
+    .card p { font-size: 13px; color: var(--text-muted); }
+    .support-band {
+      background: linear-gradient(135deg, rgba(200, 168, 107, 0.1), rgba(251, 113, 133, 0.08));
+      border: 1px solid rgba(200, 168, 107, 0.32);
+      border-radius: 14px;
+      padding: 22px 24px;
+      display: grid;
+      grid-template-columns: 1fr 220px;
+      gap: 22px;
+      align-items: center;
+    }
+    @media (max-width: 700px) {
+      .support-band { grid-template-columns: 1fr; }
+    }
+    .support-band h3 { font-size: 16px; color: var(--ivory); margin-bottom: 6px; }
+    .support-band p { font-size: 13px; color: #cbd5e1; margin-bottom: 10px; }
+    .bank-box {
+      background: rgba(11, 15, 26, 0.78);
+      border: 1px solid rgba(200, 168, 107, 0.28);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 12.5px;
+      color: #cbd5e1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .bank-box strong { color: var(--brass-light); }
+    .acct-code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+    .amt-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+    .amt-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: 6px;
+      border: 1px solid rgba(200, 168, 107, 0.32);
+      background: #131b30;
+      color: #cbd5e1;
+      cursor: pointer;
+    }
+    .amt-pill.active, .amt-pill:hover {
+      border-color: var(--brass-light);
+      background: rgba(200, 168, 107, 0.25);
+      color: var(--ivory);
+    }
+    .qr-panel {
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+    }
+    .qr-panel img { width: 100%; max-width: 200px; height: auto; display: block; border-radius: 6px; }
+    .qr-caption { font-size: 10.5px; color: #334155; font-weight: 600; text-align: center; }
+    footer {
+      text-align: center;
+      padding: 16px;
+      font-size: 12px;
+      color: var(--text-muted);
+      border-top: 1px solid rgba(200, 168, 107, 0.16);
+    }
+    footer a { color: var(--brass-light); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <section class="hero">
+      <div class="sigil" aria-hidden="true">✦</div>
+      <div class="eyebrow">TrueMagic v0.1 · Visual Magic Language &amp; Simulator</div>
+      <h1>Hệ Thống Hóa Phép Thuật Cho Thế Giới Giả Tưởng</h1>
+      <p class="mission">
+        <strong>TrueMagic</strong> là một ngôn ngữ vòng ma pháp theo luồng dữ liệu (Visual Dataflow) được xây dựng nhằm
+        <strong>hệ thống hóa phép thuật có tính logic chặt chẽ</strong> — giúp phép thuật trong các câu chuyện trở nên hợp lý, nhất quán và mang lại chiều sâu thực sự cho thế giới giả tưởng.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="./truemagic/web/truemagic_studio.html">✦ Mở TrueMagic Studio</a>
+        <a class="btn" href="https://github.com/phatbh4/TrueMagic-language" target="_blank" rel="noopener noreferrer">★ Xem Mã Nguồn (GitHub)</a>
+        <a class="btn btn-support" href="#ung-ho">♥ Ủng Hộ Dự Án</a>
+      </div>
+    </section>
+
+    <section class="pillars">
+      <article class="card">
+        <h2>1. Cấu Trúc 7 Vòng &amp; 2 Định Luật</h2>
+        <p>Mọi phép thuật đi từ <strong>Vòng 1 (Nguồn Mana)</strong> ra tới Vòng 7 theo 4 loại dữ liệu (<em>Năng Lượng, Tọa Độ, Hướng, Thực Thể</em>), tuân thủ tuyệt đối <strong>Bảo toàn năng lượng</strong> và <strong>Độ cụ thể có giá</strong>.</p>
+      </article>
+      <article class="card">
+        <h2>2. Đại Số Tứ Tính Aristotle &amp; Aether</h2>
+        <p>4 nguyên tố <em>Hỏa – Khí – Thủy – Thổ</em> sinh ra từ 2 trục <em>Nóng/Lạnh × Khô/Ẩm</em>. Đảo tính chất và hòa trộn đều tính được hao hụt chính xác; hội tụ đủ 4 hệ ở áp suất cực đại sẽ chuyển pha thành <strong>Tinh Chất (Aether)</strong>.</p>
+      </article>
+      <article class="card">
+        <h2>3. Hàm Vòng Con &amp; Vật Lý Quá Tải</h2>
+        <p>Đóng gói phép thành <strong>Vòng Con (Epicycle)</strong> xoay quanh quỹ đạo, kiểm tra chỉ số quá tải <code>U = G / Cp</code> theo 5 cấp độ và mô phỏng trực quan hiện tượng <strong>vỡ vòng</strong> khi phép vượt ngưỡng chịu đựng.</p>
+      </article>
+    </section>
+
+    <section class="support-band" id="ung-ho">
+      <div>
+        <h3>♥ Đồng Hành &amp; Ủng Hộ Dự Án TrueMagic</h3>
+        <p>Dự án hoàn toàn mở và miễn phí cho cộng đồng sáng tác, làm game và xây dựng thế giới giả tưởng. Mọi sự ủng hộ là động lực lớn để tiếp tục phát triển mốc <strong>v0.2</strong> (Tháp Vòng Xếp Chồng, Đồng Niệm, Giả Kim Vật Phẩm &amp; Tế Đàn).</p>
+        <div class="bank-box">
+          <div>Ngân hàng: <strong>TPBank</strong> · Chủ tài khoản: <strong>Đoàn Việt Phát</strong></div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span>Số tài khoản:</span>
+            <span class="acct-code">1000 1189 727</span>
+            <button class="amt-pill" id="btnLandingCopy">📋 Sao chép STK</button>
+            <span id="landingCopyMsg" style="font-size:11px;color:#34d399;"></span>
+          </div>
+          <div>Nội dung chuyển khoản: <code style="color:var(--brass-light);">Ung ho du an TrueMagic</code></div>
+          <div class="amt-pills" id="landingAmtPills">
+            <button class="amt-pill active" data-amt="0">Tự nhập số tiền</button>
+            <button class="amt-pill" data-amt="20000">20.000đ</button>
+            <button class="amt-pill" data-amt="50000">50.000đ</button>
+            <button class="amt-pill" data-amt="100000">100.000đ</button>
+            <button class="amt-pill" data-amt="200000">200.000đ</button>
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a class="btn btn-support" href="https://github.com/phatbh4/TrueMagic-language" target="_blank" rel="noopener noreferrer">★ Tặng Star GitHub</a>
+          <a class="btn" href="https://github.com/phatbh4/TrueMagic-language/issues" target="_blank" rel="noopener noreferrer">✎ Góp Ý &amp; Đề Xuất</a>
+        </div>
+      </div>
+      <div class="qr-panel">
+        <img id="landingVietQr" src="https://img.vietqr.io/image/TPB-10001189727-compact2.png?addInfo=Ung%20ho%20du%20an%20TrueMagic&accountName=DOAN%20VIET%20PHAT" alt="Mã VietQR TPBank — Đoàn Việt Phát" />
+        <div class="qr-caption">Quét bằng mọi app Ngân hàng / MoMo</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    TrueMagic v0.1 · Phát triển mã nguồn mở tại <a href="https://github.com/phatbh4/TrueMagic-language" target="_blank" rel="noopener noreferrer">github.com/phatbh4/TrueMagic-language</a>
+  </footer>
+
+  <script>
+    (() => {
+      const img = document.getElementById("landingVietQr");
+      const pills = document.querySelectorAll("#landingAmtPills .amt-pill");
+      pills.forEach((p) => {
+        p.addEventListener("click", () => {
+          pills.forEach((b) => b.classList.remove("active"));
+          p.classList.add("active");
+          const amt = Number(p.dataset.amt) || 0;
+          const q = new URLSearchParams({ addInfo: "Ung ho du an TrueMagic", accountName: "DOAN VIET PHAT" });
+          if (amt > 0) q.set("amount", String(amt));
+          img.src = `https://img.vietqr.io/image/TPB-10001189727-compact2.png?${q.toString()}`;
+        });
+      });
+      document.getElementById("btnLandingCopy").addEventListener("click", async () => {
+        const msg = document.getElementById("landingCopyMsg");
+        try {
+          await navigator.clipboard.writeText("10001189727");
+          msg.textContent = "✓ Đã sao chép!";
+        } catch {
+          msg.textContent = "10001189727";
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
