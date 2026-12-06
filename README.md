@@ -4,6 +4,8 @@
 
 - **Chơi thử & Ghép phép trực tiếp trên Web (GitHub Pages):** https://phatbh4.github.io/TrueMagic-language/
 - **Mở thẳng TrueMagic Studio:** `./truemagic/web/truemagic_studio.html`
+- **Bách Khoa Thế Giới Quan & Dòng Thời Gian (Web):** https://phatbh4.github.io/TrueMagic-language/truemagic/web/truemagic_world_bible.html *(hoặc mở `./truemagic/web/truemagic_world_bible.html`)*
+- **Tổng quan Thế Giới Quan (Markdown):** `./truemagic/Cấu trúc thế giới/00_Tong_quan_the_gioi.md`
 
 ---
 
@@ -45,8 +47,16 @@ TrueMagic-language/
     │   └── experiments/verify_math_v0_1.py
     ├── tests/
     │   └── test_truemagic_compiler.py        # Bộ kiểm thử đơn vị (pytest)
+    ├── Cấu trúc thế giới/                    # Bách khoa Thế giới quan TrueMagic (18 tài liệu + bản đồ)
+    │   ├── 00_Tong_quan_the_gioi.md          # Tổng quan & bản đồ điều hướng 4 trụ cột
+    │   ├── 01_Ke_hoach_mo_rong_the_gioi.md   # Lộ trình mở rộng thế giới quan
+    │   ├── Địa hình/                         # Bản đồ nguyên bản chuẩn thủy văn–gió mùa & sinh thái
+    │   ├── Kinh tế/                          # 3 kỷ Giả Kim, Đá Tụ Năng, tiền tệ, Ngân Phiếu & Phiếu Mù Pha
+    │   ├── Dân cư/                           # Mảng 7 Văn hóa đời thường, Y học, Bệnh Khô Hốc & Xả Mana
+    │   └── Chính trị - Tôn giáo/             # Kỹ trị Tam trụ, Hội Kín, Dòng thời gian 4 kỷ, Biên niên sử & Tôn giáo 4 tầng
     └── web/
-        └── truemagic_studio.html             # Phòng Thí Nghiệm Web tiếng Việt (chạy offline/online)
+        ├── truemagic_studio.html             # Phòng Thí Nghiệm Web tiếng Việt (chạy offline/online)
+        └── truemagic_world_bible.html        # Trang Bách Khoa Thế Giới Quan, Bản Đồ & Tạo Nhân Vật theo Kỷ Nguyên
 ```
 
 ---

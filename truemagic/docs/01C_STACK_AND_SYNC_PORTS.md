@@ -49,7 +49,8 @@ Ngay từ `v0.1`, mọi vòng phép khi biên dịch đều nhận 1 bản ghi *
 | Loại Môi Trường (`Host`) | Trạng thái | Giới hạn số vòng & ô | Trần chịu tải (`Cp`) | Hiệu ứng đặc biệt |
 | :--- | :---: | :--- | :--- | :--- |
 | **Niệm Tay (Pháp sư đơn)** | Có ngay ở `v0.1` | Tối đa `7 vòng` (theo cấp pháp sư) | Theo cấp nhân vật | Linh hoạt, không cần chuẩn bị |
-| **Khắc Giả Kim (Vật thể)** | Mở ở `v0.2` (Phần 8) | Giới hạn theo **Độ rộng bề mặt** *(Nhẫn: 1–2 vòng · Kiếm/Khiên: 3–4 vòng · Trụ/Giáp lớn: 5–6 vòng)* | Giới hạn theo **Độ bền vật liệu** *(vượt tải làm nứt/vỡ vật phẩm)* | Kích hoạt nhanh, lưu sẵn phép |
+| **Khắc Giả Kim (Vật thể tĩnh / Cơ khí)** | Mở ở `v0.2` (Phần 8) | Giới hạn theo **Độ rộng bề mặt** *(Nhẫn: 1–2 vòng · Kiếm/Khiên: 3–4 vòng · Trụ/Giáp lớn: 5–6 vòng)* | Giới hạn theo **Độ bền vật liệu** *(vượt tải làm nứt/vỡ vật phẩm do ứng suất cắt / ma sát)* | Kích hoạt nhanh; đồ Khắc Tĩnh nứt vỡ sau 1–vài lần dùng |
+| **Máy Giả Kim Từ Trường (Mag-Lev cỡ lớn)** | Mở ở `v0.2` (Phần 8) | Mở `5–7 vòng` + lồng Vòng Con *(cỗ máy công nghiệp cố định)* | Trần `Cp` cao theo **hệ treo từ tính** *(triệt tiêu ma sát & ứng suất cắt)* | Thay đại pháp sư gánh tải cấu trúc; nguồn Mana Vòng 1 cấp qua cụm cổng nạp ca bơm mana `Cp` thấp hoặc Tế Đàn công nghiệp |
 | **Tế Đàn (Altar)** | Mở ở `v0.2` (Phần 8) | Mở tối đa `7 vòng` + Tháp dọc `5–7 tầng` + Vòng Con `3 tầng` | Cộng thưởng `Cp` lớn theo **Vật liệu Tế Đàn** | Giảm hao hụt đổi trục, cho phép nối cặp xung khắc & ổn định *Tinh Chất (Aether)* |
 
 ---

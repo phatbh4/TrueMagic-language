@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TrueMagic — Bách Khoa Thế Giới Quan & Dòng Thời Gian</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b101b;
+      --bg-soft: #111827;
+      --card: #151e2e;
+      --card-hover: #1b263b;
+      --border: #26334a;
+      --text: #e6edf7;
+      --muted: #93a4be;
+      --accent: #38bdf8;
+      --gold: #f5b942;
+      --danger: #f87171;
+      --success: #34d399;
+      --purple: #a78bfa;
+    }
+    body.light {
+      --bg: #f6f4ee;
+      --bg-soft: #ece8dc;
+      --card: #ffffff;
+      --card-hover: #faf8f2;
+      --border: #d8d0be;
+      --text: #1c2430;
+      --muted: #5a6577;
+      --accent: #0284c7;
+      --gold: #b45309;
+      --danger: #dc2626;
+      --success: #059669;
+      --purple: #7c3aed;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: color-mix(in srgb, var(--bg) 90%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+    .topbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 14px 0;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-icon {
+      width: 36px; height: 36px; border-radius: 50%;
+      border: 2px solid var(--gold);
+      display: grid; place-items: center; font-weight: 700; color: var(--gold);
+      box-shadow: 0 0 18px color-mix(in srgb, var(--gold) 25%, transparent);
+    }
+    .brand h1 { margin: 0; font-size: 1.08rem; font-weight: 700; letter-spacing: 0.01em; }
+    .brand p { margin: 0; font-size: 0.78rem; color: var(--muted); }
+    .nav-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+    .btn {
+      border: 1px solid var(--border); background: var(--card); color: var(--text);
+      padding: 7px 13px; border-radius: 8px; font-size: 0.84rem; font-weight: 500;
+      cursor: pointer; font-family: inherit; transition: all 0.16s ease;
+    }
+    .btn:hover { border-color: var(--accent); background: var(--card-hover); }
+    .btn.active { background: var(--accent); color: #061320; border-color: var(--accent); font-weight: 600; }
+    .btn-gold { border-color: var(--gold); color: var(--gold); }
+    .btn-gold:hover { background: var(--gold); color: #161105; }
+
+    main { padding: 26px 0 64px; }
+    .panel { display: none; animation: fadeIn 0.2s ease; }
+    .panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+    .section-head { margin-bottom: 18px; }
+    .section-head h2 { margin: 0 0 6px; font-size: 1.4rem; }
+    .section-head p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+
+    /* Timeline */
+    .era-strip {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 10px; margin-bottom: 20px;
+    }
+    .era-card {
+      text-align: left; padding: 14px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--card);
+      cursor: pointer; transition: all 0.18s ease; position: relative;
+    }
+    .era-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .era-card.selected {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 1px var(--gold), 0 8px 24px rgba(0,0,0,0.22);
+    }
+    .era-badge {
+      display: inline-block; font-size: 0.72rem; font-weight: 600;
+      padding: 2px 8px; border-radius: 999px; margin-bottom: 6px;
+      background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent);
+    }
+    .era-card.selected .era-badge {
+      background: color-mix(in srgb, var(--gold) 20%, transparent); color: var(--gold);
+    }
+    .era-card h3 { margin: 0 0 4px; font-size: 0.96rem; color: var(--text); }
+    .era-card .era-time { font-size: 0.78rem; color: var(--muted); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 18px;
+    }
+    .card h3 { margin: 0 0 10px; font-size: 1.04rem; display: flex; align-items: center; gap: 8px; }
+    .card h4 { margin: 14px 0 6px; font-size: 0.9rem; color: var(--gold); }
+    .card ul { margin: 6px 0 0; padding-left: 18px; color: var(--muted); font-size: 0.9rem; }
+    .card li { margin-bottom: 6px; }
+    .card li strong { color: var(--text); }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .tag {
+      font-size: 0.76rem; padding: 3px 9px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--bg-soft); color: var(--text);
+    }
+
+    /* Map */
+    .map-controls { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .map-wrap {
+      border-radius: 14px; overflow: hidden; border: 1px solid var(--border);
+      background: var(--card);
+    }
+    .pin { cursor: pointer; transition: transform 0.14s ease, opacity 0.2s ease; transform-box: fill-box; transform-origin: center; }
+    .pin:hover { transform: scale(1.07); }
+    .layer-group { transition: opacity 0.2s ease; }
+    .map-readout {
+      margin-top: 12px; padding: 14px 16px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--card); font-size: 0.9rem;
+    }
+
+    /* Search & Filter */
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; align-items: center; }
+    .search-input {
+      flex: 1; min-width: 220px; padding: 9px 13px; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--card); color: var(--text);
+      font-family: inherit; font-size: 0.88rem;
+    }
+    .search-input:focus { outline: none; border-color: var(--accent); }
+
+    /* Character Builder */
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .field label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 5px; font-weight: 500; }
+    .field select, .field input {
+      width: 100%; padding: 9px 11px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--bg-soft); color: var(--text);
+      font-family: inherit; font-size: 0.88rem;
+    }
+    .output-box {
+      background: var(--bg-soft); border: 1px solid var(--border); border-radius: 12px;
+      padding: 16px; white-space: pre-wrap; font-size: 0.86rem; color: var(--text);
+      max-height: 420px; overflow-y: auto;
+    }
+    .note-box {
+      margin-top: 14px; padding: 12px 14px; border-radius: 10px;
+      border-left: 3px solid var(--gold); background: color-mix(in srgb, var(--gold) 8%, var(--card));
+      font-size: 0.85rem; color: var(--muted);
+    }
+    .note-box strong { color: var(--text); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container topbar">
+      <div class="brand">
+        <div class="brand-icon">◎</div>
+        <div>
+          <h1>TrueMagic — Bách Khoa Thế Giới Quan</h1>
+          <p>Dòng thời gian mở rộng · Bản đồ thủy văn · 5 Trụ cột · Tạo bối cảnh nhân vật theo kỷ nguyên</p>
+        </div>
+      </div>
+      <div class="nav-tabs" role="tablist">
+        <button class="btn active" data-tab="timeline">Dòng Thời Gian</button>
+        <button class="btn" data-tab="map">Bản Đồ Thế Giới</button>
+        <button class="btn" data-tab="bible">5 Trụ Cột Lore</button>
+        <button class="btn" data-tab="char">Tạo Hồ Sơ Nhân Vật</button>
+        <button class="btn btn-gold" id="themeToggle" title="Đổi giao diện Sáng/Tối">☀/☾</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: TIMELINE -->
+    <section id="tab-timeline" class="panel active">
+      <div class="section-head">
+        <h2>Dòng Thời Gian Lịch Sử &amp; Khung Kỷ Nguyên</h2>
+        <p>Chọn bất kỳ kỷ nguyên nào bên dưới để xem chính xác công nghệ, thể chế, tiền tệ, tôn giáo và gợi ý nghề nghiệp nhân vật ở đúng thời điểm đó. <em>(Cấu trúc mảng <code>ERAS</code> trong file này được thiết kế sẵn để thêm lịch sử mới bất cứ lúc nào.)</em></p>
+      </div>
+      <div id="eraStrip" class="era-strip"></div>
+      <div id="eraDetail" class="grid-2"></div>
+      <div class="note-box">
+        <strong>Mở rộng lịch sử sau này:</strong> Bạn có thể thêm kỷ nguyên mới (ví dụ <em>Trận Thánh Chiến cổ</em>, <em>Chiến Tranh Thứ Nhất</em>, hoặc các biến cố giữa 2 triều đại) bằng cách bổ sung trực tiếp vào mảng <code class="mono">ERAS</code> trong phần mã nguồn cuối trang.
+      </div>
+    </section>
+
+    <!-- TAB 2: INTERACTIVE MAP -->
+    <section id="tab-map" class="panel">
+      <div class="section-head">
+        <h2>Bản Đồ Nguyên Bản Thế Giới TrueMagic</h2>
+        <p>Chuẩn địa chất – thủy văn – gió mùa (100% sông chảy từ núi thật, có Rừng Nguyên Sinh, Đồng Bằng Nông Nghiệp ven sông, 4 Vùng Cực Đoan và Vùng Đất Mới Phía Đông).</p>
+      </div>
+      <div class="map-controls">
+        <button class="btn active" data-maplayer="all">Tất cả lớp</button>
+        <button class="btn" data-maplayer="clean">Ảnh gốc sạch</button>
+        <button class="btn" data-maplayer="eco">Rừng &amp; Nông nghiệp</button>
+        <button class="btn" data-maplayer="climate">Gió mùa</button>
+        <button class="btn" data-maplayer="extreme">Vùng Cực Đoan</button>
+        <button class="btn" data-maplayer="war">Chiến tranh II</button>
+      </div>
+      <div class="map-wrap">
+        <svg viewBox="0 0 1000 562" style="width:100%;height:auto;display:block;user-select:none;" role="img" aria-label="Bản đồ nguyên bản thế giới TrueMagic">
+          <defs>
+            <marker id="arrWar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444" />
+            </marker>
+            <marker id="arrHumid" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
+            </marker>
+            <marker id="arrDry" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24" />
+            </marker>
+            <filter id="sh" x="-20%" y="-20%" width="140%" height="140%">
+              <feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#000000" flood-opacity="0.6" />
+            </filter>
+          </defs>
+
+          <image href="../C%E1%BA%A5u%20tr%C3%BAc%20th%E1%BA%BF%20gi%E1%BB%9Bi/%C4%90%E1%BB%8Ba%20h%C3%ACnh/ban_do_the_gioi_truemagic.jpg" x="0" y="0" width="1000" height="562" />
+
+          <!-- Climate Layer -->
+          <g id="ml-climate" class="layer-group">
+            <path d="M 595 270 Q 525 262 465 250" fill="none" stroke="#38bdf8" stroke-width="3.2" marker-end="url(#arrHumid)" filter="url(#sh)" />
+            <path d="M 588 318 Q 525 304 472 282" fill="none" stroke="#38bdf8" stroke-width="3" marker-end="url(#arrHumid)" filter="url(#sh)" />
+            <path d="M 602 365 Q 565 395 530 420" fill="none" stroke="#38bdf8" stroke-width="2.6" marker-end="url(#arrHumid)" filter="url(#sh)" />
+            <path d="M 968 272 Q 930 268 898 265" fill="none" stroke="#38bdf8" stroke-width="2.8" marker-end="url(#arrHumid)" filter="url(#sh)" />
+            <path d="M 392 182 Q 355 150 315 132" fill="none" stroke="#fbbf24" stroke-width="2.8" stroke-dasharray="6 4" marker-end="url(#arrDry)" filter="url(#sh)" />
+            <path d="M 272 222 Q 250 262 235 298" fill="none" stroke="#fbbf24" stroke-width="2.6" stroke-dasharray="6 4" marker-end="url(#arrDry)" filter="url(#sh)" />
+            <g filter="url(#sh)">
+              <rect x="498" y="218" width="104" height="22" rx="11" fill="#0c4a6e" fill-opacity="0.88" stroke="#38bdf8" stroke-width="1.2" />
+              <text x="550" y="233" text-anchor="middle" fill="#e0f2fe" font-size="12" font-weight="600">Gió mùa ẩm</text>
+            </g>
+          </g>
+
+          <!-- War II Layer -->
+          <g id="ml-war" class="layer-group">
+            <path d="M 332 124 Q 368 182 400 240" fill="none" stroke="#ef4444" stroke-width="3.5" marker-end="url(#arrWar)" filter="url(#sh)" />
+            <path d="M 396 108 Q 470 100 532 122" fill="none" stroke="#ef4444" stroke-width="3" stroke-dasharray="7 4" marker-end="url(#arrWar)" filter="url(#sh)" />
+          </g>
+
+          <!-- Eco & Farmland Layer -->
+          <g id="ml-eco" class="layer-group">
+            <g class="pin" data-pin="forest_w" filter="url(#sh)">
+              <rect x="24" y="164" width="154" height="25" rx="12.5" fill="#15803d" stroke="#ffffff" stroke-width="1.5" />
+              <text x="101" y="181" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">🌲 Rừng Nguyên Sinh</text>
+            </g>
+            <g class="pin" data-pin="farm_delta" filter="url(#sh)">
+              <rect x="274" y="274" width="154" height="25" rx="12.5" fill="#65a30d" stroke="#ffffff" stroke-width="1.5" />
+              <text x="351" y="291" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">🌾 Đồng Bằng Ven Sông</text>
+            </g>
+            <g class="pin" data-pin="forest_s" filter="url(#sh)">
+              <rect x="498" y="408" width="144" height="25" rx="12.5" fill="#15803d" stroke="#ffffff" stroke-width="1.5" />
+              <text x="570" y="425" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">🌲 Rừng Rìa Nam</text>
+            </g>
+          </g>
+
+          <!-- Core Regions -->
+          <g id="ml-core" class="layer-group">
+            <g class="pin" data-pin="steppe" filter="url(#sh)">
+              <rect x="242" y="92" width="152" height="26" rx="13" fill="#d97706" stroke="#ffffff" stroke-width="1.6" />
+              <text x="318" y="109" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="700">1. Thảo Nguyên Khô</text>
+            </g>
+            <g class="pin" data-pin="spine" filter="url(#sh)">
+              <rect x="196" y="194" width="148" height="26" rx="13" fill="#475569" stroke="#ffffff" stroke-width="1.6" />
+              <text x="270" y="211" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="700">2. Núi Trung Tâm</text>
+            </g>
+            <g class="pin" data-pin="marsh" filter="url(#sh)">
+              <rect x="358" y="232" width="144" height="25" rx="12.5" fill="#0d9488" stroke="#ffffff" stroke-width="1.6" />
+              <text x="430" y="249" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">3. Đầm Lầy Vi Nấm</text>
+            </g>
+            <g class="pin" data-pin="capital" filter="url(#sh)">
+              <rect x="366" y="328" width="144" height="26" rx="13" fill="#2563eb" stroke="#ffffff" stroke-width="1.8" />
+              <text x="438" y="345" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="700">4. Đô Thị Kỹ Trị</text>
+            </g>
+            <g class="pin" data-pin="south" filter="url(#sh)">
+              <rect x="392" y="454" width="150" height="25" rx="12.5" fill="#7c3aed" stroke="#ffffff" stroke-width="1.6" />
+              <text x="467" y="471" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">5. Cao Nguyên Nam</text>
+            </g>
+            <g class="pin" data-pin="frontier_e" filter="url(#sh)">
+              <rect x="762" y="294" width="154" height="26" rx="13" fill="#0f172a" stroke="#fbbf24" stroke-width="1.7" />
+              <text x="839" y="311" text-anchor="middle" fill="#fbbf24" font-size="12.5" font-weight="700">🧭 Vùng Đông Mới</text>
+            </g>
+          </g>
+
+          <!-- Extreme Zones -->
+          <g id="ml-extreme" class="layer-group">
+            <g class="pin" data-pin="ex_hot" filter="url(#sh)">
+              <rect x="148" y="340" width="136" height="26" rx="13" fill="#dc2626" stroke="#ffffff" stroke-width="1.6" />
+              <text x="216" y="357" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="700">🔥 Lò Siêu Nóng</text>
+            </g>
+            <g class="pin" data-pin="ex_rift" filter="url(#sh)">
+              <rect x="520" y="122" width="152" height="26" rx="13" fill="#c026d3" stroke="#ffffff" stroke-width="1.6" />
+              <text x="596" y="139" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="700">⚡ Mỏ Đá Tụ Năng</text>
+            </g>
+            <g class="pin" data-pin="ex_bay" filter="url(#sh)">
+              <rect x="572" y="314" width="128" height="26" rx="13" fill="#9333ea" stroke="#ffffff" stroke-width="1.6" />
+              <text x="636" y="331" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="700">🌀 Tâm Siêu Bão</text>
+            </g>
+            <g class="pin" data-pin="ex_cold" filter="url(#sh)">
+              <rect x="262" y="514" width="146" height="26" rx="13" fill="#0284c7" stroke="#ffffff" stroke-width="1.6" />
+              <text x="335" y="531" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="700">❄️ Băng Hà Cực Nam</text>
+            </g>
+          </g>
+        </svg>
+      </div>
+      <div id="mapReadout" class="map-readout">
+        <strong id="mrTitle">Nhấp vào bất kỳ ghim nào trên bản đồ</strong>
+        <span id="mrDesc" style="color:var(--muted);margin-left:6px;">để xem chi tiết địa chất, khí hậu, tài nguyên và vai trò trong lịch sử TrueMagic.</span>
+      </div>
+    </section>
+
+    <!-- TAB 3: WORLD BIBLE -->
+    <section id="tab-bible" class="panel">
+      <div class="section-head">
+        <h2>Bách Khoa 5 Trụ Cột Thế Giới Quan</h2>
+        <p>Tìm nhanh quy luật vật lý, tiền tệ, y học, thể chế, hội kín và hệ sinh thái tôn giáo 4 tầng.</p>
+      </div>
+      <div class="filter-bar">
+        <input id="bibleSearch" class="search-input" type="search" placeholder="Tìm thuật ngữ (VD: Bệnh Khô Hốc, Phiếu Mù Pha, Đá Tụ Năng, Tam trụ, Rùa Thạch Mạch)..." />
+        <button class="btn active" data-cat="all">Tất cả</button>
+        <button class="btn" data-cat="physics">Vật lý &amp; Ma pháp</button>
+        <button class="btn" data-cat="economy">Kinh tế &amp; Tiền tệ</button>
+        <button class="btn" data-cat="society">Dân cư &amp; Y học</button>
+        <button class="btn" data-cat="politics">Chính trị &amp; Hội kín</button>
+        <button class="btn" data-cat="religion">Tôn giáo 4 tầng</button>
+      </div>
+      <div id="bibleGrid" class="grid-2"></div>
+    </section>
+
+    <!-- TAB 4: CHARACTER CONTEXT BUILDER -->
+    <section id="tab-char" class="panel">
+      <div class="section-head">
+        <h2>Trình Tạo Bối Cảnh Nhân Vật Theo Kỷ Nguyên</h2>
+        <p>Chọn kỷ nguyên lịch sử, vùng xuất thân, mức sức chứa <code class="mono">Cp</code> và tín ngưỡng/phe phái để xuất ngay khung bối cảnh chuẩn lore cho nhân vật của bạn.</p>
+      </div>
+      <div class="card">
+        <div class="form-grid">
+          <div class="field">
+            <label for="cName">Tên / Biệt danh nhân vật</label>
+            <input id="cName" type="text" placeholder="VD: Kael, Thợ bơm mana số 14..." value="Nhân vật mới" />
+          </div>
+          <div class="field">
+            <label for="cEra">Kỷ nguyên lịch sử</label>
+            <select id="cEra"></select>
+          </div>
+          <div class="field">
+            <label for="cRegion">Vùng xuất thân</label>
+            <select id="cRegion"></select>
+          </div>
+          <div class="field">
+            <label for="cCp">Sức chứa tải (Cp)</label>
+            <select id="cCp">
+              <option value="low">Cp thấp (&lt; 16.0) — Lao động / Dân thường / Kỹ sư</option>
+              <option value="novice">Tân thủ (16.0) — Học viên / Lính mới</option>
+              <option value="standard">Pháp sư chuẩn (22.0) — Sĩ quan / Học giả / Hiến binh</option>
+              <option value="archmage">Đại pháp sư (28.0) — Pháp viện / Lãnh đạo cao cấp</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="cFaith">Tín ngưỡng / Đức tin</label>
+            <select id="cFaith">
+              <option value="orthodoxy">Thánh Điện Đại Tinh Bàn (Chính thống / Cải cách)</option>
+              <option value="nature">Tôn thờ Tự nhiên &amp; Sinh vật Cực đoan</option>
+              <option value="underground">Tôn giáo Đối lập trong Bóng tối (Phe thua Thánh Chiến)</option>
+              <option value="folk">Đa thần Dân gian (Rải rác / Kết nối ẩn)</option>
+              <option value="secular">Thực dụng / Không sùng đạo (Kỹ trị thuần túy)</option>
+            </select>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;margin-bottom:12px;">
+          <button class="btn active" id="genCharBtn">Tạo khung bối cảnh</button>
+          <button class="btn btn-gold" id="copyCharBtn">Sao chép Markdown</button>
+          <span id="copyStatus" style="font-size:0.82rem;color:var(--success);align-self:center;"></span>
+        </div>
+        <div id="charOutput" class="output-box mono"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // =========================================================================
+    // 1. DỮ LIỆU KỶ NGUYÊN LỊCH SỬ (Dễ dàng thêm kỷ nguyên mới vào mảng ERAS!)
+    // =========================================================================
+    const ERAS = [
+      {
+        id: "era1_prehistory",
+        badge: "Kỷ 1 · Thời Tiền Sử",
+        name: "Thời Tiền Sử & Cách Mạng Nhận Thức",
+        time: "Trước khi phát hiện ra ma thuật",
+        summary: "Con người sống trong các bộ lạc du mục nhỏ lẻ, săn bắt hái lượm và chưa hề biết tới ma thuật. Qua thời gian, loài người trải qua Cách mạng Nhận thức, phát triển công cụ thô sơ và hình thành nông nghiệp dọc các dải phù sa ven sông — đặt tiền đề cho định cư và tích trữ tài sản.",
+        tech: "Công cụ đá, gỗ, lửa tự nhiên và nông nghiệp sơ khai. Chưa có ma thuật, chưa có chữ viết.",
+        politics: "Bộ lạc du mục nhỏ lẻ và các cụm làng định cư sơ khai, chưa hình thành nhà nước hay pháp luật.",
+        economy: "Tự cung tự cấp, săn bắt hái lượm chuyển dần sang trồng trọt và tích trữ nông sản dọc lưu vực sông.",
+        religion: "Tín ngưỡng vạn vật hữu linh sơ khai, nỗi sợ hãi và sùng kính bản năng trước thiên nhiên, bão vịnh và thú dữ.",
+        highlights: "Nhà nước: Chưa có (bộ lạc nhỏ lẻ) · Biến cố: Cách mạng Nông nghiệp dọc lưu vực Tam Hà · Danh nhân: Truyền thuyết vô danh.",
+        roles: ["Thợ săn du mục Thảo Nguyên", "Người gieo hạt đầu tiên ven sông", "Thủ lĩnh bộ lạc", "Kẻ tiên phong đi lạc gần vùng cực đoan"]
+      },
+      {
+        id: "era2_antiquity",
+        badge: "Kỷ 2 · ~3.500 năm",
+        name: "Thời Kỳ Cổ Đại (Khởi Nguyên Ma Thuật → Sụp Đổ Cổ Đại)",
+        time: "Kéo dài ~3.500 năm · Đứt gãy sử liệu & Tế Đàn hoang",
+        summary: "Đầu thời kỳ, các nhóm du mục đặt chân tới vùng cực đoan lần đầu phát hiện ra ma thuật rồi lan rộng khắp thế giới. Chữ viết, bộ luật sơ khai và tôn giáo đầu tiên ra đời; các đế chế cổ hợp nhất từ quốc gia nhỏ nhưng vẫn bị chia cắt bởi địa hình – khí hậu. Cuối kỷ xảy ra cuộc Sụp Đổ Các Đế Chế Cổ (biến động khí hậu + lạm dụng Tế Đàn cổ quá tải) gây đứt gãy sử liệu, truyền thuyết hóa lịch sử, để lại các Tế Đàn hoang tích tụ Đá Tụ Năng và đẩy thế giới vào phân quyền phong kiến.",
+        tech: "Khắc Tĩnh Sơ Khai (vòng 1–2 dễ nứt vỡ), dựng Tế Đàn đá cổ sơ, chữ viết, luyện kim đồng–sắt. Tri thức vòng cao bị bí truyền cát cứ từng vùng, chưa chuẩn hóa nên dễ thất truyền.",
+        politics: "Liên Minh Thành Bang Tam Hà → Vương Quốc Thạch Mạch Cổ; cuối kỷ tan rã thành các lãnh địa phân quyền.",
+        economy: "Kinh tế nông nghiệp cổ đại, trao đổi hàng hóa và kim loại thô; khai thác những mảnh Đá Tụ Năng lộ thiên đầu tiên quanh Tế Đàn cổ.",
+        religion: "Khởi nguồn các hình thức tôn giáo sơ khai: Đa thần dân gian, Tôn thờ Tự nhiên quanh sinh vật cực đoan và mầm mống giáo lý Đại Tinh Bàn.",
+        highlights: "Trận tiêu biểu: Trận Hợp Lưu Tam Hà · Danh nhân: Tư tế Aldor (bán truyền thuyết dựng Tế Đàn đầu tiên) · Phát minh: Chữ viết, Khắc Tĩnh Sơ Khai, Tế Đàn đá.",
+        roles: ["Người du mục đầu tiên chạm tới ma thuật ở vùng cực đoan", "Ký giả ghi chép bộ luật cổ", "Tư tế Tế Đàn đá sơ khai", "Chiến binh hợp nhất vương quốc cổ", "Người sống sót sau cuộc Sụp Đổ Cổ Đại"]
+      },
+      {
+        id: "era3_medieval",
+        badge: "Kỷ 3 · ~1.500 năm",
+        name: "Thời Kỳ Trung Đại (Thánh Chiến → Kỵ Binh → Triều Đại Du Mục)",
+        time: "Kéo dài ~1.500 năm · Đỉnh cao kinh tế – pháp thuật phong kiến",
+        summary: "Đỉnh cao rực rỡ nhất của các nền văn minh phong kiến, chia 2 chặng nối tiếp: (1) Nửa đầu: Cuộc Thánh Chiến Tôn Giáo giữa vùng Phía Nam và Trung Tâm — Thánh Điện Đại Tinh Bàn thắng thế, đẩy Tôn giáo Đối lập xuống bóng tối nhưng làm cả hai miền suy yếu; (2) Nửa sau: Lợi dụng sự chia rẽ đó, Kỵ Binh Hãn Quốc Korgul (Thảo Nguyên) dùng Thực Tinh càn quét xuống Nam (Chiến Tranh Thứ Hai), co cụm lập Triều đại Phong kiến Du mục Kharan vài trăm năm rồi lụi tàn vì thiên tai, thể chế cũ, mâu thuẫn xã hội & Đêm Chuông Đỏ.",
+        tech: "Đỉnh cao nghệ thuật Khắc Tĩnh, kỹ thuật Thực Tinh của Kỵ binh, bẫy bào tử Vi Nấm sơ khai, Tế Đàn đại ma pháp. Vòng cao (4–7 vòng) vẫn bị độc quyền bí truyền.",
+        politics: "Vương Quốc Châu Thổ → Đế chế Hãn Quốc Korgul → Triều Đại Phong Kiến Du Mục Kharan (đóng đô ở Châu Thổ vài trăm năm).",
+        economy: "Đỉnh cao kinh tế pháp thuật phong kiến: điền trang Đồng Bằng Ven Sông, thương mại bến bãi với Vespera (Cánh Nam), mỏ Đá Tụ Năng & khai thác than đá Đầm Lầy.",
+        religion: "Thánh Chiến Cửa Sông / Vịnh Sương Mù định hình trật tự: Thánh Điện Đại Tinh Bàn thắng thế; Tôn giáo Đối lập rút về nước nhỏ vùng ngoài và hoạt động ngầm.",
+        highlights: "Trận tiêu biểu: Thánh Chiến Vịnh Sương Mù, Bẫy Đầm Lầy Vi Nấm, Đêm Chuông Đỏ · Danh nhân: Thánh Sư Orlan, Đại Hãn Temur-Khân, Miren Vùng Rìa.",
+        roles: ["Thập tự quân / Tu sĩ trong Trận Thánh Chiến", "Kỵ binh Thực Tinh thời Đại Chinh Phạt", "Chiến sĩ kháng chiến Đầm Lầy Vi Nấm", "Quý tộc trẻ nhà Kharan bất mãn", "Thủ lĩnh khởi nghĩa Đêm Chuông Đỏ"]
+      },
+      {
+        id: "era4a_early_modern",
+        badge: "Kỷ 4A · Sơ Cận Đại",
+        name: "Sơ Cận Đại — Phục Hưng & Cách Mạng Cơ Khí (Đế Chế Solen)",
+        time: "Đế Chế Phong Kiến Bản Địa Solen → Đại Chiến Cận Đại & Vỡ Tế Đàn",
+        summary: "Giai đoạn vùng đệm rực rỡ sau Đêm Chuông Đỏ: văn hóa Châu thổ phục hưng dưới Đế Chế Solen, thương mại bến bãi với Vespera (Cánh Nam) bùng nổ. Nhờ in ấn, mạng truyền tin Đá Tụ Năng nhỏ và phong trào chuẩn hóa ngữ pháp TrueMagic của Học giả Veren (phá vỡ 5.000 năm bí truyền), công nghệ Giả Kim Cơ Khí (hơi nước) bùng nổ. Kết thúc ~10–15 năm trước bằng Đại Chiến Cận Đại & Thảm Họa Vỡ Tế Đàn Hoàng Gia dưới thời Hoàng đế Cassian IV.",
+        tech: "Chuẩn hóa ngữ pháp TrueMagic, in ấn, Giả Kim Cơ Khí (vòng 3–4, vòng bi, hơi nước), mạng điện báo Đá Tụ Năng nhỏ, Hỏa khí & Anti-Magic sơ khai.",
+        politics: "Đế Chế Phong Kiến Bản Địa Solen; 3 khối chuyên môn lớn mạnh trong lòng đế chế rồi phế truất Hoàng đế Cassian IV sau Thảm Họa Vỡ Tế Đàn.",
+        economy: "Bùng nổ bến bãi, khai thác than đá Đầm Lầy, xuất hiện Ngân Phiếu sơ khai và các gia tộc tài phiệt thầu cung ứng chiến tranh.",
+        religion: "Chủ nghĩa Duy Lý Ma Pháp tách dần học viện khỏi Thánh Điện; Tôn giáo Đối lập âm thầm mở rộng mạng lưới ở nông thôn và vùng rìa công xưởng.",
+        highlights: "Biến cố: Trận Pháo Đài Bến Cảng & Thảm Họa Vỡ Tế Đàn Hoàng Gia · Danh nhân: Học giả Veren, Hoàng đế Cassian IV · Phát minh: Chuẩn hóa Ngữ pháp, Giả Kim Cơ Khí, Điện báo Đá Tụ Năng.",
+        roles: ["Học giả theo Học giả Veren chuẩn hóa ngữ pháp", "Kỹ sư hơi nước Giả Kim Cơ Khí", "Lính công nghiệp Chiến Tranh Thứ Ba", "Nhân chứng Thảm Họa Vỡ Tế Đàn Hoàng Gia", "Thương nhân bến bãi đi Vespera"]
+      },
+      {
+        id: "era4b_late_early_modern",
+        badge: "Kỷ 4B · Hiện Tại (Cuối Cận Đại)",
+        name: "Hậu Cận Đại — Kỹ Trị Tam Trụ & Kỷ Giả Kim Từ Trường",
+        time: "Mốc hiện tại tại Thành Astrolia (~10–15 năm sau Vỡ Tế Đàn)",
+        summary: "Xã hội hậu chiến 'chật vật có ánh sáng' dưới Nhà nước Kỹ trị Tam trụ (Thủ đô Thành Astrolia — Pháp viện, Hạ tầng, Viện Giám Sát, bỏ phiếu 2/3 không Quốc hội). Phát minh Giả Kim Từ Trường của Kỹ sư Kaelen Voss (công nhân Cp thấp bơm mana theo ca) làm lung lay thế độc tôn đại pháp sư, trong khi Bệnh Khô Hốc, Các Hội Kín hậu duệ quý tộc và tiền giả 'Phiếu Mù Pha' của giáo phái ngầm tạo sức căng cực độ.",
+        tech: "Giả Kim Từ Trường (Mag-Lev cỡ lớn chạy 5–7 vòng), Hard Anti-Magic 4 hình thái, Khóa Xả Mana Vỡ Lòng, Ngân Phiếu chống giả bằng nút Quét.",
+        politics: "Hội Đồng Tam Trụ (2/3, không Quốc hội) tại Thành Astrolia bị Các Hội Kín tài phiệt lũng đoạn ngầm; đối trọng xã hội gồm Thánh Điện cải cách, nghiệp đoàn đình công ca bơm mana và mạng lưới ngầm.",
+        economy: "Hệ tiền 3 bậc (Đồng Khắc – Bạc Mạch – Vàng Tinh) + Ngân Phiếu Kỹ Trị + Phiếu Xưởng vùng rìa + Tiền giả 'Phiếu Mù Pha'; chợ đen 'phụ tùng chiến trận'.",
+        religion: "4 tầng song song: Thánh Điện Đại Tinh Bàn (độc lập), Tôn thờ Tự nhiên (vùng cực đoan & Vùng Đông Mới), Tôn giáo Đối lập (thâm nhập ổ chuột/nông thôn), Đa thần dân gian.",
+        highlights: "Danh nhân: Kỹ sư Kaelen Voss (cha đẻ Giả Kim Từ Trường) · Phát minh: Máy Mag-Lev 5–7 vòng, Hard Anti-Magic, Khóa Xả Mana, Ngân Phiếu chống giả & 'Phiếu Mù Pha'.",
+        roles: ["Công nhân Cp thấp bơm mana theo ca", "Kỹ sư trẻ Tổng cục Hạ tầng", "Hiến binh Tốc Niệm / Thanh tra Viện Giám Sát", "Học viên Khóa Xả Mana / Pháp sư Pháp viện", "Bác sĩ vùng rìa chữa Bệnh Khô Hốc", "Kẻ in/rửa 'Phiếu Mù Pha' của giáo phái ngầm", "Đặc vụ Hội Kín gia tộc"]
+      },
+      {
+        id: "era5_exploration",
+        badge: "Mở Rộng · Sau Cận Đại",
+        name: "Kỷ Nguyên Khai Phá — Vượt Tâm Vịnh Sang Vùng Đông Mới",
+        time: "Ngưỡng cửa chuyển giao tiếp theo sau cuối Thời Kỳ Cận Đại",
+        summary: "Khi công nghệ tàu Giả Kim Từ Trường và chống nhiễu pha đủ sức xuyên qua Tâm Vịnh Siêu Bão & Rãnh Nhiệt Thủy, các đoàn thám hiểm đặt chân lên Vùng Đất Mới Phía Đông — nơi Tín ngưỡng Tôn thờ Tự nhiên & Sinh vật Cực đoan là tôn giáo chủ đạo.",
+        tech: "Tàu vượt bão Giả Kim Từ Trường, khí cụ Anti-Magic thu nhỏ & thiết bị điều hướng chống lệch pha biển sâu.",
+        politics: "Cuộc đua thám hiểm/thuộc địa giữa Kỹ trị Tam trụ, Liên bang Vespera (Cánh Nam), Các Hội Kín và cư dân bản địa Vùng Đông Mới.",
+        economy: "Cơn sốt tài nguyên mới, dược liệu/nấm lạ, khoáng vật cực đoan và hải trình đại dương.",
+        religion: "Va chạm trực diện giữa Thần học Đại Tinh Bàn với Tôn giáo Tôn thờ Tự nhiên chủ đạo của Vùng Đông Mới.",
+        highlights: "Mục tiêu mở rộng: Hải trình vượt Tâm Vịnh Siêu Bão & tiếp xúc đầu tiên với các bộ tộc Vùng Đông Mới.",
+        roles: ["Hoa tiêu tàu Mag-Lev vượt bão", "Nhà tự nhiên học khảo sát sinh vật cực đoan", "Tu sĩ/Pháp sư bản địa Vùng Đông Mới", "Lính đánh thuê của Hội Kín tài phiệt"]
+      }
+    ];
+
+    // =========================================================================
+    // 2. DỮ LIỆU BẢN ĐỒ
+    // =========================================================================
+    const MAP_PINS = {
+      steppe: { title: "1. Thảo Nguyên Khô (Bắc)", desc: "Đồng cỏ khô sau lưng Dãy Núi Trung Tâm, có sông chảy ra biển Bắc — quê hương của Kỵ binh Thực Tinh trong Chiến tranh II." },
+      spine: { title: "2. Dãy Núi Trung Tâm", desc: "Sống lưng kiến tạo chắn gió mùa, tạo hiệu ứng bóng mưa và là thượng nguồn tuyết tan của hệ thống sông lớn." },
+      marsh: { title: "3. Đầm Lầy Than & Rừng Vi Nấm", desc: "Sườn đón gió mùa siêu ẩm: giàu than đá (nhiên liệu Giả Kim Cơ Khí), nuôi Vi Nấm Rạn Mạch / Nấm Móng Độc và là bẫy phá đà Thực Tinh." },
+      capital: { title: "4. Đô Thị Kỹ Trị & Hệ Thống Bến Bãi", desc: "Cửa châu thổ sông lớn sát thềm biển nông: lõi vòng đồng tâm của Tam trụ, bến bãi cảng biển và vành đai công xưởng Cơ – Ma." },
+      south: { title: "5. Cao Nguyên Nam & Cánh Nam", desc: "Khối lục địa đối trọng bên kia vịnh biển; Cao Nguyên Nam cấp nước cho sông Cánh Nam, giao thương bám thềm biển nông." },
+      forest_w: { title: "🌲 Rừng Nguyên Sinh Tây–Bắc", desc: "Rừng già nguyên sinh ven biển Tây ẩm — giàu thảo mộc, sinh vật không mang ma pháp (sáp/mô khoáng cách nhiễu) và tín ngưỡng Tự nhiên." },
+      farm_delta: { title: "🌾 Đồng Bằng Nông Nghiệp Ven Sông", desc: "Vựa lương thực phù sa dọc hạ lưu sông Châu thổ (và ven sông Thảo nguyên, Cánh Nam) nuôi sống đô thị và tầng lớp lao động." },
+      forest_s: { title: "🌲 Rừng Nguyên Sinh Rìa Nam", desc: "Rừng ẩm rậm rạp ở mũi Đông–Nam Cánh Nam đón gió vịnh ấm." },
+      ex_hot: { title: "🔥 Lò Siêu Nóng Nội Địa (Tây–Nam)", desc: "Sa mạc đỏ thiêu đốt trong vùng bóng mưa — cực đoan trục Nóng + Khô, bão cát và nhiễu trục Nhiệt." },
+      ex_rift: { title: "⚡ Vành Đai Đứt Gãy & Mỏ Đá Tụ Năng (Đông–Bắc)", desc: "Địa nhiệt và biến động năng lượng cực mạnh: tập trung Tế Đàn cổ, mỏ Đá Tụ Năng mảnh lớn tự nhiên và Rùa Thạch Mạch / Sâu Mạch Lam." },
+      ex_bay: { title: "🌀 Tâm Vịnh Siêu Bão (Giữa Vịnh Đông)", desc: "Mắt bão xoáy + nhiễu nhiệt thủy đáy sâu — rào cản tự nhiên giữ nguyên Vùng Đông Mới cho Kỷ Nguyên Khai Phá." },
+      ex_cold: { title: "❄️ Vành Đai Băng Hà Cực Nam", desc: "Băng vĩnh cửu cực đoan trục Lạnh khóa kín biên giới phía Nam đại lục." },
+      frontier_e: { title: "🧭 Vùng Đất Mới Phía Đông (Kỷ Khai Phá)", desc: "Tiểu lục địa vòng cung có núi lửa tuyết, rừng nguyên sinh nhiệt đới và sông ngòi riêng; nơi Tôn giáo Tôn thờ Tự nhiên là chủ đạo." }
+    };
+
+    // =========================================================================
+    // 3. DỮ LIỆU 5 TRỤ CỘT WORLD BIBLE
+    // =========================================================================
+    const BIBLE_CARDS = [
+      {
+        cat: "physics", title: "Luật Vật Lý & Đĩa Tinh Bàn 7 Vòng",
+        items: [
+          "<strong>Đĩa Tinh Bàn (Astrolabe):</strong> Tối đa <strong>7 vòng đồng tâm</strong> (hoặc Tháp Vòng Dọc nhiều tầng) chiếu dòng <em>Prima Materia</em> (năng lượng cao chiều) xuống 3D.",
+          "<strong>Ngưỡng quá tải:</strong> <code class='mono'>U = G / Cp</code>; vượt <code class='mono'>U &gt; 1.50</code> gây vỡ vòng và nổ phản chấn. Thang <code class='mono'>Cp</code>: Dân thường &lt;16 · Tân thủ 16 · Chuẩn 22 · Đại pháp sư 28.",
+          "<strong>2 trục trực giao:</strong> <em>Nhiệt (Nóng↔Lạnh)</em> &amp; <em>Kết Cấu (Khô↔Ẩm)</em>. Xung khắc đối đỉnh (<code class='mono'>d=2</code>) nằm ở cặp <strong>Hỏa↔Thủy</strong> và <strong>Khí↔Thổ</strong>.",
+          "<strong>Cấm pin ma pháp vĩnh cửu:</strong> Vật vô tri không giữ năng lượng mãi mãi — <strong>Đá Tụ Năng</strong> chỉ là tụ điện bán tạm thời có rò rỉ; <strong>Lưu Tinh</strong> chỉ là dư chấn phân rã vài giây đến vài chục giây."
+        ]
+      },
+      {
+        cat: "physics", title: "Phản Ma Pháp Cứng (Hard Anti-Magic) & Sinh Thái",
+        items: [
+          "<strong>4 hình thái khả thi:</strong> (1) <em>Gây Nhiễu Lệch Pha</em> (trụ sóng, lựu đạn nhiễu pha); (2) <em>Vật Liệu Cách Nhiễu</em> (sáp/mô khoáng làm Lồng Faraday Ma Pháp); (3) <em>Phản Ma Pháp Sinh Học</em> (bào tử Vi Nấm Rạn Mạch, độc tố Nấm Móng Độc); (4) <em>Cọc Tiếp Địa Hút Xả</em>.",
+          "<strong>4 giới hạn cứng:</strong> Bất lực trước đá bay/lửa đã thành hình; phá phép 6–7 vòng tốn năng lượng tương xứng; trường nhiễu dễ làm liệt đồ phe mình &amp; phản chấn; bất lực trước Thực thể Cao chiều / Tinh Chất cực áp.",
+          "<strong>Xoay Ảo Thần Kinh:</strong> Rùa Thạch Mạch &amp; Sâu Mạch Lam phát xung tuần tự qua ô vảy (như ra-đa mảng pha). Khi chết, mai tụt cấp thành đồ Khắc Tĩnh dễ vỡ."
+        ]
+      },
+      {
+        cat: "economy", title: "3 Kỷ Nguyên Giả Kim & Ca Bơm Mana",
+        items: [
+          "<strong>Khắc Tĩnh (V1–2):</strong> Nứt vỡ sau 1–vài lần kích hoạt vì ứng suất cắt → tạo thị trường đồ tiêu hao giá rẻ.",
+          "<strong>Giả Kim Cơ Khí (V3–4):</strong> Xoay bằng vòng bi/cót/hơi nước → mòn rãnh, tỏa nhiệt.",
+          "<strong>Giả Kim Từ Trường (Mag-Lev, V5–7):</strong> Treo vành lơ lửng triệt tiêu ma sát; máy gánh tải cấu trúc <code class='mono'>Cp</code>, còn <strong>Mana Vòng 1 do công nhân Cp thấp bơm mana thô theo ca</strong> qua tụ đệm Đá Tụ Năng hoặc Tế Đàn công nghiệp."
+        ]
+      },
+      {
+        cat: "economy", title: "Tiền Tệ, Ngân Phiếu, Phiếu Xưởng & Tiền Giả",
+        items: [
+          "<strong>Hệ 3 bậc thập phân:</strong> <code class='mono'>1 Vàng Tinh = 10 Bạc Mạch = 100 Đồng Khắc</code>.",
+          "<strong>Ngân Phiếu Kỹ Trị (1–100 Vàng Tinh):</strong> Tiền giấy bảo chứng bằng vàng/vật tư, chống giả bằng sợi cách nhiễu &amp; dấu ấn vi mô phản ứng nút <code class='mono'>Quét</code>.",
+          "<strong>Kinh tế vùng rìa:</strong> Công 1 ca bơm mana <code class='mono'>4–6 Đồng Khắc</code> (sống tối thiểu <code class='mono'>3–4 Đồng/ngày</code>); chữa Bệnh Khô Hốc chuẩn tắc tốn <code class='mono'>4–8 Bạc Mạch</code>. Một số chủ xưởng trả lương bằng <strong>Phiếu Xưởng</strong> khóa chặt công nhân.",
+          "<strong>Tiền giả 'Phiếu Mù Pha':</strong> Giáo phái ngầm pha <em>bào tử Vi Nấm bất hoạt + sáp khoáng</em> vào mực in để qua mặt nút <code class='mono'>Quét</code> phổ thông, rửa sang xu thật ở nông thôn &amp; khu ổ chuột."
+        ]
+      },
+      {
+        cat: "society", title: "Văn Hóa Đời Thường (Mảng 7) & Đào Tạo Hậu Chiến",
+        items: [
+          "<strong>Tông 'Chật vật có ánh sáng':</strong> Tầng lớp <code class='mono'>Cp</code> thấp kẹt cứng ở xưởng/mỏ/bến bãi nhưng giữ sự nương tựa cộng đồng, lễ hội nhịp điệu – mùa màng và là mầm mống cải cách.",
+          "<strong>Tiếng lóng đường phố:</strong> <em>Lệch pha</em> (lạc quẻ), <em>Quá tải / Vỡ vòng</em> (kiệt sức / sụp đổ), <em>Rỗng lõi</em> (mệt lả sau ca bơm mana / Bệnh Khô Hốc).",
+          "<strong>Khóa Xả Mana Vỡ Lòng:</strong> Rút từ bài học Thực Tinh thời Chiến tranh II — học viên học <em>xả mana an toàn</em> để cảm nhận giới hạn chịu tải trước khi học hút hay vận vòng lớn."
+        ]
+      },
+      {
+        cat: "society", title: "Y Học Ma Pháp, Bệnh Khô Hốc & Chợ Đen",
+        items: [
+          "<strong>Chấn thương chính:</strong> Vỡ vòng (<code class='mono'>U&gt;1.50</code>), Lệch pha xung khắc Tứ Tính, Phản lực cận chiến (Định luật Newton từ 3–4 vòng trở lên), mòn mỏi thần kinh &amp; vi nấm phá mạch.",
+          "<strong>Bệnh Khô Hốc (Rút Tủy Mạch):</strong> Đặc thù tầng lớp <code class='mono'>Cp</code> thấp ép ca khi chưa hồi phục. Người giàu chữa chuẩn tắc; người nghèo phải <em>'uống rượu độc giải khát'</em> (thuốc kích thích độc hại giá <code class='mono'>3–6 Đồng Khắc</code>) để trụ qua ca.",
+          "<strong>Chợ đen hậu chiến:</strong> Buôn bán <em>'phụ tùng chiến trận'</em>, mảnh ghép lỗi, thuốc pha kim loại nặng và ép thông mạch cưỡng bức."
+        ]
+      },
+      {
+        cat: "politics", title: "Nhà Nước Kỹ Trị Tam Trụ (Không Quốc Hội)",
+        items: [
+          "<strong>3 trụ kiềm chế lẫn nhau:</strong> (1) <strong>Pháp viện Chuẩn hóa</strong> (Tri thức &amp; Bằng cấp); (2) <strong>Tổng cục Hạ tầng</strong> (Công nghiệp Cơ – Ma, Đá Tụ Năng, Bến bãi); (3) <strong>Viện Giám Sát &amp; Hiến Binh</strong> (Hiến binh Tốc Niệm, Tư pháp, Kho Anti-Magic, Biên phòng đèo núi).",
+          "<strong>Hội Đồng Tam Trụ (Bỏ phiếu 2/3):</strong> Thể chế kỹ trị thuần túy, không có Quốc hội công khai.",
+          "<strong>Cân bằng mong manh:</strong> Pháp viện vẫn giữ ưu thế cơ động vì máy Mag-Lev còn cồng kềnh &amp; nghẽn Đá Tụ Năng lớn; nhưng nguy cơ thu nhỏ đại trà <em>Hỏa khí + Lựu đạn Nhiễu Pha</em> đe dọa trực diện thế độc tôn đại pháp sư."
+        ]
+      },
+      {
+        cat: "politics", title: "Các Hội Kín Gia Tộc & Đường Mở Cải Cách",
+        items: [
+          "<strong>Các Hội Kín tài phiệt:</strong> Hậu duệ quý tộc phong kiến cũ + chủ mỏ/xưởng/bến bãi bắt tay ngầm <strong>xuyên qua cả 3 trụ</strong> để mua phiếu 2/3, lách lệnh cấm Anti-Magic và sở hữu khí cụ Mag-Lev thu nhỏ (<code class='mono'>500–2.000+ Vàng Tinh</code>).",
+          "<strong>2 kênh cải cách:</strong> (1) Sức ép công khai mềm từ nghiệp đoàn <em>đình công ca bơm mana</em>, Thánh Điện cải cách và phe cải cách trẻ trong 3 trụ; (2) Mạng lưới ngầm đối lập bóc trần tham nhũng của Hội Kín."
+        ]
+      },
+      {
+        cat: "religion", title: "Hệ Sinh Thái Tôn Giáo 4 Tầng & Tế Đàn",
+        items: [
+          "<strong>1. Thánh Điện Chính Thống (Đại Tinh Bàn):</strong> Độc lập ngoài nhà nước, chủ đạo ở đô thị/Châu thổ; xem vắt kiệt công nhân là <em>'phá nhịp trời'</em>.",
+          "<strong>2. Tôn Thờ Tự Nhiên &amp; Sinh Vật Cực Đoan:</strong> Quanh các vùng cực đoan trên lục địa chính và là <strong>tôn giáo chủ đạo tại Vùng Đất Mới Phía Đông</strong>.",
+          "<strong>3. Tôn Giáo Đối Lập Trong Bóng Tối:</strong> Thua trong <em>Trận Thánh Chiến</em> cổ, sống ở nước nhỏ vùng ngoài và thâm nhập vào nông thôn/ổ chuột kèm vũ khí tiền giả <strong>'Phiếu Mù Pha'</strong>.",
+          "<strong>4. Đa Thần Dân Gian:</strong> Rải rác ở làng quê, bến bãi, Thảo Nguyên; một số nhánh duy trì hệ thống kết nối ẩn. <strong>Tế Đàn</strong> vừa là nơi tế lễ vừa là hạ tầng chạy đại ma pháp 6–7 vòng."
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 4. RENDER & INTERACTIONS
+    // =========================================================================
+    // Tabs
+    document.querySelectorAll('[data-tab]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-tab]').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    // Theme Toggle
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      document.body.classList.toggle('light');
+    });
+
+    // Timeline Render
+    const eraStrip = document.getElementById('eraStrip');
+    const eraDetail = document.getElementById('eraDetail');
+    let activeEraId = 'era4b_late_early_modern';
+
+    function renderTimeline() {
+      eraStrip.innerHTML = ERAS.map(e => `
+        <button class="era-card ${e.id === activeEraId ? 'selected' : ''}" data-era="${e.id}">
+          <span class="era-badge">${e.badge}</span>
+          <h3>${e.name}</h3>
+          <div class="era-time">${e.time}</div>
+        </button>
+      `).join('');
+
+      eraStrip.querySelectorAll('.era-card').forEach(c => {
+        c.addEventListener('click', () => {
+          activeEraId = c.dataset.era;
+          renderTimeline();
+          document.getElementById('cEra').value = activeEraId;
+          generateCharContext();
+        });
+      });
+
+      const era = ERAS.find(e => e.id === activeEraId);
+      eraDetail.innerHTML = `
+        <div class="card">
+          <h3>📜 Bối Cảnh Lịch Sử — ${era.name}</h3>
+          <p style="margin:0 0 12px;font-size:0.92rem;color:var(--muted);">${era.summary}</p>
+          <h4>Công nghệ &amp; Ma pháp khả dụng</h4>
+          <p style="margin:0;font-size:0.9rem;">${era.tech}</p>
+          <h4>Thể chế &amp; Nhà nước</h4>
+          <p style="margin:0;font-size:0.9rem;">${era.politics}</p>
+          <h4>Trận đánh · Danh nhân · Phát minh tiêu biểu</h4>
+          <p style="margin:0;font-size:0.9rem;color:var(--accent);">${era.highlights || ''}</p>
+        </div>
+        <div class="card">
+          <h3>🎭 Khung Tạo Nhân Vật Ở Kỷ Nguyên Này</h3>
+          <h4>Kinh tế &amp; Tiền tệ</h4>
+          <p style="margin:0;font-size:0.9rem;">${era.economy}</p>
+          <h4>Tôn giáo &amp; Xung đột xã hội</h4>
+          <p style="margin:0;font-size:0.9rem;">${era.religion}</p>
+          <h4>Xuất thân / Nghề nghiệp tiêu biểu</h4>
+          <div class="tag-row">
+            ${era.roles.map(r => `<span class="tag">${r}</span>`).join('')}
+          </div>
+        </div>
+      `;
+    }
+    renderTimeline();
+
+    // Map Controls & Pins
+    const mapLayers = {
+      core: document.getElementById('ml-core'),
+      eco: document.getElementById('ml-eco'),
+      climate: document.getElementById('ml-climate'),
+      extreme: document.getElementById('ml-extreme'),
+      war: document.getElementById('ml-war')
+    };
+    document.querySelectorAll('[data-maplayer]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.maplayer;
+        document.querySelectorAll('[data-maplayer]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        Object.entries(mapLayers).forEach(([k, el]) => {
+          if (mode === 'clean') {
+            el.style.opacity = '0';
+            el.style.pointerEvents = 'none';
+          } else {
+            const on = (mode === 'all' || mode === k);
+            el.style.opacity = on ? '1' : '0.1';
+            el.style.pointerEvents = on ? 'auto' : 'none';
+          }
+        });
+      });
+    });
+    document.querySelectorAll('.pin').forEach(p => {
+      p.addEventListener('click', () => {
+        const info = MAP_PINS[p.dataset.pin];
+        if (!info) return;
+        document.getElementById('mrTitle').textContent = info.title + ':';
+        document.getElementById('mrDesc').textContent = info.desc;
+      });
+    });
+
+    // Bible Search & Category Filter
+    let activeCat = 'all';
+    const bibleGrid = document.getElementById('bibleGrid');
+    const bibleSearch = document.getElementById('bibleSearch');
+
+    function renderBible() {
+      const q = bibleSearch.value.trim().toLowerCase();
+      const filtered = BIBLE_CARDS.filter(c => {
+        const matchCat = activeCat === 'all' || c.cat === activeCat;
+        const matchText = !q || c.title.toLowerCase().includes(q) || c.items.some(i => i.toLowerCase().includes(q));
+        return matchCat && matchText;
+      });
+      bibleGrid.innerHTML = filtered.length ? filtered.map(c => `
+        <div class="card">
+          <h3>${c.title}</h3>
+          <ul>${c.items.map(i => `<li>${i}</li>`).join('')}</ul>
+        </div>
+      `).join('') : `<div class="card"><p style="margin:0;color:var(--muted);">Không tìm thấy mục nào khớp với "${q}".</p></div>`;
+    }
+    document.querySelectorAll('[data-cat]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeCat = btn.dataset.cat;
+        document.querySelectorAll('[data-cat]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderBible();
+      });
+    });
+    bibleSearch.addEventListener('input', renderBible);
+    renderBible();
+
+    // Character Context Builder
+    const cEra = document.getElementById('cEra');
+    const cRegion = document.getElementById('cRegion');
+    ERAS.forEach(e => {
+      const opt = document.createElement('option');
+      opt.value = e.id;
+      opt.textContent = `${e.badge} — ${e.name}`;
+      if (e.id === 'era4b_late_early_modern') opt.selected = true;
+      cEra.appendChild(opt);
+    });
+    Object.entries(MAP_PINS).forEach(([k, v]) => {
+      const opt = document.createElement('option');
+      opt.value = k;
+      opt.textContent = v.title;
+      if (k === 'capital') opt.selected = true;
+      cRegion.appendChild(opt);
+    });
+
+    const CP_INFO = {
+      low: "Cp thấp (< 16.0): Chỉ tự vận hành an toàn phép 1–2 vòng, phụ thuộc khí cụ tiêu hao / công nghiệp. Rủi ro cao mắc Bệnh Khô Hốc nếu bị ép tải.",
+      novice: "Tân thủ (Cp = 16.0): Đã qua nhập môn (hậu chiến phải học Khóa Xả Mana Vỡ Lòng), vận hành được phép cơ bản 2–3 vòng.",
+      standard: "Pháp sư chuẩn (Cp = 22.0): Vận hành mượt phép chiến thuật 4–5 vòng, đủ điều kiện tham gia đội hình Đồng Niệm hoặc sĩ quan Hiến binh.",
+      archmage: "Đại pháp sư (Cp = 28.0): Tinh hoa hiếm hoi, có thể tự niệm đại ma pháp 6–7 vòng hoặc chủ trì Tế Đàn."
+    };
+    const FAITH_INFO = {
+      orthodoxy: "Thánh Điện Đại Tinh Bàn — tin vũ trụ vận hành theo nhịp điệu cân bằng; có thể thuộc nhánh bảo thủ hoặc phe cải cách bảo vệ tầng lớp Cp thấp.",
+      nature: "Tôn thờ Tự nhiên & Sinh vật Cực đoan — gắn bó với vùng hoang dã/cực đoan hoặc là người bản địa Vùng Đất Mới Phía Đông.",
+      underground: "Tôn giáo Đối lập trong Bóng tối — phe thua Trận Thánh Chiến, hoạt động ngầm ở nông thôn/ổ chuột, liên hệ với mạng lưới 'Phiếu Mù Pha'.",
+      folk: "Tín ngưỡng Đa thần Dân gian — gắn với làng quê, bến bãi, Thảo Nguyên; có thể biết tới các kết nối ẩn địa phương.",
+      secular: "Thực dụng / Kỹ trị thuần túy — đặt luật vật lý, lợi ích công nghiệp hoặc kỷ luật nhà nước lên trên đức tin."
+    };
+
+    function generateCharContext() {
+      const name = document.getElementById('cName').value.trim() || 'Nhân vật chưa đặt tên';
+      const era = ERAS.find(e => e.id === cEra.value);
+      const region = MAP_PINS[cRegion.value];
+      const cp = CP_INFO[document.getElementById('cCp').value];
+      const faith = FAITH_INFO[document.getElementById('cFaith').value];
+
+      const md = `# Hồ Sơ Bối Cảnh Nhân Vật: ${name}
+
+- **Kỷ nguyên:** ${era.name} (${era.badge})
+- **Vùng xuất thân:** ${region.title}
+  - *Đặc trưng địa lý:* ${region.desc}
+- **Ngưỡng chịu tải (Cp):** ${cp}
+- **Tín ngưỡng / Quan điểm:** ${faith}
+
+## Ràng Buộc Thế Giới Quan Tại Kỷ Nguyên Này
+- **Công nghệ & Ma pháp sẵn có:** ${era.tech}
+- **Thể chế & Quyền lực:** ${era.politics}
+- **Kinh tế & Tiền tệ:** ${era.economy}
+- **Bối cảnh Tôn giáo:** ${era.religion}
+
+## Gợi Ý Vai Trò Phù Hợp
+${era.roles.map(r => `- ${r}`).join('\n')}`;
+
+      document.getElementById('charOutput').textContent = md;
+    }
+
+    document.getElementById('genCharBtn').addEventListener('click', generateCharContext);
+    ['cName', 'cEra', 'cRegion', 'cCp', 'cFaith'].forEach(id => {
+      document.getElementById(id).addEventListener('change', generateCharContext);
+    });
+    document.getElementById('copyCharBtn').addEventListener('click', () => {
+      const txt = document.getElementById('charOutput').textContent;
+      navigator.clipboard.writeText(txt).then(() => {
+        const s = document.getElementById('copyStatus');
+        s.textContent = 'Đã sao chép!';
+        setTimeout(() => { s.textContent = ''; }, 2000);
+      });
+    });
+    generateCharContext();
+  </script>
+</body>
+</html>
