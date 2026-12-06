@@ -1,0 +1,212 @@
+{
+  "schema_version": "0.1",
+  "license": "CC-BY-4.0",
+  "currency_base": "dong_khac",
+  "currency_rates": {
+    "dong_khac": 1,
+    "bac_mach": 10,
+    "vang_tinh": 100
+  },
+  "resources": [
+    {
+      "id": "res_da_tu_nang_small",
+      "name_vi": "Đá Tụ Năng (Mẫu nhỏ)",
+      "name_en": "Capacitor Crystal (Small Shard)",
+      "region_id": "ex_rift",
+      "price_dong_khac": 250,
+      "price_range": [150, 400],
+      "controlled": false,
+      "use": "Buffer capacitor for telegraph/signal relays and portable control devices.",
+      "risk": "Leaks stored mana over time; over-discharge cracks shard and drops signal."
+    },
+    {
+      "id": "res_da_tu_nang_large",
+      "name_vi": "Đá Tụ Năng (Mảnh lớn tự nhiên)",
+      "name_en": "Capacitor Crystal (Natural Large Core)",
+      "region_id": "ex_rift",
+      "price_dong_khac": 100000,
+      "price_range": [50000, 250000],
+      "controlled": true,
+      "use": "Sub-ring buffer power for 6-7 ring Grand Magic and Altar stabilization.",
+      "risk": "State monopoly (Infrastructure Bureau); uncontrolled discharge triggers severe backlash."
+    },
+    {
+      "id": "res_than_dam_lay",
+      "name_vi": "Than Đầm Lầy",
+      "name_en": "Marsh Coal",
+      "region_id": "marsh",
+      "price_dong_khac": 3,
+      "price_range": [2, 5],
+      "controlled": false,
+      "use": "Steam-boiler fuel for Mechanical Alchemy rings (3-4 rings) and smelting.",
+      "risk": "Mining in humid interference zones exposes workers to Vein-Crack Spore infection."
+    },
+    {
+      "id": "res_sap_ky_nang",
+      "name_vi": "Sáp Kỵ Năng & Mô Khoáng",
+      "name_en": "Null-Wax & Mineral Tissue",
+      "region_id": "forest_w",
+      "price_dong_khac": 120,
+      "price_range": [80, 180],
+      "controlled": false,
+      "use": "Craft Faraday anti-magic lining, interrogation cells, and anti-scan cloaks.",
+      "risk": "Heavy and traps body heat when woven into wearable gear."
+    },
+    {
+      "id": "res_bao_tu_ran_mach",
+      "name_vi": "Bào Tử Vi Nấm Rạn Mạch & Nhựa Nấm Móng Độc",
+      "name_en": "Vein-Crack Spores & Venom-Claw Resin",
+      "region_id": "marsh",
+      "price_dong_khac": 900,
+      "price_range": [600, 1500],
+      "controlled": true,
+      "use": "Bio Anti-Magic (Altar-breaker smoke, spell-lock toxin) & counterfeit Phase-Blind Notes.",
+      "risk": "Spreads rapidly in humidity; corrodes user's own alchemical circuits if mishandled."
+    },
+    {
+      "id": "res_mai_rua_thach_mach",
+      "name_vi": "Mai Rùa Thạch Mạch / Hạch Sâu Mạch Lam",
+      "name_en": "Ley-Shell Carapace / Azure-Vein Gland",
+      "region_id": "ex_rift",
+      "price_dong_khac": 450,
+      "price_range": [300, 700],
+      "controlled": false,
+      "use": "High-grade static-engraving substrate with short-term thermal tolerance.",
+      "risk": "Loses neural phased-array rotation upon creature death; shatters under high shear stress."
+    },
+    {
+      "id": "res_muoi_do_lo_nong",
+      "name_vi": "Muối Đỏ Lò Siêu Nóng",
+      "name_en": "Red-Furnace Salt",
+      "region_id": "ex_hot",
+      "price_dong_khac": 320,
+      "price_range": [200, 500],
+      "controlled": false,
+      "use": "Catalyst amplifying the Heat (Hot) axis in metallurgy and Fire spells.",
+      "risk": "Violently hygroscopic; triggers runaway thermal spike if exposed to Wet axis."
+    },
+    {
+      "id": "res_bang_tinh_cuc_nam",
+      "name_vi": "Băng Tinh Cực Nam",
+      "name_en": "Southern Polar Frost-Quartz",
+      "region_id": "ex_cold",
+      "price_dong_khac": 600,
+      "price_range": [400, 900],
+      "controlled": false,
+      "use": "Premium heat-sink core extending bearing lifespan in Mechanical Alchemy machines.",
+      "risk": "Melts rapidly in warm climates; expensive transport across Southern Highlands."
+    }
+  ],
+  "items": [
+    {
+      "id": "item_static_lamp",
+      "name_vi": "Đèn / Bùa Khắc Tĩnh",
+      "name_en": "Static-Engraved Lamp / Charm",
+      "category": "consumable",
+      "rings_max": 2,
+      "price_dong_khac": 3,
+      "charges": 3,
+      "effect": "Simple light, warmth, or boiling (Rings 1-2).",
+      "risk": "Cracks permanently after 1-3 uses due to radial shear stress."
+    },
+    {
+      "id": "item_poison_draught",
+      "name_vi": "Lọ 'Rượu Độc Giải Khát'",
+      "name_en": "'Poison-to-Quench-Thirst' Stimulant",
+      "category": "consumable_illegal",
+      "rings_max": 0,
+      "price_dong_khac": 5,
+      "charges": 1,
+      "effect": "Temporarily suppresses Hollow-Vein exhaustion and grants +2.0 temp Cp for 1 shift/encounter.",
+      "risk": "Inflicts severe post-effect neural fatigue and accelerates Hollow-Vein Syndrome."
+    },
+    {
+      "id": "item_phase_goggles",
+      "name_vi": "Kính Quét Lệch Pha (Hiến Binh)",
+      "name_en": "Gendarme Phase-Scan Goggles",
+      "category": "security_gear",
+      "rings_max": 3,
+      "price_dong_khac": 2500,
+      "charges": -1,
+      "effect": "Amplifies Scan / Read-State nodes to reveal hidden traps and verify Technocratic Banknotes.",
+      "risk": "Can be fooled by high-grade cult counterfeit 'Phase-Blind Notes' (requires HQ deep scanner)."
+    },
+    {
+      "id": "item_faraday_cloak",
+      "name_vi": "Áo Choàng Sáp Cách Nhiễu",
+      "name_en": "Null-Wax Faraday Cloak",
+      "category": "defense_gear",
+      "rings_max": 0,
+      "price_dong_khac": 4000,
+      "charges": -1,
+      "effect": "Masks wearer's mana signature from basic Scan and blocks direct spell-anchor hooks.",
+      "risk": "Heavy and heat-trapping (reduces stamina); zero protection against kinetic/physical impacts."
+    },
+    {
+      "id": "item_phase_grenade",
+      "name_vi": "Lựu Đạn Nhiễu Pha",
+      "name_en": "Phase-Jammer Grenade",
+      "category": "anti_magic_classified",
+      "rings_max": 4,
+      "price_dong_khac": 12000,
+      "charges": 1,
+      "effect": "Alternately flips both orthogonal axes (Heat & Texture) to shatter enemy Sync Casting (U > 1.50).",
+      "risk": "Short range; disables allied alchemical gear in radius; close-range shatter blast hits thrower."
+    },
+    {
+      "id": "item_spore_smoke",
+      "name_vi": "Đạn Khói Bào Tử Rạn Mạch",
+      "name_en": "Vein-Crack Spore Smoke Shell",
+      "category": "anti_magic_classified",
+      "rings_max": 0,
+      "price_dong_khac": 8500,
+      "charges": 1,
+      "effect": "Corrodes alchemical circuits and disrupts active Altar operations.",
+      "risk": "Dispersed by strong winds; causes persistent biological contamination in humid zones."
+    },
+    {
+      "id": "item_venom_injector",
+      "name_vi": "Ống Tiêm Độc Nấm Móng Độc",
+      "name_en": "Venom-Claw Neural Lock Injector",
+      "category": "anti_magic_bio",
+      "rings_max": 0,
+      "price_dong_khac": 1100,
+      "charges": 1,
+      "effect": "Disrupts neural rhythm for several hours, locking target out of conscious spell projection.",
+      "risk": "Requires direct skin contact; overdose causes permanent neural damage or death."
+    },
+    {
+      "id": "item_standard_recovery_kit",
+      "name_vi": "Bộ Chế Phẩm Hồi Mạch Chuẩn Tắc",
+      "name_en": "Standard Technocratic Conduit Recovery Kit",
+      "category": "medical",
+      "rings_max": 0,
+      "price_dong_khac": 60,
+      "charges": 1,
+      "effect": "Treats Hollow-Vein Syndrome and ring-shatter neural trauma.",
+      "risk": "Costs 3-6 weeks of low-Cp worker wages and requires 14 days of complete rest."
+    },
+    {
+      "id": "item_phase_blind_notes",
+      "name_vi": "Xấp 'Phiếu Mù Pha'",
+      "name_en": "Stack of 'Phase-Blind' Counterfeit Notes",
+      "category": "contraband",
+      "rings_max": 0,
+      "price_dong_khac": 300,
+      "charges": 1,
+      "effect": "Counterfeit 1-10 Vàng Tinh banknotes laced with inert spores + null-wax; passes basic Scan.",
+      "risk": "Detected by HQ deep phase scanners; possession carries treason penalties."
+    },
+    {
+      "id": "item_field_telegraph",
+      "name_vi": "Bộ Tụ Truyền Tin Xách Tay",
+      "name_en": "Portable Crystal-Buffer Telegraph",
+      "category": "tool",
+      "rings_max": 3,
+      "price_dong_khac": 3000,
+      "charges": -1,
+      "effect": "Sends/receives encrypted long-range pulses via relay towers.",
+      "risk": "Crystal buffer leaks over time; forced over-transmission cracks crystal and reveals location."
+    }
+  ]
+}

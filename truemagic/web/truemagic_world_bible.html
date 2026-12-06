@@ -186,11 +186,12 @@
         </div>
       </div>
       <div class="nav-tabs" role="tablist">
-        <button class="btn active" data-tab="timeline">Dòng Thời Gian</button>
-        <button class="btn" data-tab="map">Bản Đồ Thế Giới</button>
-        <button class="btn" data-tab="bible">5 Trụ Cột Lore</button>
-        <button class="btn" data-tab="creator">Sáng Tác &amp; Game Dev</button>
-        <button class="btn" data-tab="char">Tạo Nhân Vật</button>
+        <button class="btn active" data-tab="timeline" data-wb="t_timeline">Dòng Thời Gian</button>
+        <button class="btn" data-tab="map" data-wb="t_map">Bản Đồ Thế Giới</button>
+        <button class="btn" data-tab="bible" data-wb="t_bible">5 Trụ Cột Lore</button>
+        <button class="btn" data-tab="creator" data-wb="t_creator">Sáng Tác &amp; Game Dev</button>
+        <button class="btn" data-tab="char" data-wb="t_char">Tạo Nhân Vật</button>
+        <button class="btn" id="wbLangToggle" title="Switch VI / EN">🌐 VI/EN</button>
         <button class="btn btn-gold" id="themeToggle" title="Đổi giao diện Sáng/Tối">☀/☾</button>
       </div>
     </div>
@@ -361,7 +362,11 @@
 
       <div class="note-box" style="margin-top:0;margin-bottom:18px;">
         <strong>Vùng Đất Trắng (Canon Sandbox):</strong> Bạn có toàn quyền tự đặt tên và sáng tạo cho các thị trấn ven sông, gia tộc trong <em>Các Hội Kín</em>, nhánh <em>Đa thần dân gian</em>, khoảng đứt gãy sử liệu Cổ Đại và toàn bộ cư dân/sinh vật bản địa tại <strong>Vùng Đất Mới Phía Đông</strong> mà không lo đụng độ canon chính.<br />
-        <strong>Đóng góp Canon &amp; Chia sẻ ủng hộ (90% / 10%):</strong> Các cốt truyện, vật phẩm hoặc mảnh lore phù hợp do bạn đóng góp công khai có thể được tuyển chọn bổ sung vào dự án chính thức (ghi đầy đủ tên tác giả). Nếu phần đóng góp đó nhận được kinh phí ủng hộ từ cộng đồng, dự án sẽ <strong>chia lại 90% cho chính tác giả</strong> và chỉ giữ <strong>10% để duy trì dự án</strong>.
+        <strong>Đóng góp Canon &amp; Chia sẻ ủng hộ (90% / 10%):</strong> Các cốt truyện, vật phẩm hoặc mảnh lore phù hợp do bạn đóng góp công khai có thể được tuyển chọn bổ sung vào dự án chính thức (ghi đầy đủ tên tác giả). Nếu phần đóng góp đó nhận được kinh phí ủng hộ từ cộng đồng, dự án sẽ <strong>chia lại 90% cho chính tác giả</strong> và chỉ giữ <strong>10% để duy trì dự án</strong>.<br />
+        <strong>📦 Game-Ready JSON Pack (Godot / Unity / JS):</strong>
+        <a href="../specs/game_ready/truemagic_items_and_resources.json" style="color:var(--accent);margin-left:6px;">Items &amp; Resources JSON</a> ·
+        <a href="../specs/game_ready/truemagic_bestiary.json" style="color:var(--accent);">Bestiary &amp; Hazards JSON</a> ·
+        <a href="../specs/game_ready/README.md" style="color:var(--gold);">10-Min Integration Guide</a>
       </div>
 
       <h3 style="margin:0 0 10px;font-size:1.12rem;">🧰 Sổ Tay Tài Nguyên &amp; Vật Phẩm (Kèm Giá &amp; Rủi Ro)</h3>
@@ -637,6 +642,24 @@
     // Theme Toggle
     document.getElementById('themeToggle').addEventListener('click', () => {
       document.body.classList.toggle('light');
+    });
+
+    // Bilingual UI Toggle (VI / EN)
+    const WB_EN = {
+      t_timeline: "Timeline & Eras",
+      t_map: "World Map",
+      t_bible: "5 Lore Pillars",
+      t_creator: "Creators & Game Dev",
+      t_char: "Character Builder"
+    };
+    const wbVi = {};
+    document.querySelectorAll('[data-wb]').forEach(el => { wbVi[el.dataset.wb] = el.textContent; });
+    let wbLang = 'vi';
+    document.getElementById('wbLangToggle').addEventListener('click', () => {
+      wbLang = wbLang === 'vi' ? 'en' : 'vi';
+      const dict = wbLang === 'en' ? WB_EN : wbVi;
+      document.querySelectorAll('[data-wb]').forEach(el => { if (dict[el.dataset.wb]) el.textContent = dict[el.dataset.wb]; });
+      document.getElementById('wbLangToggle').textContent = wbLang === 'en' ? '🌐 EN→VI' : '🌐 VI/EN';
     });
 
     // Timeline Render

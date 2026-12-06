@@ -45,7 +45,8 @@ TrueMagic-language/
     │   └── 03_GLYPH_ALPHABET.md              # 33 ký hiệu, 10 khung nhóm & chuẩn Hybrid B+A
     ├── specs/
     │   ├── truemagic_v0.1.json               # Đặc tả toán học & 33 nguyên tử
-    │   └── truemagic_visuals_v0.1.json       # Tọa độ hình học chuẩn hóa của 33 ký hiệu
+    │   ├── truemagic_visuals_v0.1.json       # Tọa độ hình học chuẩn hóa của 33 ký hiệu
+    │   └── game_ready/                       # Gói JSON Game-Ready cho Godot / Unity / JS (Items, Resources, Bestiary)
     ├── simulator/                            # Bộ biên dịch & mô phỏng lõi Python
     │   ├── model.py, spec.py, validator.py, engine.py, presets.py
     │   └── experiments/verify_math_v0_1.py

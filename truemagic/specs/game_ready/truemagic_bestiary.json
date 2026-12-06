@@ -1,0 +1,70 @@
+{
+  "schema_version": "0.1",
+  "license": "CC-BY-4.0",
+  "note": "Bestiary & ecological hazard stats aligned with TrueMagic U = G / Cp and Lưu Tinh decay physics.",
+  "creatures": [
+    {
+      "id": "mob_rua_thach_mach",
+      "name_vi": "Rùa Thạch Mạch",
+      "name_en": "Ley-Shell Tortoise",
+      "region_id": "ex_rift",
+      "rotation_mechanism": "neural_phased_array",
+      "hardcoded_rings": 4,
+      "cp_threshold": 24.0,
+      "shatter_u": 1.50,
+      "luu_tinh_mana_yield": 35,
+      "luu_tinh_decay_sec": 18,
+      "instinct_noise_level": "medium",
+      "drops": ["res_mai_rua_thach_mach", "res_da_tu_nang_small"],
+      "behavior": "Shell stays stationary while neural pulses rotate energy across keratin plates. If forced past U > 1.50, shell cracks and deals backlash into soft tissue."
+    },
+    {
+      "id": "mob_sau_mach_lam",
+      "name_vi": "Sâu Mạch Lam",
+      "name_en": "Azure-Vein Wyrm",
+      "region_id": "ex_rift",
+      "rotation_mechanism": "neural_phased_array",
+      "hardcoded_rings": 3,
+      "cp_threshold": 19.0,
+      "shatter_u": 1.50,
+      "luu_tinh_mana_yield": 22,
+      "luu_tinh_decay_sec": 12,
+      "instinct_noise_level": "high",
+      "drops": ["res_mai_rua_thach_mach"],
+      "behavior": "Segmented body fires sequential pulses along rings. Rapidly decays into volatile Lưu Tinh upon death; absorbing it carelessly causes reflex-instinct casting jitter."
+    },
+    {
+      "id": "mob_non_magic_wax_beast",
+      "name_vi": "Thú Sáp Rừng Tây (Sinh vật không mang ma pháp)",
+      "name_en": "Western Null-Wax Grazer",
+      "region_id": "forest_w",
+      "rotation_mechanism": "none",
+      "hardcoded_rings": 0,
+      "cp_threshold": 0.0,
+      "shatter_u": 0.0,
+      "luu_tinh_mana_yield": 0,
+      "luu_tinh_decay_sec": 0,
+      "instinct_noise_level": "none",
+      "drops": ["res_sap_ky_nang"],
+      "behavior": "Non-resonant mineral wax coat prevents spells from hooking onto its body. Leaves zero Lưu Tinh."
+    }
+  ],
+  "environmental_hazards": [
+    {
+      "id": "haz_vi_nam_ran_mach",
+      "name_vi": "Đám Mây Bào Tử Vi Nấm Rạn Mạch",
+      "name_en": "Vein-Crack Spore Cloud",
+      "region_id": "marsh",
+      "effect": "Increases structural load G by +15% per turn on alchemical gear; accelerates Lưu Tinh decay by 2x.",
+      "counter": "Null-Wax mesh filter or dry high-wind terrain."
+    },
+    {
+      "id": "haz_tam_vinh_sieu_bao",
+      "name_vi": "Tâm Vịnh Siêu Bão & Rãnh Nhiệt Thủy",
+      "name_en": "Bay Super-Cyclone & Hydrothermal Rift",
+      "region_id": "ex_bay",
+      "effect": "Extreme phase-drift interference; renders pre-Mag-Lev ships unable to maintain navigation or shield rings.",
+      "counter": "Exploration-era Mag-Lev stormbreaker vessels."
+    }
+  ]
+}
