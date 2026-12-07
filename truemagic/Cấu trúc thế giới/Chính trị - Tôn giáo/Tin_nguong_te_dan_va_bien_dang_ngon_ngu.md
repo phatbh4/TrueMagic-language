@@ -15,8 +15,9 @@ Thế giới TrueMagic không bị độc tôn bởi một đức tin duy nhất
 - **Phe cải cách trong Thánh Điện:** Lên án việc Tổng cục Hạ tầng vắt kiệt công nhân $C_p$ thấp bơm mana theo ca, trở thành đồng minh tinh thần quan trọng của tầng lớp lao động và phe cải cách trẻ trong 3 trụ.
 
 ### B. Tín Ngưỡng Tôn Thờ Tự Nhiên & Sinh Vật Cực Đoan *(Vùng cực đoan & Chủ đạo tại Vùng Đất Mới Phía Đông)*
-- **Trên lục địa chính:** Tồn tại bền bỉ quanh các khu vực cực đoan và hoang dã (**Vành Đai Đứt Gãy Đông–Bắc**, **Rừng Nguyên Sinh**, rìa **Lò Siêu Nóng**, **Tâm Vịnh Siêu Bão**), tôn thờ sức mạnh nguyên sơ của tự nhiên và các sinh vật ma pháp cực đoan (như *Rùa Thạch Mạch*, *Sâu Mạch Lam* và những thực thể đặc hữu).
-- **Tại Vùng Đất Mới Phía Đông *(Miền Đất Chưa Khai Phá)*:** Đây là **tôn giáo chủ đạo** của cư dân bản địa nơi tiểu lục địa phía Đông — tạo sẵn nền tảng cho xung đột văn hóa, đức tin và khoa học khi **Kỷ Nguyên Khai Phá** bắt đầu.
+- **Nguồn gốc cộng sinh cổ đại:** Bắt nguồn từ thời sơ khai khi con người chăn nuôi quanh tổ sinh vật cực đoan (như **Rồng**) lúc chúng ngủ đông và dâng tế phẩm khi chúng thức dậy; qua nhiều cuộc chiến đánh đuổi quái thú đối địch và chống chọi thiên tai khắc nghiệt, hai loài tiến hóa thành **cộng sinh Đồng Niệm Người – Rồng (*"Tế Đàn Sống"*)** *(xem chi tiết tại [Sinh_thai_sinh_vat_ma_phap_va_vi_nam.md](../%C4%90%E1%BB%8Ba%20h%C3%ACnh/Sinh_thai_sinh_vat_ma_phap_va_vi_nam.md))*.
+- **Trên lục địa chính:** Tồn tại bền bỉ quanh các khu vực cực đoan và hoang dã (**Vành Đai Đứt Gãy Đông–Bắc**, **Rừng Nguyên Sinh**, rìa **Lò Siêu Nóng**, **Tâm Vịnh Siêu Bão**).
+- **Tại Vùng Đất Mới Phía Đông *(Miền Đất Chưa Khai Phá)*:** Đây là **tôn giáo chủ đạo** của cư dân bản địa — nơi các giao ước cộng sinh Người – Rồng vẫn còn nguyên vẹn, tạo đối trọng xứng tầm với công nghệ *Giả Kim Từ Trường* của Kỹ trị khi **Kỷ Nguyên Khai Phá** bắt đầu.
 
 ### C. Tôn Giáo Đối Lập Trong Bóng Tối *(Phe thua cuộc trong Trận Thánh Chiến cổ)*
 - **Nguồn gốc lịch sử:** Từng đối đầu trực diện với Thánh Điện chính thống trong một cuộc **Thánh Chiến** lịch sử và thất bại, mất toàn bộ vị thế công khai tại vùng trung tâm.
@@ -32,9 +33,9 @@ Thế giới TrueMagic không bị độc tôn bởi một đức tin duy nhất
 
 ---
 
-## 2. Vai Trò Kép Của Tế Đàn
+## 2. Vai Trò Kép & Nguồn Gốc Của Tế Đàn
 
-**Tế Đàn** vừa là không gian nghi lễ thiêng liêng vừa là **hạ tầng đại ma pháp cốt lõi**:
+**Tế Đàn đá** của nhân loại thực chất ra đời từ việc **mô phỏng cấu trúc *"Tế Đàn Sống"* nguyên thủy của loài cực đoan có trí tuệ (Rồng)** (dùng vòng đá đồng tâm và *Đá Tụ Năng* thay thế khung chịu tải sinh học). Về sau, Tế Đàn vừa là không gian nghi lễ thiêng liêng vừa là **hạ tầng đại ma pháp cốt lõi**:
 - **Điểm vận hành Đại Ma Pháp:** Nơi thi triển **đại ma pháp 6–7 vòng** hoặc **Tháp Vòng Dọc** nhiều tầng, sử dụng **mảnh lớn Đá Tụ Năng tự nhiên** làm nguồn đệm cho vòng phụ (ổn định pha, cảm biến/điều tiết phụ trợ, mồi/giữ nhịp nhánh phụ).
 - **Nguồn gốc Đá Tụ Năng:** Các điểm từng chịu quá tải đại ma pháp tại Tế Đàn cổ (bao gồm cả dấu tích từ *Thảm Họa Vỡ Tế Đàn Hoàng Gia*) là nơi hình thành Đá Tụ Năng sớm nhất.
 - **Mục tiêu chiến lược:** Tế Đàn vừa hỗ trợ năng lượng cho hệ thống Anti-Magic quy mô lớn (chống phép 6–7 vòng), vừa là mục tiêu bị đánh phá bằng **Phản Ma Pháp Sinh Học** (*đạn khói bào tử phá Tế Đàn*).

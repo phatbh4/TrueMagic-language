@@ -37,6 +37,23 @@ Bên cạnh sinh vật ma pháp, hệ sinh thái tự nhiên còn tồn tại c�
 
 ---
 
+## 4. Sinh Vật Cực Đoan Có Trí Tuệ (Rồng) & "Tế Đàn Sống" Nguyên Thủy
+
+Do luật TrueMagic đòi hỏi **mỏ neo ý thức (hệ thần kinh)** để điều tiết vòng phép, các sinh vật cực đoan đỉnh chuỗi sinh thái (như **Rồng** sống tại *Lò Siêu Nóng, Vành Đai Đứt Gãy, Vùng Đất Mới Phía Đông*) mang sức chứa $C_p$ khổng lồ tất yếu phải sở hữu **hệ thần kinh phát triển và trí tuệ cao** để tự giữ pha mà không tự vỡ vòng.
+
+### Tiến Hóa Cộng Sinh Người – Rồng (Từ Sơ Khai Đến Đồng Niệm)
+1. **Nương tựa thời sơ khai (Tiền Sử → Đầu Cổ Đại):** Loài người non yếu nương tựa quanh tổ của loài cực đoan — **chăn nuôi gia súc/sinh vật quanh vùng trú ẩn trong lúc chúng ngủ đông** để phục hồi vi nứt, và **dâng tế phẩm** (lương thực, khoáng vật) khi chúng thức dậy.
+2. **Gắn kết qua sinh tử:** Trải qua nhiều cuộc chiến cùng nhau **đánh đuổi sinh vật cực đoan đối địch** và **chống chọi thời kỳ khí hậu khắc nghiệt**, mối quan hệ tiến hóa thành **cộng sinh thực sự** giữa các giáo phái con người và Rồng.
+3. **Đồng Niệm Cộng Sinh (*"Tế Đàn Sống"*):** Kết nối qua cổng `SyncPort`, **Rồng đóng vai trò "Tế Đàn Sống"** (gánh tải $C_p$ khổng lồ, cấp Mana Vòng 1 và chịu phản lực Newton), còn **Tư tế nhân loại đóng vai trò "Bộ Xử Lý Hình Học"** (lập trình chuỗi 6–7 vòng tinh vi). Tổ hợp này có thể ngang ngửa hoặc mạnh hơn Tế Đàn đá nhờ **tính cơ động** và **khả năng tự sửa vi nứt sinh học**.
+4. **Nguồn gốc của Tế Đàn đá nhân tạo:** Hệ thống **Tế Đàn đá** của nhân loại sau này thực chất được phát triển bằng cách **bắt chước cấu trúc *"Tế Đàn Sống"* nguyên thủy** của loài cực đoan (dùng vòng đá + Đá Tụ Năng làm "khung chịu tải nhân tạo" thay cho Rồng).
+
+### Ba Giới Hạn Cứng (Cân Bằng Thế Giới)
+- **Rủi ro lệch nhịp khác loài:** Cửa sổ đồng bộ `Sync Window` giữa não người và não rồng cực kỳ khắc nghiệt — lệch nhịp nửa giây khiến ý thức áp đảo của Rồng tràn ngược sang não người, gây cháy thần kinh hoặc điên loạn.
+- **Chu kỳ ngủ đông phục hồi:** Sau đại ma pháp 6–7 vòng, Rồng buộc phải ngủ dài ngày để mô mềm tự vá vi nứt — cần giáo phái con người canh gác bảo vệ tổ trước thợ săn.
+- **Mắt xích yếu là con người:** Kẻ địch có thể dùng *Lựu Đạn Nhiễu Pha* cắt `Sync Window` hoặc vô hiệu hóa tư tế nhân loại để đánh sập toàn bộ đại ma pháp.
+
+---
+
 ## Liên Kết Liên Quan
 - [Quay về Tổng quan Thế giới](../00_Tong_quan_the_gioi.md)
 - [Vùng Biến động Tài nguyên & Không gian Đô thị](./Vung_bien_dong_tai_nguyen_va_khong_gian_do_thi.md)
