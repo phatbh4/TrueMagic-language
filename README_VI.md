@@ -88,5 +88,5 @@ python -m pytest truemagic/tests
 
 Nếu **TrueMagic** giúp ích cho câu chuyện, thế giới giả tưởng hoặc dự án game của bạn:
 - ★ **Tặng 1 Star** cho kho lưu trữ này trên GitHub.
-- ✎ Mở **Issues** để đề xuất tổ hợp phép mới hoặc góp ý cân bằng công thức.
-- ♥ Nhấn nút **`♥ Ủng hộ`** ngay trên thanh công cụ của **TrueMagic Studio**.
+- 💬 Tham gia [GitHub Discussions](https://github.com/phatbh4/TrueMagic-language/discussions) hoặc mở [Issues](https://github.com/phatbh4/TrueMagic-language/issues) để đề xuất tổ hợp phép mới, góp lore hoặc cân bằng công thức.
+- ☕ **Ủng hộ Quốc tế (Ko-fi):** https://ko-fi.com/truemagiclanguage *(hoặc nhấn nút **`♥ Ủng hộ`** trên Web để quét VietQR trong nước)*.

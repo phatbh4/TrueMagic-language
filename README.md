@@ -1,6 +1,7 @@
 ﻿# TrueMagic — 7-Ring Visual Magic Language & Open Worldbuilding (`v0.1`)
 
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-c8a86b?style=flat-square)](https://phatbh4.github.io/TrueMagic-language/)
+[![Ko-fi](https://img.shields.io/badge/Support%20on-Ko--fi-ff5e5b?style=flat-square&logo=ko-fi&logoColor=white)](https://ko-fi.com/truemagiclanguage)
 [![Code License: MIT](https://img.shields.io/badge/Code%20License-MIT-34d399?style=flat-square)](./LICENSE)
 [![Lore License: CC BY 4.0](https://img.shields.io/badge/World%20%26%20Lore-CC%20BY%204.0-60a5fa?style=flat-square)](./LICENSE)
 [![Python Simulator](https://img.shields.io/badge/Simulator-Python%20%2B%20pytest-fbbf24?style=flat-square)](#3-quick-start-local)
@@ -89,5 +90,5 @@ python -m pytest truemagic/tests
 
 If **TrueMagic** sparks an idea for your novel, world, or indie game:
 - ★ **Star this repository** to help more worldbuilders & indie devs discover it.
-- ✎ Open an **Issue** to propose new spell combos, lore entries, or balance tweaks.
-- 💬 Use the **`♥ Support`** button on the website to help fund future open-source assets, translations, and animated teasers.
+- 💬 Join [GitHub Discussions](https://github.com/phatbh4/TrueMagic-language/discussions) or open an [Issue](https://github.com/phatbh4/TrueMagic-language/issues) to propose new spell combos, lore entries, or balance tweaks.
+- ☕ **Support on Ko-fi:** https://ko-fi.com/truemagiclanguage — helps fund future open-source assets, full English translations, and animated teasers!
