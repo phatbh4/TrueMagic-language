@@ -201,8 +201,8 @@
     <!-- TAB 1: TIMELINE -->
     <section id="tab-timeline" class="panel active">
       <div class="section-head">
-        <h2>Dòng Thời Gian Lịch Sử &amp; Khung Kỷ Nguyên</h2>
-        <p>Chọn bất kỳ kỷ nguyên nào bên dưới để xem chính xác công nghệ, thể chế, tiền tệ, tôn giáo và gợi ý nghề nghiệp nhân vật ở đúng thời điểm đó. <em>(Cấu trúc mảng <code>ERAS</code> trong file này được thiết kế sẵn để thêm lịch sử mới bất cứ lúc nào.)</em></p>
+        <h2 data-wb="h_timeline">Dòng Thời Gian Lịch Sử &amp; Khung Kỷ Nguyên</h2>
+        <p data-wb="p_timeline">Chọn bất kỳ kỷ nguyên nào bên dưới để xem chính xác công nghệ, thể chế, tiền tệ, tôn giáo và gợi ý nghề nghiệp nhân vật ở đúng thời điểm đó. <em>(Cấu trúc mảng <code>ERAS</code> trong file này được thiết kế sẵn để thêm lịch sử mới bất cứ lúc nào.)</em></p>
       </div>
       <div id="eraStrip" class="era-strip"></div>
       <div id="eraDetail" class="grid-2"></div>
@@ -214,8 +214,8 @@
     <!-- TAB 2: INTERACTIVE MAP -->
     <section id="tab-map" class="panel">
       <div class="section-head">
-        <h2>Bản Đồ Nguyên Bản Thế Giới TrueMagic</h2>
-        <p>Chuẩn địa chất – thủy văn – gió mùa (100% sông chảy từ núi thật, có Rừng Nguyên Sinh, Đồng Bằng Nông Nghiệp ven sông, 4 Vùng Cực Đoan và Vùng Đất Mới Phía Đông).</p>
+        <h2 data-wb="h_map">Bản Đồ Nguyên Bản Thế Giới TrueMagic</h2>
+        <p data-wb="p_map">Chuẩn địa chất – thủy văn – gió mùa (100% sông chảy từ núi thật, có Rừng Nguyên Sinh, Đồng Bằng Nông Nghiệp ven sông, 4 Vùng Cực Đoan và Vùng Đất Mới Phía Đông).</p>
       </div>
       <div class="map-controls">
         <button class="btn active" data-maplayer="all">Tất cả lớp</button>
@@ -646,22 +646,50 @@
       document.body.classList.toggle('light');
     });
 
-    // Bilingual UI Toggle (VI / EN)
+    // Bilingual UI Toggle (VI / EN) with auto browser detection & shared localStorage
     const WB_EN = {
       t_timeline: "Timeline & Eras",
       t_map: "World Map",
       t_bible: "5 Lore Pillars",
       t_creator: "Creators & Game Dev",
-      t_char: "Character Builder"
+      t_char: "Character Builder",
+      h_timeline: "Historical Timeline & 4-Era Framework",
+      p_timeline: "Select any era below to inspect its exact alchemy tier, politics, currency, religions, and character archetypes. (The ERAS array is modular so you can extend history anytime.)",
+      h_map: "TrueMagic Original Physical World Atlas",
+      p_map: "Hydrologically accurate terrain & monsoon map (100% rivers flow from real mountains, with Ancient Forests, Alluvial Farmlands, 4 Extreme Biomes, and the Eastern New World)."
     };
     const wbVi = {};
     document.querySelectorAll('[data-wb]').forEach(el => { wbVi[el.dataset.wb] = el.textContent; });
-    let wbLang = 'vi';
-    document.getElementById('wbLangToggle').addEventListener('click', () => {
-      wbLang = wbLang === 'vi' ? 'en' : 'vi';
+    const wbLangBtn = document.getElementById('wbLangToggle');
+
+    function detectWbLang() {
+      const params = new URLSearchParams(window.location.search);
+      const q = (params.get('lang') || '').toLowerCase();
+      if (q === 'en' || q === 'vi') return q;
+      try {
+        const saved = localStorage.getItem('truemagic_lang');
+        if (saved === 'en' || saved === 'vi') return saved;
+      } catch (_) {}
+      const browserLang = (navigator.language || (navigator.languages && navigator.languages[0]) || 'en').toLowerCase();
+      return browserLang.startsWith('vi') ? 'vi' : 'en';
+    }
+
+    function applyWbLang(lang, persist) {
+      wbLang = lang === 'en' ? 'en' : 'vi';
       const dict = wbLang === 'en' ? WB_EN : wbVi;
+      document.documentElement.lang = wbLang;
       document.querySelectorAll('[data-wb]').forEach(el => { if (dict[el.dataset.wb]) el.textContent = dict[el.dataset.wb]; });
-      document.getElementById('wbLangToggle').textContent = wbLang === 'en' ? '🌐 EN→VI' : '🌐 VI/EN';
+      wbLangBtn.textContent = wbLang === 'en' ? '🌐 EN→VI' : '🌐 VI/EN';
+      if (persist) {
+        try { localStorage.setItem('truemagic_lang', wbLang); } catch (_) {}
+      }
+    }
+
+    let wbLang = 'vi';
+    applyWbLang(detectWbLang(), false);
+
+    wbLangBtn.addEventListener('click', () => {
+      applyWbLang(wbLang === 'vi' ? 'en' : 'vi', true);
     });
 
     // Timeline Render
