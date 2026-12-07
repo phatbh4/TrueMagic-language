@@ -123,3 +123,23 @@ Vì dòng chảy đi từ trong ra ngoài, tác động ở vành trong có th�
 | **Vòng 5** | `Xả` + `Truyền Dẫn` *(song song)* | `2 / 5` | Tạo hiệu ứng ghép **Phép Chuỗi Hỏa** nổ lan qua toàn bộ địch vừa bị gom |
 
 > **Điểm sáng của thiết kế mới:** Nhờ khóa Vòng 1 + tự do Vòng 2–7 + `Đảo Tính Chất` + tổ hợp 2 Tác Động trên Vòng 5, phép trên chỉ tốn 5 vòng gọn gàng mà thể hiện rõ bản chất **lập trình thuật toán ma pháp**.
+
+---
+
+## 8. Quy Ước Thị Giác & Vị Trí Hình Chiếu 3D *(Chuẩn Cho Video, Game & Họa Sĩ)*
+
+Vì vòng ma pháp TrueMagic là **hình chiếu hình học 3D có tương tác vật lý thực** (không phải hiệu ứng trang trí ngẫu hứng), vị trí hiển thị của vòng phép và dấu khóa mục tiêu tuân theo 2 quy ước chuẩn sau:
+
+### A. Vị Trí Vòng Phép Theo Quy Mô & Công Năng
+
+| Vị trí hình chiếu | Quy mô phép | Lý do vật lý & Ý nghĩa thị giác |
+| :--- | :--- | :--- |
+| **Trước bàn tay / Cổ tay** *(Ø 20–60 cm)* | **Phép cơ bản (1–3 vòng)** — Bắn nhanh, khiên nhỏ, `Quét` cục bộ | Xoay linh hoạt theo **hướng phóng (`Vector`)** như nòng nhắm hoặc tấm khiên tay; thao tác tốc độ cao. |
+| **Dựng đứng sau lưng** *(Ø 1,5–2,5 m)* | **Phép chiến thuật (4–5 vòng)** — Cường hóa, bay, lồng *Vòng Con (Epicycle)* | Giữ tầm nhìn phía trước hoàn toàn thoáng; nằm sát trục cột sống (hệ thần kinh trung ương — mỏ neo ý thức). |
+| **Trải ngang dưới chân** *(Ø 4–20 m+)* | **Đại Ma Pháp (6–7 vòng)** — Diện rộng, *Tế Đàn*, đội hình *Đồng Niệm* | Tận dụng **mặt đất làm điểm tựa xả phản lực Newton**, đồng thời cho phép nhiều pháp sư nối cổng `SyncPort` trên cùng mặt phẳng. |
+
+### B. Quy Ước Hiển Thị Khóa Mục Tiêu (*"Bám Đuổi Thì Lộ Neo — Đánh Lén Thì Ngắm Tọa Độ"*)
+1. **Khóa Bám Đuổi *(Móc điểm neo `Thực Thể`)*:** Khi nút `Quét / Neo` bám thành công vào một thực thể, **1 vòng neo mảnh mờ** sẽ hiện lên **bám quanh thân hoặc dưới chân đối thủ** (không đặt kiểu mũi tên UI trên đỉnh đầu).
+   - *Tương tác vật lý:* Nếu đối thủ mặc **Vật Liệu Cách Nhiễu** (*Áo Choàng Sáp Cách Nhiễu*), vòng neo bị trượt ra không móc được.
+   - *Cân bằng chiến đấu:* Dấu neo hiện rõ trước `0,5–1 giây` giúp đối thủ có cơ hội né tránh, dựng khiên hoặc ném *Lựu Đạn Nhiễu Pha* cắt khóa.
+2. **Ngắm Tọa Độ *(Khóa `Tọa Độ` không móc neo)*:** **Không hiện bất kỳ dấu hiệu nào** trên người mục tiêu (phù hợp ám sát / phục kích bí mật), nhưng phép chỉ đánh vào **tọa độ cố định** chứ không tự bám đuổi nếu mục tiêu di chuyển.
