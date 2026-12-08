@@ -986,10 +986,9 @@
             <option value="altar_standard" data-i18n="optAltar">Tế Đàn Chuẩn (×1.6 Cp, -50% phạt trục)</option>
             <option value="vertical_tower" data-i18n="optTower">Tháp Ma Pháp Sơ Khai (Xếp Chồng 3D · 5 Tầng)</option>
             <option value="living_altar_dragon" data-i18n="optDragon">Tế Đàn Sống — Cổ Long (Tách ΔG, -60% trục, 0.25s)</option>
-            <option value="alchemy_ring" data-i18n="optRing">Nhẫn Giả Kim Sơ Khai (Tối đa 2 vòng · 12 Cp · 3 lần)</option>
             <option value="alchemy_armor" data-i18n="optArmor">Áo Giáp Giả Kim Vòng Bi (Tối đa 2 vòng · 18 Cp · Lót cách nhiệt)</option>
             <option value="alchemy_blade" data-i18n="optBlade">Kiếm / Kiệt Tác Giả Kim (Tối đa 3 vòng · 24 Cp · 5 lần)</option>
-            <option value="maglev_engine" data-i18n="optMaglev">Máy Giả Kim Từ Trường (Tối đa 5 vòng · 65 Cp · -35% trục)</option>
+            <option value="maglev_engine" data-i18n="optMaglev">Máy Giả Kim Từ Trường [Ý tưởng chưa hoàn thiện — Đang cập nhật]</option>
           </select>
         </div>
         <div class="ctrl-row">
@@ -4794,9 +4793,10 @@
       const nodesByRing = {};
       for (const n of currentCircle.nodes) (nodesByRing[n.ring] = nodesByRing[n.ring] || []).push(n);
 
-      // 0. Khung Đĩa Tinh Bàn Lai B+A (48 cổ ngữ + ◆ + 4 cực Trăng Khuyết + 4 mũi giáo 45° + 24 vòm + Dual Hexagram)
-      let rSealOut = rOuterActive + 31;
-      if (ringIntactVis > 0.02) {
+      // 0. Khung Đĩa Tinh Bàn Lai B+A (bỏ vòng chữ rune & mũi tên bọc ngoài trên Kiếm / Áo Giáp để vòng phép nằm gọn trong ổ vòng bi!)
+      const isCompactEquipment = activeHostId === "alchemy_blade" || activeHostId === "alchemy_armor";
+      let rSealOut = isCompactEquipment ? rOuterActive : (rOuterActive + 31);
+      if (ringIntactVis > 0.02 && !isCompactEquipment) {
         const chassisTint = warnRedMix > 0.2 ? lerpHexColor(globalColor, "#EF4444", warnRedMix * 0.8) : globalColor;
         rSealOut = drawFantasyAstrolabeChassis(ctx, cx, cy, coreR, rOuterActive, rotT, chassisTint, getRingGlow(maxUsedRing), ringIntactVis) || rSealOut;
       }
@@ -6222,12 +6222,14 @@
         v02Parts.push(`<div class="neural-alert" style="background:rgba(245,158,11,0.18);border-color:#f59e0b;color:#fde68a;">⚠ LỆCH PHA ĐỒNG NIỆM (+${r.sync_desync_penalty_g.toFixed(2)} G)</div>`);
       }
       if (hostCfg.is_alchemy && r.success) {
+        const isWipMaglev = host.host_id === "maglev_engine";
         v02Parts.push(`
           <div class="v02-box-title">
-            <span>⚒ GIẢ KIM VẬT PHẨM (${escapeHtml(hostCfg.name_vi)})</span>
-            <span style="font-family:var(--font-mono);">Trần ${hostCfg.max_rings} vòng</span>
+            <span>⚒ ${isWipMaglev ? (currentLang === "en" ? "MAG-LEV ENGINE (WIP IDEA)" : "MÁY TỪ TRƯỜNG (Ý TƯỞNG CHƯA HOÀN THIỆN)") : escapeHtml(hostCfg.name_vi)}</span>
+            <span style="font-family:var(--font-mono);">${currentLang === "en" ? `Max ${hostCfg.max_rings} rings` : `Trần ${hostCfg.max_rings} vòng`}</span>
           </div>
-          <div style="color:var(--text-muted);font-size:11px;">Độ bền ước tính: <strong style="color:${r.alchemy_uses_remaining === 0 ? "#ef4444" : "#34d399"};">${r.alchemy_uses_remaining} lần dùng</strong> · Suy hao: <strong>${((r.alchemy_decay_per_use || 0) * 100).toFixed(1)}%/lần</strong></div>
+          ${isWipMaglev ? `<div style="color:#fde68a;font-size:11px;">⚠ ${currentLang === "en" ? "Concept in progress — physics & balance are currently being updated." : "Ý tưởng chưa hoàn thiện — đang cập nhật cơ chế vật lý & cân bằng."}</div>` : ""}
+          <div style="color:var(--text-muted);font-size:11px;">${currentLang === "en" ? "Estimated durability" : "Độ bền ước tính"}: <strong style="color:${r.alchemy_uses_remaining === 0 ? "#ef4444" : "#34d399"};">${r.alchemy_uses_remaining} ${currentLang === "en" ? "uses" : "lần dùng"}</strong> · ${currentLang === "en" ? "Wear" : "Suy hao"}: <strong>${((r.alchemy_decay_per_use || 0) * 100).toFixed(1)}%/${currentLang === "en" ? "use" : "lần"}</strong></div>
         `);
       }
       if (v02Parts.length) {
@@ -6754,10 +6756,9 @@
       optAltar: "Standard Altar (×1.6 Cp, -50% axis penalty)",
       optTower: "Early Mage Tower (3D 5-Floor Stack)",
       optDragon: "Living Altar — Ancient Dragon (ΔG Split, -60% axis, 0.25s)",
-      optRing: "Early Alchemy Ring (Max 2 rings · 12 Cp · 3 uses)",
       optArmor: "Bearing Alchemy Armor (Max 2 rings · 18 Cp · Insulated)",
       optBlade: "Masterwork Alchemy Blade (Max 3 rings · 24 Cp · 5 uses)",
-      optMaglev: "Mag-Lev Alchemy Engine (Max 5 rings · 65 Cp · -35% axis)",
+      optMaglev: "Mag-Lev Alchemy Engine [WIP Idea — Updating]",
       lblTier: "Caster Tier:",
       optNovice: "Novice (16 Cp)",
       optStd: "Standard Mage (22 Cp)",
