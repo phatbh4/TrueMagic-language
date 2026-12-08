@@ -7,6 +7,7 @@
 > **Triết lý cốt lõi:** Phần đắt giá nhất của TrueMagic nằm ở **chuỗi logic của ngôn ngữ ma pháp** — giúp mọi phép thuật có sự liên kết chặt chẽ và cân bằng, tránh cảnh nhân vật niệm hết phép này tới phép kia mà chẳng ăn nhập gì với nhau, mỗi phép một kiểu. Toàn bộ phần lịch sử, kinh tế, địa hình hay tôn giáo đi kèm chỉ là **thế giới quan gợi ý** để bạn tham khảo hoặc dùng ngay. Bạn hoàn toàn có thể tùy biến theo ý mình: kể cả đẩy dòng thời gian đi thêm **30.000 năm** rồi cho **Bô Hoàng** xuất hiện, *tay phải đấm Đại Thừa, tay trái túm cổ Chaos God* cũng chẳng sao cả!
 
 - **Chơi thử & Ghép phép trực tiếp trên Web (GitHub Pages):** https://phatbh4.github.io/TrueMagic-language/
+- **Trang tải chính thức trên itch.io:** https://phatbh4.itch.io/truemagic
 - **Mở thẳng TrueMagic Studio:** `./truemagic/web/truemagic_studio.html`
 - **Bách Khoa Thế Giới Quan & Dòng Thời Gian (Web):** https://phatbh4.github.io/TrueMagic-language/truemagic/web/truemagic_world_bible.html *(hoặc mở `./truemagic/web/truemagic_world_bible.html`)*
 - **Tổng quan Thế Giới Quan (Markdown):** `./truemagic/Cấu trúc thế giới/00_Tong_quan_the_gioi.md`

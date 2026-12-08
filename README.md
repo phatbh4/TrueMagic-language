@@ -1,6 +1,7 @@
 ﻿# TrueMagic — 7-Ring Visual Magic Language & Open Worldbuilding (`v0.1`)
 
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-c8a86b?style=flat-square)](https://phatbh4.github.io/TrueMagic-language/)
+[![itch.io](https://img.shields.io/badge/Download%20on-itch.io-fa5c5c?style=flat-square&logo=itch.io&logoColor=white)](https://phatbh4.itch.io/truemagic)
 [![Ko-fi](https://img.shields.io/badge/Support%20on-Ko--fi-ff5e5b?style=flat-square&logo=ko-fi&logoColor=white)](https://ko-fi.com/truemagiclanguage)
 [![Code License: MIT](https://img.shields.io/badge/Code%20License-MIT-34d399?style=flat-square)](./LICENSE)
 [![Lore License: CC BY 4.0](https://img.shields.io/badge/World%20%26%20Lore-CC%20BY%204.0-60a5fa?style=flat-square)](./LICENSE)
@@ -16,7 +17,7 @@
 - **Landing & Overview:** https://phatbh4.github.io/TrueMagic-language/
 - **TrueMagic Interactive Studio:** https://phatbh4.github.io/TrueMagic-language/truemagic/web/truemagic_studio.html
 - **Interactive World Bible, Atlas & Character Builder:** https://phatbh4.github.io/TrueMagic-language/truemagic/web/truemagic_world_bible.html
-- **Game-Ready JSON Pack (Godot / Unity / JS):** [`truemagic/specs/game_ready/`](./truemagic/specs/game_ready/README.md)
+- **Game-Ready JSON Pack (Godot / Unity / JS):** [`truemagic/specs/game_ready/`](./truemagic/specs/game_ready/README.md) · [Download on itch.io](https://phatbh4.itch.io/truemagic)
 
 <p align="center">
   <img src="./truemagic/Cấu%20trúc%20thế%20giới/Địa%20hình/ban_do_the_gioi_truemagic.jpg" alt="TrueMagic Original Physical World Atlas" width="760" />
