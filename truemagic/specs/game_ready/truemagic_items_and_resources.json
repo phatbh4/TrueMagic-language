@@ -1,6 +1,10 @@
 {
-  "schema_version": "0.1",
+  "schema_version": "0.2",
   "license": "CC-BY-4.0",
+  "unified_overheating_law": {
+    "summary_vi": "Truyền Mana từ sinh vật sống vào hợp kim vật chết luôn sinh quá nhiệt. Vật liệu sinh vật cực đoan không nung rèn theo ý muốn được; tinh thể nạp phải duy trì tốc độ Nạp > Rò rỉ nên đồ Giả Kim cá nhân chỉ phù hợp quý tộc có nền Mana hoặc vũ khí phản xạ phòng thân.",
+    "summary_en": "Channeling living mana into dead alloy always generates severe overheating. Apex-creature material cannot be forged at will; capacitor crystals require Recharge > Leakage, limiting personal alchemy gear to high-mana nobility and instant-reflex defense."
+  },
   "currency_base": "dong_khac",
   "currency_rates": {
     "dong_khac": 1,
@@ -95,6 +99,17 @@
       "controlled": false,
       "use": "Premium heat-sink core extending bearing lifespan in Mechanical Alchemy machines.",
       "risk": "Melts rapidly in warm climates; expensive transport across Southern Highlands."
+    },
+    {
+      "id": "res_phien_khac_cuc_doan",
+      "name_vi": "Phiến Khắc Vật Liệu Sinh Vật Cực Đoan",
+      "name_en": "Apex-Creature Engraved Glyph Tile",
+      "region_id": "ex_hot",
+      "price_dong_khac": 18000,
+      "price_range": [12000, 35000],
+      "controlled": true,
+      "use": "Fixed punch-card glyph tiles slotted into Early-Era Mage Towers (high Cp, low overheating compared to alloy).",
+      "risk": "Cannot be melted or forged into arbitrary weapon shapes; swapping tower spells requires full shutdown and manual re-slotting."
     }
   ],
   "items": [
@@ -207,6 +222,68 @@
       "charges": -1,
       "effect": "Sends/receives encrypted long-range pulses via relay towers.",
       "risk": "Crystal buffer leaks over time; forced over-transmission cracks crystal and reveals location."
+    },
+    {
+      "id": "item_ripcord_bearing_blade",
+      "name_vi": "Kiếm Vòng Bi Dây Rút Yo-Yo (Kiệt Tác 3 Vòng)",
+      "name_en": "Masterwork Ripcord-Bearing Longsword (3 Rings)",
+      "category": "weapon_alchemy_v02",
+      "host_id": "alchemy_blade",
+      "rings_max": 3,
+      "fixed_cp": 24.0,
+      "price_dong_khac": 28000,
+      "charges": 5,
+      "effect": "3-ring editable circuit on a steel ball-bearing hub spun up via Yo-Yo ripcord; functions as a durable normal steel sword when magic is off.",
+      "risk": "Overheats after several activations (amber fuller vents glow); requires cooldown and insulated leather grip; rare masterwork art limited to 3 rings."
+    },
+    {
+      "id": "item_bearing_guard_armor",
+      "name_vi": "Áo Giáp Giả Kim Vòng Bi (2 Vòng · Lót Cách Nhiệt)",
+      "name_en": "Bearing Guard Alchemy Cuirass (2 Rings · Insulated)",
+      "category": "armor_alchemy_v02",
+      "host_id": "alchemy_armor",
+      "rings_max": 2,
+      "fixed_cp": 18.0,
+      "price_dong_khac": 16000,
+      "charges": 8,
+      "effect": "2-ring editable defensive circuit mounted on a chest ball-bearing hub with thick stitched leather thermal lining and flank heat vents.",
+      "risk": "Heavy and traps heat during sustained combat; requires mana maintenance (Recharge > Leakage) so low-Cp foot soldiers cannot sustain it."
+    },
+    {
+      "id": "item_ripcord_arcane_staff",
+      "name_vi": "Gậy Phép Vòng Bi Đời Đầu (2 Vòng)",
+      "name_en": "Early Ripcord-Bearing Arcane Staff (2 Rings)",
+      "category": "weapon_ranged_v02",
+      "rings_max": 2,
+      "price_dong_khac": 9500,
+      "charges": 4,
+      "effect": "Early ranged magic projector using ball-bearing + Yo-Yo ripcord; begins eroding heavy cavalry dominance on the battlefield.",
+      "risk": "Prone to ripcord tangling mid-battle and rapid alloy overheating after a few shots."
+    },
+    {
+      "id": "item_early_arcane_musket",
+      "name_vi": "Súng Ma Pháp Có Báng, Nòng & Thước Ngắm (2–3 Vòng)",
+      "name_en": "Stocked & Barreled Arcane Musket (2-3 Rings)",
+      "category": "weapon_ranged_v02",
+      "rings_max": 3,
+      "price_dong_khac": 22000,
+      "charges": 5,
+      "effect": "Adds stock, directional barrel, and iron sights to bearing-staff tech — higher accuracy and reduced hand burns against cavalry and formations.",
+      "risk": "Metallurgy still cannot eliminate overheating; rare heat-resistant alloys are extremely expensive and uncommon."
+    },
+    {
+      "id": "item_maglev_engine_wip",
+      "name_vi": "Máy Giả Kim Từ Trường [Ý tưởng chưa hoàn thiện — Đang cập nhật]",
+      "name_en": "Mag-Lev Alchemy Engine [WIP Idea — Updating]",
+      "category": "industrial_wip_v02",
+      "host_id": "maglev_engine",
+      "status": "wip_updating",
+      "rings_max": 5,
+      "fixed_cp": 65.0,
+      "price_dong_khac": 250000,
+      "charges": 50,
+      "effect": "Contactless magnetic levitation eliminates mechanical friction and 90-Mana air bearings, targeting civilian/industrial 5-ring operation.",
+      "risk": "WIP concept. Bulky fixed installation; vulnerable to ferromagnetic iron/steel interference; capped at 5 rings (cannot reach Rings 6-7)."
     }
   ]
 }

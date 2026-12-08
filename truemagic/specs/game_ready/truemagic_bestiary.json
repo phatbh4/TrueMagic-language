@@ -1,7 +1,7 @@
 {
-  "schema_version": "0.1",
+  "schema_version": "0.2",
   "license": "CC-BY-4.0",
-  "note": "Bestiary & ecological hazard stats aligned with TrueMagic U = G / Cp and Lưu Tinh decay physics.",
+  "note": "Bestiary, Living Altar (Dragon & Saintess), Early Mage Towers & ecological hazard stats aligned with TrueMagic v0.2.",
   "creatures": [
     {
       "id": "mob_rua_thach_mach",
@@ -47,6 +47,47 @@
       "instinct_noise_level": "none",
       "drops": ["res_sap_ky_nang"],
       "behavior": "Non-resonant mineral wax coat prevents spells from hooking onto its body. Leaves zero Lưu Tinh."
+    },
+    {
+      "id": "mob_ancient_dragon",
+      "name_vi": "Cổ Long (Sinh Vật Cực Đoan Đỉnh Chuỗi · Tế Đàn Sống)",
+      "name_en": "Ancient Dragon (Apex Living Altar)",
+      "region_id": "ex_hot",
+      "rotation_mechanism": "hardcoded_7_ring_living_altar",
+      "hardcoded_rings": 7,
+      "cp_threshold": 140.0,
+      "shatter_u": 1.50,
+      "asymmetric_sync_window_sec": 0.25,
+      "saintess_editable_rings": [5, 6, 7],
+      "saintess_lifespan_years": "25-26",
+      "luu_tinh_mana_yield": 0,
+      "luu_tinh_note": "Lethal to absorb (instant madness/death); excess energy on death crystallizes underground into large natural Capacitor Crystal mines.",
+      "drops": ["res_phien_khac_cuc_doan", "res_da_tu_nang_large"],
+      "behavior": "Carries the heavy 7-ring base frame (G_dragon) while a bonded mortal Saintess live-patches Rings 5-7 & Epicycles (ΔG_caster) within a strict 0.25s sync window. Desync triggers Neural Backlash."
+    }
+  ],
+  "strategic_structures": [
+    {
+      "id": "struct_early_mage_tower_5f",
+      "name_vi": "Tháp Ma Pháp Sơ Khai 5 Tầng (Pháo Chiến Lược Tiêu Chuẩn)",
+      "name_en": "Early-Era 5-Floor Mage Tower (Standard Strategic Siege)",
+      "floors": 5,
+      "bottom_drive": "mechanical_gears_oxen_or_humans",
+      "upper_drive": "TOWER_levitation_torque_bearing (90 Mana/floor + mechanical drop-stop ratchets)",
+      "pipeline_lock": "Middle floors forbidden from discharging (unshielded open-circuit); forward spotter required to project multi-floor circles above enemy targets.",
+      "qa_power_vs_3_sync_mages_real": 7.8,
+      "qa_charge_time_sec": 6.64
+    },
+    {
+      "id": "struct_early_mage_tower_7f",
+      "name_vi": "Đại Tháp Ma Pháp Sơ Khai 7 Tầng (Đa Công Đoạn / Aether)",
+      "name_en": "Early-Era 7-Floor Grand Tower (Multi-Stage / Aether)",
+      "floors": 7,
+      "bottom_drive": "mechanical_gears_oxen_or_humans",
+      "upper_drive": "6x TOWER_levitation_torque_bearing (540 Mana overhead)",
+      "pipeline_lock": "Built for complex >5-stage chains (Area Lock + Prison Shell + 7/3 Blend + Vacuum + Aether Phase) rather than raw single-element efficiency.",
+      "qa_power_vs_3_sync_mages_real": 19.4,
+      "qa_charge_time_sec": 9.24
     }
   ],
   "environmental_hazards": [

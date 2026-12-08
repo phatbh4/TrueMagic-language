@@ -1,0 +1,2707 @@
+{
+  "schema_version": "0.2.0",
+  "license": "MIT",
+  "description_vi": "Trọn bộ 14 phép mẫu chuẩn TrueMagic v0.1 + v0.2 (12 vòng đơn gồm Cổ Long, Kiếm 3 vòng, Áo Giáp 2 vòng, Vòng Đệm Nâng–Xoay + 2 Tháp Xếp Chồng 3D) đã kiểm định biên dịch sạch.",
+  "description_en": "Complete set of 14 verified TrueMagic v0.1 + v0.2 presets (12 single circles including Ancient Dragon, 3-Ring Bearing Blade, 2-Ring Bearing Armor, Tower Levitation-Torque Bearing + 2 Vertical Stacks).",
+  "single_circle_presets": [
+    {
+      "id": "S1_fire_bolt",
+      "name_vi": "1. Đạn Hỏa cơ bản (3 vòng)",
+      "name_en": "1. Basic Fire Bolt (3 Rings)",
+      "version": "0.1",
+      "circle": {
+        "id": "S1_fire_bolt",
+        "name_vi": "1. Đạn Hỏa cơ bản (3 vòng)",
+        "mana_main": 40.0,
+        "nodes": [
+          {
+            "id": "r1_src",
+            "ring": 1,
+            "atom_id": "src_main",
+            "params": {}
+          },
+          {
+            "id": "r2_infuse",
+            "ring": 2,
+            "atom_id": "Infuse",
+            "params": {
+              "element": "elem_fire"
+            }
+          },
+          {
+            "id": "r2_point",
+            "ring": 2,
+            "atom_id": "Point",
+            "params": {}
+          },
+          {
+            "id": "r3_propel",
+            "ring": 3,
+            "atom_id": "Propel",
+            "params": {}
+          },
+          {
+            "id": "r3_discharge",
+            "ring": 3,
+            "atom_id": "Discharge",
+            "params": {}
+          }
+        ],
+        "edges": [
+          {
+            "from_node": "r1_src",
+            "to_node": "r2_infuse",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r1_src",
+            "to_node": "r2_point",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r2_infuse",
+            "to_node": "r3_propel",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r2_infuse",
+            "to_node": "r3_discharge",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r2_point",
+            "to_node": "r3_discharge",
+            "data_type": "Pos"
+          }
+        ],
+        "subcircles": {},
+        "host": {
+          "host_id": "hand_cast",
+          "caster_tier": "standard",
+          "sync_casters": 1
+        }
+      },
+      "reference_metrics": {
+        "rings_count": 3,
+        "total_load_g": 7.82,
+        "capacity_cp": 22.0,
+        "load_ratio_u": 0.355,
+        "instability_id": "stable",
+        "effective_energy": 40.0,
+        "cast_time_sec": 0.81,
+        "dragon_load_g": 0.0,
+        "delta_g_caster": 7.82,
+        "alchemy_uses_remaining": null
+      }
+    },
+    {
+      "id": "S2_vortex_chain",
+      "name_vi": "2. Lốc Xoáy Gom Địch & Nổ Chuỗi (5 vòng)",
+      "name_en": "2. Vortex Pull & Chain Blast (5 Rings)",
+      "version": "0.1",
+      "circle": {
+        "id": "S2_vortex_chain",
+        "name_vi": "2. Lốc Xoáy Gom Địch & Nổ Chuỗi (5 vòng)",
+        "mana_main": 60.0,
+        "nodes": [
+          {
+            "id": "r1_src",
+            "ring": 1,
+            "atom_id": "src_main",
+            "params": {}
+          },
+          {
+            "id": "r2_infuse",
+            "ring": 2,
+            "atom_id": "Infuse",
+            "params": {
+              "element": "elem_air"
+            }
+          },
+          {
+            "id": "r2_scan",
+            "ring": 2,
+            "atom_id": "Scan",
+            "params": {}
+          },
+          {
+            "id": "r3_field",
+            "ring": 3,
+            "atom_id": "Field",
+            "params": {}
+          },
+          {
+            "id": "r3_impulse",
+            "ring": 3,
+            "atom_id": "Impulse",
+            "params": {
+              "mode": "pull"
+            }
+          },
+          {
+            "id": "r4_invert",
+            "ring": 4,
+            "atom_id": "InvertQuality",
+            "params": {
+              "axis": "texture"
+            }
+          },
+          {
+            "id": "r4_fork",
+            "ring": 4,
+            "atom_id": "Fork",
+            "params": {
+              "ratio": [
+                0.5,
+                0.5
+              ]
+            }
+          },
+          {
+            "id": "r5_discharge",
+            "ring": 5,
+            "atom_id": "Discharge",
+            "params": {}
+          },
+          {
+            "id": "r5_conduct",
+            "ring": 5,
+            "atom_id": "Conduct",
+            "params": {}
+          }
+        ],
+        "edges": [
+          {
+            "from_node": "r1_src",
+            "to_node": "r2_infuse",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r2_infuse",
+            "to_node": "r3_field",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r2_scan",
+            "to_node": "r3_field",
+            "data_type": "Pos"
+          },
+          {
+            "from_node": "r2_infuse",
+            "to_node": "r3_impulse",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r2_scan",
+            "to_node": "r3_impulse",
+            "data_type": "Pos"
+          },
+          {
+            "from_node": "r3_field",
+            "to_node": "r4_invert",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r3_field",
+            "to_node": "r4_fork",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r4_invert",
+            "to_node": "r5_discharge",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r3_field",
+            "to_node": "r5_discharge",
+            "data_type": "Pos"
+          },
+          {
+            "from_node": "r4_invert",
+            "to_node": "r5_conduct",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r3_impulse",
+            "to_node": "r5_conduct",
+            "data_type": "Entity"
+          }
+        ],
+        "subcircles": {},
+        "host": {
+          "host_id": "hand_cast",
+          "caster_tier": "standard",
+          "sync_casters": 1
+        }
+      },
+      "reference_metrics": {
+        "rings_count": 5,
+        "total_load_g": 19.44,
+        "capacity_cp": 22.0,
+        "load_ratio_u": 0.883,
+        "instability_id": "strained",
+        "effective_energy": 56.4,
+        "cast_time_sec": 1.57,
+        "dragon_load_g": 0.0,
+        "delta_g_caster": 19.44,
+        "alchemy_uses_remaining": null
+      }
+    },
+    {
+      "id": "S3_hyper_focus_beam",
+      "name_vi": "3. Tia Nén Cực Áp 3 tầng (5 vòng)",
+      "name_en": "3. 3-Stack Hyper-Focus Beam (5 Rings)",
+      "version": "0.1",
+      "circle": {
+        "id": "S3_hyper_focus_beam",
+        "name_vi": "3. Tia Nén Cực Áp 3 tầng (5 vòng)",
+        "mana_main": 80.0,
+        "nodes": [
+          {
+            "id": "r1_src",
+            "ring": 1,
+            "atom_id": "src_main",
+            "params": {}
+          },
+          {
+            "id": "r2_infuse",
+            "ring": 2,
+            "atom_id": "Infuse",
+            "params": {
+              "element": "elem_fire"
+            }
+          },
+          {
+            "id": "r2_point",
+            "ring": 2,
+            "atom_id": "Point",
+            "params": {}
+          },
+          {
+            "id": "r3_focus_1",
+            "ring": 3,
+            "atom_id": "Focus",
+            "params": {}
+          },
+          {
+            "id": "r3_propel",
+            "ring": 3,
+            "atom_id": "Propel",
+            "params": {}
+          },
+          {
+            "id": "r4_focus_2",
+            "ring": 4,
+            "atom_id": "Focus",
+            "params": {}
+          },
+          {
+            "id": "r5_focus_3",
+            "ring": 5,
+            "atom_id": "Focus",
+            "params": {}
+          },
+          {
+            "id": "r5_discharge",
+            "ring": 5,
+            "atom_id": "Discharge",
+            "params": {}
+          }
+        ],
+        "edges": [
+          {
+            "from_node": "r1_src",
+            "to_node": "r2_infuse",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r1_src",
+            "to_node": "r2_point",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r2_infuse",
+            "to_node": "r3_focus_1",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r2_infuse",
+            "to_node": "r3_propel",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r3_focus_1",
+            "to_node": "r4_focus_2",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r4_focus_2",
+            "to_node": "r5_focus_3",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r4_focus_2",
+            "to_node": "r5_discharge",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r3_propel",
+            "to_node": "r5_discharge",
+            "data_type": "Pos"
+          }
+        ],
+        "subcircles": {},
+        "host": {
+          "host_id": "hand_cast",
+          "caster_tier": "standard",
+          "sync_casters": 1
+        }
+      },
+      "reference_metrics": {
+        "rings_count": 5,
+        "total_load_g": 23.78,
+        "capacity_cp": 22.0,
+        "load_ratio_u": 1.081,
+        "instability_id": "overloaded",
+        "effective_energy": 76.0,
+        "cast_time_sec": 1.59,
+        "dragon_load_g": 0.0,
+        "delta_g_caster": 23.78,
+        "alchemy_uses_remaining": null
+      }
+    },
+    {
+      "id": "S4_firebolt_vacuum_subcircle",
+      "name_vi": "4. Đạn Hỏa Gọi Vòng Con Chân Không (4+3 vòng)",
+      "name_en": "4. Fire Bolt with Vacuum Sub-Circle (4+3 Rings)",
+      "version": "0.1",
+      "circle": {
+        "id": "S4_firebolt_vacuum_subcircle",
+        "name_vi": "4. Đạn Hỏa Gọi Vòng Con Chân Không (4+3 vòng)",
+        "mana_main": 70.0,
+        "nodes": [
+          {
+            "id": "r1_src",
+            "ring": 1,
+            "atom_id": "src_main",
+            "params": {}
+          },
+          {
+            "id": "r2_infuse",
+            "ring": 2,
+            "atom_id": "Infuse",
+            "params": {
+              "element": "elem_fire"
+            }
+          },
+          {
+            "id": "r2_point",
+            "ring": 2,
+            "atom_id": "Point",
+            "params": {}
+          },
+          {
+            "id": "r3_propel",
+            "ring": 3,
+            "atom_id": "Propel",
+            "params": {}
+          },
+          {
+            "id": "r3_when",
+            "ring": 3,
+            "atom_id": "When",
+            "params": {
+              "event": "on_hit"
+            }
+          },
+          {
+            "id": "r4_invoke",
+            "ring": 4,
+            "atom_id": "Invoke",
+            "params": {
+              "subcircle_id": "sub_vacuum_zone"
+            }
+          }
+        ],
+        "edges": [
+          {
+            "from_node": "r1_src",
+            "to_node": "r2_infuse",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r1_src",
+            "to_node": "r2_point",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r2_infuse",
+            "to_node": "r3_propel",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r2_infuse",
+            "to_node": "r3_when",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r2_point",
+            "to_node": "r3_when",
+            "data_type": "Pos"
+          },
+          {
+            "from_node": "r3_when",
+            "to_node": "r4_invoke",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r3_when",
+            "to_node": "r4_invoke",
+            "data_type": "Pos"
+          }
+        ],
+        "subcircles": {
+          "sub_vacuum_zone": {
+            "id": "sub_vacuum_zone",
+            "name_vi": "Vòng_Chân_Không",
+            "inputs": [
+              "Energy",
+              "Pos"
+            ],
+            "outputs": [],
+            "nodes": [
+              {
+                "id": "sc_r2_field",
+                "ring": 2,
+                "atom_id": "Field",
+                "params": {}
+              },
+              {
+                "id": "sc_r2_extract",
+                "ring": 2,
+                "atom_id": "Extract",
+                "params": {
+                  "element": "elem_air"
+                }
+              },
+              {
+                "id": "sc_r2_impulse",
+                "ring": 2,
+                "atom_id": "Impulse",
+                "params": {
+                  "mode": "push_out"
+                }
+              },
+              {
+                "id": "sc_r3_shell",
+                "ring": 3,
+                "atom_id": "Shell",
+                "params": {
+                  "duration_sec": 1.5
+                }
+              }
+            ],
+            "edges": [
+              {
+                "from_node": "__input__",
+                "to_node": "sc_r2_field",
+                "data_type": "Energy"
+              },
+              {
+                "from_node": "__input__",
+                "to_node": "sc_r2_field",
+                "data_type": "Pos"
+              },
+              {
+                "from_node": "__input__",
+                "to_node": "sc_r2_extract",
+                "data_type": "Energy"
+              },
+              {
+                "from_node": "__input__",
+                "to_node": "sc_r2_extract",
+                "data_type": "Pos"
+              },
+              {
+                "from_node": "__input__",
+                "to_node": "sc_r2_impulse",
+                "data_type": "Energy"
+              },
+              {
+                "from_node": "__input__",
+                "to_node": "sc_r2_impulse",
+                "data_type": "Pos"
+              },
+              {
+                "from_node": "sc_r2_field",
+                "to_node": "sc_r3_shell",
+                "data_type": "Energy"
+              },
+              {
+                "from_node": "sc_r2_field",
+                "to_node": "sc_r3_shell",
+                "data_type": "Pos"
+              }
+            ],
+            "inner_rings_count": 3
+          }
+        },
+        "host": {
+          "host_id": "hand_cast",
+          "caster_tier": "standard",
+          "sync_casters": 1
+        }
+      },
+      "reference_metrics": {
+        "rings_count": 4,
+        "total_load_g": 19.59,
+        "capacity_cp": 22.0,
+        "load_ratio_u": 0.891,
+        "instability_id": "strained",
+        "effective_energy": 70.0,
+        "cast_time_sec": 2.22,
+        "dragon_load_g": 0.0,
+        "delta_g_caster": 19.59,
+        "alchemy_uses_remaining": null
+      }
+    },
+    {
+      "id": "S5A_aether_solo_hand",
+      "name_vi": "5A. Đại Ma Pháp Aether (7 vòng — 1 người niệm tay)",
+      "name_en": "5A. Aether Phase — Solo Hand-Cast (7 Rings · Shatter)",
+      "version": "0.1",
+      "circle": {
+        "id": "S5A_aether_solo_hand",
+        "name_vi": "5A. Đại Ma Pháp Aether (7 vòng — 1 người niệm tay)",
+        "mana_main": 100.0,
+        "nodes": [
+          {
+            "id": "r1_src",
+            "ring": 1,
+            "atom_id": "src_main",
+            "params": {}
+          },
+          {
+            "id": "r2_infuse_fire",
+            "ring": 2,
+            "atom_id": "Infuse",
+            "params": {
+              "element": "elem_fire"
+            }
+          },
+          {
+            "id": "r2_fork",
+            "ring": 2,
+            "atom_id": "Fork",
+            "params": {}
+          },
+          {
+            "id": "r3_invert_air",
+            "ring": 3,
+            "atom_id": "InvertQuality",
+            "params": {
+              "axis": "texture"
+            }
+          },
+          {
+            "id": "r3_boost_water",
+            "ring": 3,
+            "atom_id": "src_boost",
+            "params": {
+              "mana_boost": 40.0,
+              "element": "elem_water"
+            }
+          },
+          {
+            "id": "r4_infuse_earth",
+            "ring": 4,
+            "atom_id": "Infuse",
+            "params": {
+              "element": "elem_earth"
+            }
+          },
+          {
+            "id": "r4_blend_fa",
+            "ring": 4,
+            "atom_id": "Blend",
+            "params": {}
+          },
+          {
+            "id": "r4_focus_1",
+            "ring": 4,
+            "atom_id": "Focus",
+            "params": {}
+          },
+          {
+            "id": "r5_blend_we",
+            "ring": 5,
+            "atom_id": "Blend",
+            "params": {}
+          },
+          {
+            "id": "r5_focus_2",
+            "ring": 5,
+            "atom_id": "Focus",
+            "params": {}
+          },
+          {
+            "id": "r5_field",
+            "ring": 5,
+            "atom_id": "Field",
+            "params": {}
+          },
+          {
+            "id": "r6_blend_all",
+            "ring": 6,
+            "atom_id": "Blend",
+            "params": {}
+          },
+          {
+            "id": "r6_focus_3",
+            "ring": 6,
+            "atom_id": "Focus",
+            "params": {}
+          },
+          {
+            "id": "r6_stab_1",
+            "ring": 6,
+            "atom_id": "Stabilize",
+            "params": {}
+          },
+          {
+            "id": "r7_discharge",
+            "ring": 7,
+            "atom_id": "Discharge",
+            "params": {}
+          },
+          {
+            "id": "r7_impulse",
+            "ring": 7,
+            "atom_id": "Impulse",
+            "params": {
+              "mode": "collapse"
+            }
+          }
+        ],
+        "edges": [
+          {
+            "from_node": "r1_src",
+            "to_node": "r2_infuse_fire",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r1_src",
+            "to_node": "r2_fork",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r2_infuse_fire",
+            "to_node": "r3_invert_air",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r2_infuse_fire",
+            "to_node": "r3_boost_water",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r2_fork",
+            "to_node": "r4_infuse_earth",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r2_infuse_fire",
+            "to_node": "r4_blend_fa",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r3_invert_air",
+            "to_node": "r4_blend_fa",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r2_infuse_fire",
+            "to_node": "r4_focus_1",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r3_boost_water",
+            "to_node": "r5_blend_we",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r4_infuse_earth",
+            "to_node": "r5_blend_we",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r4_focus_1",
+            "to_node": "r5_focus_2",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r4_blend_fa",
+            "to_node": "r5_field",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r4_blend_fa",
+            "to_node": "r6_blend_all",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r5_blend_we",
+            "to_node": "r6_blend_all",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r5_focus_2",
+            "to_node": "r6_focus_3",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r5_field",
+            "to_node": "r6_stab_1",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r6_blend_all",
+            "to_node": "r7_discharge",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r5_field",
+            "to_node": "r7_discharge",
+            "data_type": "Pos"
+          },
+          {
+            "from_node": "r6_blend_all",
+            "to_node": "r7_impulse",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r5_field",
+            "to_node": "r7_impulse",
+            "data_type": "Pos"
+          }
+        ],
+        "subcircles": {},
+        "host": {
+          "host_id": "hand_cast",
+          "caster_tier": "standard",
+          "sync_casters": 1
+        }
+      },
+      "reference_metrics": {
+        "rings_count": 7,
+        "total_load_g": 62.94,
+        "capacity_cp": 26.84,
+        "load_ratio_u": 2.345,
+        "instability_id": "shattered",
+        "effective_energy": 0.0,
+        "cast_time_sec": 3.17,
+        "dragon_load_g": 0.0,
+        "delta_g_caster": 62.94,
+        "alchemy_uses_remaining": null
+      }
+    },
+    {
+      "id": "S5B_aether_altar_stab",
+      "name_vi": "5B. Đại Ma Pháp Aether (7 vòng — Tế Đàn + 3 Ổn Định)",
+      "name_en": "5B. Aether Phase — Standard Altar + 3 Stabilize (7 Rings)",
+      "version": "0.1",
+      "circle": {
+        "id": "S5B_aether_altar_stab",
+        "name_vi": "5B. Đại Ma Pháp Aether (7 vòng — Tế Đàn + 3 Ổn Định)",
+        "mana_main": 100.0,
+        "nodes": [
+          {
+            "id": "r1_src",
+            "ring": 1,
+            "atom_id": "src_main",
+            "params": {}
+          },
+          {
+            "id": "r2_infuse_fire",
+            "ring": 2,
+            "atom_id": "Infuse",
+            "params": {
+              "element": "elem_fire"
+            }
+          },
+          {
+            "id": "r2_fork",
+            "ring": 2,
+            "atom_id": "Fork",
+            "params": {}
+          },
+          {
+            "id": "r3_invert_air",
+            "ring": 3,
+            "atom_id": "InvertQuality",
+            "params": {
+              "axis": "texture"
+            }
+          },
+          {
+            "id": "r3_boost_water",
+            "ring": 3,
+            "atom_id": "src_boost",
+            "params": {
+              "mana_boost": 40.0,
+              "element": "elem_water"
+            }
+          },
+          {
+            "id": "r4_infuse_earth",
+            "ring": 4,
+            "atom_id": "Infuse",
+            "params": {
+              "element": "elem_earth"
+            }
+          },
+          {
+            "id": "r4_blend_fa",
+            "ring": 4,
+            "atom_id": "Blend",
+            "params": {}
+          },
+          {
+            "id": "r4_focus_1",
+            "ring": 4,
+            "atom_id": "Focus",
+            "params": {}
+          },
+          {
+            "id": "r5_blend_we",
+            "ring": 5,
+            "atom_id": "Blend",
+            "params": {}
+          },
+          {
+            "id": "r5_focus_2",
+            "ring": 5,
+            "atom_id": "Focus",
+            "params": {}
+          },
+          {
+            "id": "r5_field",
+            "ring": 5,
+            "atom_id": "Field",
+            "params": {}
+          },
+          {
+            "id": "r6_blend_all",
+            "ring": 6,
+            "atom_id": "Blend",
+            "params": {}
+          },
+          {
+            "id": "r6_focus_3",
+            "ring": 6,
+            "atom_id": "Focus",
+            "params": {}
+          },
+          {
+            "id": "r6_stab_1",
+            "ring": 6,
+            "atom_id": "Stabilize",
+            "params": {}
+          },
+          {
+            "id": "r7_discharge",
+            "ring": 7,
+            "atom_id": "Discharge",
+            "params": {}
+          },
+          {
+            "id": "r7_impulse",
+            "ring": 7,
+            "atom_id": "Impulse",
+            "params": {
+              "mode": "collapse"
+            }
+          },
+          {
+            "id": "r5_stab_2",
+            "ring": 5,
+            "atom_id": "Stabilize",
+            "params": {}
+          },
+          {
+            "id": "r7_stab_3",
+            "ring": 7,
+            "atom_id": "Stabilize",
+            "params": {}
+          }
+        ],
+        "edges": [
+          {
+            "from_node": "r1_src",
+            "to_node": "r2_infuse_fire",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r1_src",
+            "to_node": "r2_fork",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r2_infuse_fire",
+            "to_node": "r3_invert_air",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r2_infuse_fire",
+            "to_node": "r3_boost_water",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r2_fork",
+            "to_node": "r4_infuse_earth",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r2_infuse_fire",
+            "to_node": "r4_blend_fa",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r3_invert_air",
+            "to_node": "r4_blend_fa",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r2_infuse_fire",
+            "to_node": "r4_focus_1",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r3_boost_water",
+            "to_node": "r5_blend_we",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r4_infuse_earth",
+            "to_node": "r5_blend_we",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r4_focus_1",
+            "to_node": "r5_focus_2",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r4_blend_fa",
+            "to_node": "r5_field",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r4_blend_fa",
+            "to_node": "r6_blend_all",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r5_blend_we",
+            "to_node": "r6_blend_all",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r5_focus_2",
+            "to_node": "r6_focus_3",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r5_field",
+            "to_node": "r6_stab_1",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r6_blend_all",
+            "to_node": "r7_discharge",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r5_field",
+            "to_node": "r7_discharge",
+            "data_type": "Pos"
+          },
+          {
+            "from_node": "r6_blend_all",
+            "to_node": "r7_impulse",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r5_field",
+            "to_node": "r7_impulse",
+            "data_type": "Pos"
+          },
+          {
+            "from_node": "r4_focus_1",
+            "to_node": "r5_stab_2",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r6_blend_all",
+            "to_node": "r7_stab_3",
+            "data_type": "Energy"
+          }
+        ],
+        "subcircles": {},
+        "host": {
+          "host_id": "altar_standard",
+          "caster_tier": "standard",
+          "sync_casters": 1
+        }
+      },
+      "reference_metrics": {
+        "rings_count": 7,
+        "total_load_g": 55.69,
+        "capacity_cp": 53.11,
+        "load_ratio_u": 1.049,
+        "instability_id": "overloaded",
+        "effective_energy": 98.31,
+        "cast_time_sec": 3.43,
+        "dragon_load_g": 0.0,
+        "delta_g_caster": 55.69,
+        "alchemy_uses_remaining": null
+      }
+    },
+    {
+      "id": "S5C_aether_sync2_altar",
+      "name_vi": "5C. Đại Ma Pháp Aether (7 vòng — Tế Đàn + Đồng Niệm 2 người)",
+      "name_en": "5C. Aether Phase — 2-Mage Altar Co-Cast (7 Rings)",
+      "version": "0.1",
+      "circle": {
+        "id": "S5C_aether_sync2_altar",
+        "name_vi": "5C. Đại Ma Pháp Aether (7 vòng — Tế Đàn + Đồng Niệm 2 người)",
+        "mana_main": 100.0,
+        "nodes": [
+          {
+            "id": "r1_src",
+            "ring": 1,
+            "atom_id": "src_main",
+            "params": {}
+          },
+          {
+            "id": "r2_infuse_fire",
+            "ring": 2,
+            "atom_id": "Infuse",
+            "params": {
+              "element": "elem_fire"
+            }
+          },
+          {
+            "id": "r2_fork",
+            "ring": 2,
+            "atom_id": "Fork",
+            "params": {}
+          },
+          {
+            "id": "r3_invert_air",
+            "ring": 3,
+            "atom_id": "InvertQuality",
+            "params": {
+              "axis": "texture"
+            }
+          },
+          {
+            "id": "r3_boost_water",
+            "ring": 3,
+            "atom_id": "src_boost",
+            "params": {
+              "mana_boost": 40.0,
+              "element": "elem_water"
+            }
+          },
+          {
+            "id": "r4_infuse_earth",
+            "ring": 4,
+            "atom_id": "Infuse",
+            "params": {
+              "element": "elem_earth"
+            }
+          },
+          {
+            "id": "r4_blend_fa",
+            "ring": 4,
+            "atom_id": "Blend",
+            "params": {}
+          },
+          {
+            "id": "r4_focus_1",
+            "ring": 4,
+            "atom_id": "Focus",
+            "params": {}
+          },
+          {
+            "id": "r5_blend_we",
+            "ring": 5,
+            "atom_id": "Blend",
+            "params": {}
+          },
+          {
+            "id": "r5_focus_2",
+            "ring": 5,
+            "atom_id": "Focus",
+            "params": {}
+          },
+          {
+            "id": "r5_field",
+            "ring": 5,
+            "atom_id": "Field",
+            "params": {}
+          },
+          {
+            "id": "r6_blend_all",
+            "ring": 6,
+            "atom_id": "Blend",
+            "params": {}
+          },
+          {
+            "id": "r6_focus_3",
+            "ring": 6,
+            "atom_id": "Focus",
+            "params": {}
+          },
+          {
+            "id": "r6_stab_1",
+            "ring": 6,
+            "atom_id": "Stabilize",
+            "params": {}
+          },
+          {
+            "id": "r7_discharge",
+            "ring": 7,
+            "atom_id": "Discharge",
+            "params": {}
+          },
+          {
+            "id": "r7_impulse",
+            "ring": 7,
+            "atom_id": "Impulse",
+            "params": {
+              "mode": "collapse"
+            }
+          },
+          {
+            "id": "r7_sync",
+            "ring": 7,
+            "atom_id": "SyncPort",
+            "params": {}
+          }
+        ],
+        "edges": [
+          {
+            "from_node": "r1_src",
+            "to_node": "r2_infuse_fire",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r1_src",
+            "to_node": "r2_fork",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r2_infuse_fire",
+            "to_node": "r3_invert_air",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r2_infuse_fire",
+            "to_node": "r3_boost_water",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r2_fork",
+            "to_node": "r4_infuse_earth",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r2_infuse_fire",
+            "to_node": "r4_blend_fa",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r3_invert_air",
+            "to_node": "r4_blend_fa",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r2_infuse_fire",
+            "to_node": "r4_focus_1",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r3_boost_water",
+            "to_node": "r5_blend_we",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r4_infuse_earth",
+            "to_node": "r5_blend_we",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r4_focus_1",
+            "to_node": "r5_focus_2",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r4_blend_fa",
+            "to_node": "r5_field",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r4_blend_fa",
+            "to_node": "r6_blend_all",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r5_blend_we",
+            "to_node": "r6_blend_all",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r5_focus_2",
+            "to_node": "r6_focus_3",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r5_field",
+            "to_node": "r6_stab_1",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r6_blend_all",
+            "to_node": "r7_discharge",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r5_field",
+            "to_node": "r7_discharge",
+            "data_type": "Pos"
+          },
+          {
+            "from_node": "r6_blend_all",
+            "to_node": "r7_impulse",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r5_field",
+            "to_node": "r7_impulse",
+            "data_type": "Pos"
+          },
+          {
+            "from_node": "r6_blend_all",
+            "to_node": "r7_sync",
+            "data_type": "Energy"
+          }
+        ],
+        "subcircles": {},
+        "host": {
+          "host_id": "altar_standard",
+          "caster_tier": "standard",
+          "sync_casters": 2
+        }
+      },
+      "reference_metrics": {
+        "rings_count": 7,
+        "total_load_g": 56.49,
+        "capacity_cp": 70.86,
+        "load_ratio_u": 0.797,
+        "instability_id": "strained",
+        "effective_energy": 103.48,
+        "cast_time_sec": 3.35,
+        "dragon_load_g": 0.0,
+        "delta_g_caster": 56.49,
+        "alchemy_uses_remaining": null
+      }
+    },
+    {
+      "id": "S6_smart_counter_shield",
+      "name_vi": "6. Khiên Thông Minh Tự Phản Đòn Theo Trạng Thái (5+3 vòng)",
+      "name_en": "6. Smart Counter-Element Shield (5+3 Rings)",
+      "version": "0.1",
+      "circle": {
+        "id": "S6_smart_counter_shield",
+        "name_vi": "6. Khiên Thông Minh Tự Phản Đòn Theo Trạng Thái (5+3 vòng)",
+        "mana_main": 50.0,
+        "nodes": [
+          {
+            "id": "r1_src",
+            "ring": 1,
+            "atom_id": "src_main",
+            "params": {}
+          },
+          {
+            "id": "r2_infuse",
+            "ring": 2,
+            "atom_id": "Infuse",
+            "params": {
+              "element": "elem_earth"
+            }
+          },
+          {
+            "id": "r2_self",
+            "ring": 2,
+            "atom_id": "Self",
+            "params": {}
+          },
+          {
+            "id": "r3_shell",
+            "ring": 3,
+            "atom_id": "Shell",
+            "params": {}
+          },
+          {
+            "id": "r3_anchor",
+            "ring": 3,
+            "atom_id": "Anchor",
+            "params": {}
+          },
+          {
+            "id": "r3_fork",
+            "ring": 3,
+            "atom_id": "Fork",
+            "params": {
+              "ratio": [
+                0.7,
+                0.3
+              ]
+            }
+          },
+          {
+            "id": "r4_absorb",
+            "ring": 4,
+            "atom_id": "Absorb",
+            "params": {}
+          },
+          {
+            "id": "r4_when",
+            "ring": 4,
+            "atom_id": "When",
+            "params": {
+              "event": "on_hit_received"
+            }
+          },
+          {
+            "id": "r5_invoke",
+            "ring": 5,
+            "atom_id": "Invoke",
+            "params": {
+              "subcircle_id": "sub_counter_element"
+            }
+          }
+        ],
+        "edges": [
+          {
+            "from_node": "r1_src",
+            "to_node": "r2_infuse",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r2_infuse",
+            "to_node": "r3_shell",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r2_self",
+            "to_node": "r3_shell",
+            "data_type": "Pos"
+          },
+          {
+            "from_node": "r2_infuse",
+            "to_node": "r3_anchor",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r2_self",
+            "to_node": "r3_anchor",
+            "data_type": "Entity"
+          },
+          {
+            "from_node": "r2_infuse",
+            "to_node": "r3_fork",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r3_fork",
+            "to_node": "r4_absorb",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r3_anchor",
+            "to_node": "r4_absorb",
+            "data_type": "Entity"
+          },
+          {
+            "from_node": "r3_fork",
+            "to_node": "r4_when",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r3_shell",
+            "to_node": "r4_when",
+            "data_type": "Pos"
+          },
+          {
+            "from_node": "r4_when",
+            "to_node": "r5_invoke",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r4_when",
+            "to_node": "r5_invoke",
+            "data_type": "Pos"
+          }
+        ],
+        "subcircles": {
+          "sub_counter_element": {
+            "id": "sub_counter_element",
+            "name_vi": "Vòng_Phản_Tứ_Tính",
+            "inputs": [
+              "Energy",
+              "Entity"
+            ],
+            "outputs": [],
+            "nodes": [
+              {
+                "id": "sc_r2_sense",
+                "ring": 2,
+                "atom_id": "SenseState",
+                "params": {
+                  "check": "is_hot"
+                }
+              },
+              {
+                "id": "sc_r2_branch",
+                "ring": 2,
+                "atom_id": "BranchIf",
+                "params": {
+                  "condition": "target_is_hot"
+                }
+              },
+              {
+                "id": "sc_r3_invert_water",
+                "ring": 3,
+                "atom_id": "InvertQuality",
+                "params": {
+                  "axis": "texture"
+                }
+              },
+              {
+                "id": "sc_r3_bind",
+                "ring": 3,
+                "atom_id": "Bind",
+                "params": {}
+              },
+              {
+                "id": "sc_r3_infuse_fire",
+                "ring": 3,
+                "atom_id": "Infuse",
+                "params": {
+                  "element": "elem_fire"
+                }
+              },
+              {
+                "id": "sc_r3_discharge",
+                "ring": 3,
+                "atom_id": "Discharge",
+                "params": {}
+              }
+            ],
+            "edges": [
+              {
+                "from_node": "__input__",
+                "to_node": "sc_r2_sense",
+                "data_type": "Entity"
+              },
+              {
+                "from_node": "__input__",
+                "to_node": "sc_r2_branch",
+                "data_type": "Energy"
+              },
+              {
+                "from_node": "__input__",
+                "to_node": "sc_r2_branch",
+                "data_type": "Entity"
+              },
+              {
+                "from_node": "sc_r2_branch",
+                "to_node": "sc_r3_invert_water",
+                "data_type": "Energy"
+              },
+              {
+                "from_node": "sc_r2_branch",
+                "to_node": "sc_r3_bind",
+                "data_type": "Energy"
+              },
+              {
+                "from_node": "sc_r2_sense",
+                "to_node": "sc_r3_bind",
+                "data_type": "Entity"
+              },
+              {
+                "from_node": "sc_r2_branch",
+                "to_node": "sc_r3_infuse_fire",
+                "data_type": "Energy"
+              },
+              {
+                "from_node": "sc_r2_branch",
+                "to_node": "sc_r3_discharge",
+                "data_type": "Energy"
+              }
+            ],
+            "inner_rings_count": 3
+          }
+        },
+        "host": {
+          "host_id": "hand_cast",
+          "caster_tier": "standard",
+          "sync_casters": 1
+        }
+      },
+      "reference_metrics": {
+        "rings_count": 5,
+        "total_load_g": 27.07,
+        "capacity_cp": 22.0,
+        "load_ratio_u": 1.23,
+        "instability_id": "overloaded",
+        "effective_energy": 41.97,
+        "cast_time_sec": 2.84,
+        "dragon_load_g": 0.0,
+        "delta_g_caster": 27.07,
+        "alchemy_uses_remaining": null
+      }
+    },
+    {
+      "id": "S7_dragon_living_altar",
+      "name_vi": "7. Tế Đàn Sống — Đồng Niệm Lệch Cổ Long (7 vòng)",
+      "name_en": "7. Living Altar — Ancient Dragon Asymmetric Sync (7 Rings)",
+      "version": "0.2",
+      "circle": {
+        "id": "S7_dragon_living_altar",
+        "name_vi": "7. Tế Đàn Sống — Đồng Niệm Lệch Cổ Long (7 vòng)",
+        "mana_main": 160.0,
+        "nodes": [
+          {
+            "id": "r1_src",
+            "ring": 1,
+            "atom_id": "src_main",
+            "params": {}
+          },
+          {
+            "id": "r2_infuse_fire",
+            "ring": 2,
+            "atom_id": "Infuse",
+            "params": {
+              "element": "elem_fire"
+            }
+          },
+          {
+            "id": "r2_scan",
+            "ring": 2,
+            "atom_id": "Scan",
+            "params": {}
+          },
+          {
+            "id": "r3_field",
+            "ring": 3,
+            "atom_id": "Field",
+            "params": {}
+          },
+          {
+            "id": "r3_propel",
+            "ring": 3,
+            "atom_id": "Propel",
+            "params": {}
+          },
+          {
+            "id": "r4_focus1",
+            "ring": 4,
+            "atom_id": "Focus",
+            "params": {}
+          },
+          {
+            "id": "r4_fork",
+            "ring": 4,
+            "atom_id": "Fork",
+            "params": {
+              "ratio": [
+                0.6,
+                0.4
+              ]
+            }
+          },
+          {
+            "id": "r5_invert",
+            "ring": 5,
+            "atom_id": "InvertQuality",
+            "params": {
+              "axis": "texture"
+            }
+          },
+          {
+            "id": "r5_invoke",
+            "ring": 5,
+            "atom_id": "Invoke",
+            "params": {
+              "subcircle_id": "sub_priest_flare"
+            }
+          },
+          {
+            "id": "r6_stab",
+            "ring": 6,
+            "atom_id": "Stabilize",
+            "params": {}
+          },
+          {
+            "id": "r6_focus2",
+            "ring": 6,
+            "atom_id": "Focus",
+            "params": {}
+          },
+          {
+            "id": "r7_discharge",
+            "ring": 7,
+            "atom_id": "Discharge",
+            "params": {}
+          },
+          {
+            "id": "r7_impulse",
+            "ring": 7,
+            "atom_id": "Impulse",
+            "params": {}
+          }
+        ],
+        "edges": [
+          {
+            "from_node": "r1_src",
+            "to_node": "r2_infuse_fire",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r2_infuse_fire",
+            "to_node": "r3_field",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r2_scan",
+            "to_node": "r3_field",
+            "data_type": "Pos"
+          },
+          {
+            "from_node": "r2_infuse_fire",
+            "to_node": "r3_propel",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r3_field",
+            "to_node": "r4_focus1",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r3_field",
+            "to_node": "r4_fork",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r4_focus1",
+            "to_node": "r5_invert",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r4_fork",
+            "to_node": "r5_invoke",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r3_field",
+            "to_node": "r5_invoke",
+            "data_type": "Pos"
+          },
+          {
+            "from_node": "r5_invert",
+            "to_node": "r6_stab",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r5_invert",
+            "to_node": "r6_focus2",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r6_focus2",
+            "to_node": "r7_discharge",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r3_field",
+            "to_node": "r7_discharge",
+            "data_type": "Pos"
+          },
+          {
+            "from_node": "r6_focus2",
+            "to_node": "r7_impulse",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r3_field",
+            "to_node": "r7_impulse",
+            "data_type": "Pos"
+          }
+        ],
+        "subcircles": {
+          "sub_priest_flare": {
+            "id": "sub_priest_flare",
+            "name_vi": "Nhánh Tùy Biến Tư Tế",
+            "inputs": [
+              "Energy",
+              "Pos"
+            ],
+            "outputs": [
+              "Energy"
+            ],
+            "nodes": [
+              {
+                "id": "sc_focus",
+                "ring": 2,
+                "atom_id": "Focus",
+                "params": {}
+              },
+              {
+                "id": "sc_discharge",
+                "ring": 2,
+                "atom_id": "Discharge",
+                "params": {}
+              }
+            ],
+            "edges": [
+              {
+                "from_node": "__input__",
+                "to_node": "sc_focus",
+                "data_type": "Energy"
+              },
+              {
+                "from_node": "__input__",
+                "to_node": "sc_discharge",
+                "data_type": "Energy"
+              },
+              {
+                "from_node": "__input__",
+                "to_node": "sc_discharge",
+                "data_type": "Pos"
+              }
+            ],
+            "inner_rings_count": 2
+          }
+        },
+        "host": {
+          "host_id": "living_altar_dragon",
+          "caster_tier": "standard",
+          "sync_casters": 1,
+          "sync_desync_sec": 0.1
+        }
+      },
+      "reference_metrics": {
+        "rings_count": 7,
+        "total_load_g": 40.86,
+        "capacity_cp": 36.23,
+        "load_ratio_u": 0.456,
+        "instability_id": "stable",
+        "effective_energy": 156.16,
+        "cast_time_sec": 3.01,
+        "dragon_load_g": 24.35,
+        "delta_g_caster": 16.5,
+        "alchemy_uses_remaining": null
+      }
+    },
+    {
+      "id": "S8_alchemy_storm_blade",
+      "name_vi": "8. Kiệt Tác Kiếm Giả Kim 3 Vòng — Lưỡi Đao Sét",
+      "name_en": "8. Masterwork Ripcord-Bearing Storm Blade (3 Rings)",
+      "version": "0.2",
+      "circle": {
+        "id": "S8_alchemy_storm_blade",
+        "name_vi": "8. Kiệt Tác Kiếm Giả Kim 3 Vòng — Lưỡi Đao Sét",
+        "mana_main": 45.0,
+        "nodes": [
+          {
+            "id": "r1_src",
+            "ring": 1,
+            "atom_id": "src_main",
+            "params": {}
+          },
+          {
+            "id": "r2_infuse",
+            "ring": 2,
+            "atom_id": "Infuse",
+            "params": {
+              "element": "elem_air"
+            }
+          },
+          {
+            "id": "r2_self",
+            "ring": 2,
+            "atom_id": "Self",
+            "params": {}
+          },
+          {
+            "id": "r3_shell",
+            "ring": 3,
+            "atom_id": "Shell",
+            "params": {}
+          },
+          {
+            "id": "r3_discharge",
+            "ring": 3,
+            "atom_id": "Discharge",
+            "params": {}
+          },
+          {
+            "id": "r3_conduct",
+            "ring": 3,
+            "atom_id": "Conduct",
+            "params": {}
+          }
+        ],
+        "edges": [
+          {
+            "from_node": "r1_src",
+            "to_node": "r2_infuse",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r2_infuse",
+            "to_node": "r3_shell",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r2_self",
+            "to_node": "r3_shell",
+            "data_type": "Pos"
+          },
+          {
+            "from_node": "r2_infuse",
+            "to_node": "r3_discharge",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r2_self",
+            "to_node": "r3_discharge",
+            "data_type": "Pos"
+          },
+          {
+            "from_node": "r2_infuse",
+            "to_node": "r3_conduct",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r2_self",
+            "to_node": "r3_conduct",
+            "data_type": "Entity"
+          }
+        ],
+        "subcircles": {},
+        "host": {
+          "host_id": "alchemy_blade",
+          "caster_tier": "standard",
+          "sync_casters": 1
+        }
+      },
+      "reference_metrics": {
+        "rings_count": 3,
+        "total_load_g": 9.67,
+        "capacity_cp": 24.0,
+        "load_ratio_u": 0.403,
+        "instability_id": "stable",
+        "effective_energy": 45.0,
+        "cast_time_sec": 0.94,
+        "dragon_load_g": 0.0,
+        "delta_g_caster": 9.67,
+        "alchemy_uses_remaining": 5
+      }
+    },
+    {
+      "id": "S11_alchemy_bearing_armor",
+      "name_vi": "11. Áo Giáp Giả Kim 2 Vòng — Giáp Hộ Mệnh",
+      "name_en": "11. Bearing Guard Alchemy Armor (2 Rings)",
+      "version": "0.2",
+      "circle": {
+        "id": "S11_alchemy_bearing_armor",
+        "name_vi": "11. Áo Giáp Giả Kim 2 Vòng — Giáp Hộ Mệnh",
+        "mana_main": 35.0,
+        "nodes": [
+          {
+            "id": "r1_src",
+            "ring": 1,
+            "atom_id": "src_main",
+            "params": {}
+          },
+          {
+            "id": "r2_infuse",
+            "ring": 2,
+            "atom_id": "Infuse",
+            "params": {
+              "element": "elem_earth"
+            }
+          },
+          {
+            "id": "r2_shell",
+            "ring": 2,
+            "atom_id": "Shell",
+            "params": {}
+          }
+        ],
+        "edges": [
+          {
+            "from_node": "r1_src",
+            "to_node": "r2_infuse",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r1_src",
+            "to_node": "r2_shell",
+            "data_type": "Energy"
+          }
+        ],
+        "subcircles": {},
+        "host": {
+          "host_id": "alchemy_armor",
+          "caster_tier": "standard",
+          "sync_casters": 1
+        }
+      },
+      "reference_metrics": {
+        "rings_count": 2,
+        "total_load_g": 5.17,
+        "capacity_cp": 18.0,
+        "load_ratio_u": 0.287,
+        "instability_id": "stable",
+        "effective_energy": 35.0,
+        "cast_time_sec": 0.58,
+        "dragon_load_g": 0.0,
+        "delta_g_caster": 5.17,
+        "alchemy_uses_remaining": 8
+      }
+    },
+    {
+      "id": "TOWER_levitation_torque_bearing",
+      "name_vi": "Vòng Đệm Nâng–Xoay Tầng Tháp (5 vòng · Thời kỳ Sơ khai)",
+      "name_en": "Tower Levitation-Torque Bearing Spell (5 Rings · Early Era)",
+      "version": "0.2",
+      "circle": {
+        "id": "TOWER_levitation_torque_bearing",
+        "name_vi": "Vòng Đệm Nâng–Xoay Tầng Tháp (5 vòng · Thời kỳ Sơ khai)",
+        "mana_main": 90.0,
+        "nodes": [
+          {
+            "id": "r1_src",
+            "ring": 1,
+            "atom_id": "src_main",
+            "params": {}
+          },
+          {
+            "id": "r2_infuse",
+            "ring": 2,
+            "atom_id": "Infuse",
+            "params": {
+              "element": "elem_air"
+            }
+          },
+          {
+            "id": "r2_self",
+            "ring": 2,
+            "atom_id": "Self",
+            "params": {}
+          },
+          {
+            "id": "r3_scan",
+            "ring": 3,
+            "atom_id": "Scan",
+            "params": {}
+          },
+          {
+            "id": "r3_field",
+            "ring": 3,
+            "atom_id": "Field",
+            "params": {}
+          },
+          {
+            "id": "r3_fork",
+            "ring": 3,
+            "atom_id": "Fork",
+            "params": {
+              "ratio": [
+                0.65,
+                0.35
+              ]
+            }
+          },
+          {
+            "id": "r4_anchor",
+            "ring": 4,
+            "atom_id": "Anchor",
+            "params": {}
+          },
+          {
+            "id": "r4_repeat",
+            "ring": 4,
+            "atom_id": "RepeatWhile",
+            "params": {
+              "cond": "tower_active"
+            }
+          },
+          {
+            "id": "r4_stab",
+            "ring": 4,
+            "atom_id": "Stabilize",
+            "params": {}
+          },
+          {
+            "id": "r5_impulse",
+            "ring": 5,
+            "atom_id": "Impulse",
+            "params": {
+              "mode": "lift_and_torque"
+            }
+          },
+          {
+            "id": "r5_bind",
+            "ring": 5,
+            "atom_id": "Bind",
+            "params": {
+              "mode": "axis_height_lock"
+            }
+          }
+        ],
+        "edges": [
+          {
+            "from_node": "r1_src",
+            "to_node": "r2_infuse",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r2_self",
+            "to_node": "r3_scan",
+            "data_type": "Pos"
+          },
+          {
+            "from_node": "r2_infuse",
+            "to_node": "r3_field",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r2_self",
+            "to_node": "r3_field",
+            "data_type": "Pos"
+          },
+          {
+            "from_node": "r2_infuse",
+            "to_node": "r3_fork",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r3_fork",
+            "to_node": "r4_anchor",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r3_scan",
+            "to_node": "r4_anchor",
+            "data_type": "Pos"
+          },
+          {
+            "from_node": "r3_scan",
+            "to_node": "r4_anchor",
+            "data_type": "Entity"
+          },
+          {
+            "from_node": "r3_fork",
+            "to_node": "r4_repeat",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r3_field",
+            "to_node": "r4_stab",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r4_repeat",
+            "to_node": "r5_impulse",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r4_anchor",
+            "to_node": "r5_impulse",
+            "data_type": "Pos"
+          },
+          {
+            "from_node": "r2_self",
+            "to_node": "r5_impulse",
+            "data_type": "Dir"
+          },
+          {
+            "from_node": "r4_stab",
+            "to_node": "r5_bind",
+            "data_type": "Energy"
+          },
+          {
+            "from_node": "r4_anchor",
+            "to_node": "r5_bind",
+            "data_type": "Entity"
+          }
+        ],
+        "subcircles": {},
+        "host": {
+          "host_id": "altar_standard",
+          "caster_tier": "standard",
+          "sync_casters": 1
+        }
+      },
+      "reference_metrics": {
+        "rings_count": 5,
+        "total_load_g": 21.16,
+        "capacity_cp": 42.94,
+        "load_ratio_u": 0.493,
+        "instability_id": "stable",
+        "effective_energy": 90.0,
+        "cast_time_sec": 1.88,
+        "dragon_load_g": 0.0,
+        "delta_g_caster": 21.16,
+        "alchemy_uses_remaining": null
+      }
+    }
+  ],
+  "vertical_stack_presets": [
+    {
+      "id": "S9_vertical_stack_inferno",
+      "name_vi": "9. Tháp Vòng 2 Tầng — Hỏa Ngục Liên Hoàn",
+      "name_en": "9. 2-Floor Vertical Inferno Stack",
+      "version": "0.2",
+      "stack": {
+        "id": "S9_vertical_stack_inferno",
+        "name_vi": "9. Tháp Vòng 2 Tầng — Hỏa Ngục Liên Hoàn",
+        "floors": [
+          {
+            "id": "S9_floor1_fire_core",
+            "name_vi": "Tầng 1: Lõi Hỏa Tích Tụ",
+            "mana_main": 70.0,
+            "nodes": [
+              {
+                "id": "f1_src",
+                "ring": 1,
+                "atom_id": "src_main",
+                "params": {}
+              },
+              {
+                "id": "f1_infuse",
+                "ring": 2,
+                "atom_id": "Infuse",
+                "params": {
+                  "element": "elem_fire"
+                }
+              },
+              {
+                "id": "f1_scan",
+                "ring": 2,
+                "atom_id": "Scan",
+                "params": {}
+              },
+              {
+                "id": "f1_focus",
+                "ring": 3,
+                "atom_id": "Focus",
+                "params": {}
+              },
+              {
+                "id": "f1_top",
+                "ring": 4,
+                "atom_id": "TopPort",
+                "params": {}
+              }
+            ],
+            "edges": [
+              {
+                "from_node": "f1_src",
+                "to_node": "f1_infuse",
+                "data_type": "Energy"
+              },
+              {
+                "from_node": "f1_infuse",
+                "to_node": "f1_focus",
+                "data_type": "Energy"
+              },
+              {
+                "from_node": "f1_focus",
+                "to_node": "f1_top",
+                "data_type": "Energy"
+              },
+              {
+                "from_node": "f1_scan",
+                "to_node": "f1_top",
+                "data_type": "Pos"
+              }
+            ],
+            "subcircles": {},
+            "host": {
+              "host_id": "hand_cast",
+              "caster_tier": "standard",
+              "sync_casters": 1
+            }
+          },
+          {
+            "id": "S9_floor2_air_shockwave",
+            "name_vi": "Tầng 2: Bão Khí Xung Kích",
+            "mana_main": 0.0,
+            "nodes": [
+              {
+                "id": "f2_bot",
+                "ring": 1,
+                "atom_id": "BottomPort",
+                "params": {}
+              },
+              {
+                "id": "f2_infuse",
+                "ring": 2,
+                "atom_id": "Infuse",
+                "params": {
+                  "element": "elem_air"
+                }
+              },
+              {
+                "id": "f2_field",
+                "ring": 3,
+                "atom_id": "Field",
+                "params": {}
+              },
+              {
+                "id": "f2_discharge",
+                "ring": 4,
+                "atom_id": "Discharge",
+                "params": {}
+              },
+              {
+                "id": "f2_impulse",
+                "ring": 4,
+                "atom_id": "Impulse",
+                "params": {}
+              }
+            ],
+            "edges": [
+              {
+                "from_node": "f2_bot",
+                "to_node": "f2_infuse",
+                "data_type": "Energy"
+              },
+              {
+                "from_node": "f2_infuse",
+                "to_node": "f2_field",
+                "data_type": "Energy"
+              },
+              {
+                "from_node": "f2_bot",
+                "to_node": "f2_field",
+                "data_type": "Pos"
+              },
+              {
+                "from_node": "f2_field",
+                "to_node": "f2_discharge",
+                "data_type": "Energy"
+              },
+              {
+                "from_node": "f2_field",
+                "to_node": "f2_discharge",
+                "data_type": "Pos"
+              },
+              {
+                "from_node": "f2_field",
+                "to_node": "f2_impulse",
+                "data_type": "Energy"
+              },
+              {
+                "from_node": "f2_field",
+                "to_node": "f2_impulse",
+                "data_type": "Pos"
+              }
+            ],
+            "subcircles": {},
+            "host": {
+              "host_id": "hand_cast",
+              "caster_tier": "standard",
+              "sync_casters": 1
+            }
+          }
+        ],
+        "host": {
+          "host_id": "hand_cast",
+          "caster_tier": "standard",
+          "sync_casters": 1
+        }
+      },
+      "reference_metrics": {
+        "floors_count": 2,
+        "total_mana_in": 70.0,
+        "final_effective_energy": 59.22,
+        "total_loss_rate": 0.154,
+        "peak_load_ratio_u": 0.672,
+        "total_cast_time_sec": 2.11
+      }
+    },
+    {
+      "id": "S10_vertical_stack_5floor",
+      "name_vi": "10. Pháo Chiến Lược 5 Tầng (Xếp Chồng Dọc)",
+      "name_en": "10. 5-Floor Strategic Siege Stack",
+      "version": "0.2",
+      "stack": {
+        "id": "S10_vertical_stack_5floor",
+        "name_vi": "10. Pháo Chiến Lược 5 Tầng (Xếp Chồng Dọc)",
+        "floors": [
+          {
+            "id": "S10_f1",
+            "name_vi": "Tầng 1: Lõi Mỏ Hỏa",
+            "mana_main": 120.0,
+            "nodes": [
+              {
+                "id": "n1",
+                "ring": 1,
+                "atom_id": "src_main",
+                "params": {}
+              },
+              {
+                "id": "n2",
+                "ring": 2,
+                "atom_id": "Infuse",
+                "params": {
+                  "element": "elem_fire"
+                }
+              },
+              {
+                "id": "n2s",
+                "ring": 2,
+                "atom_id": "Scan",
+                "params": {}
+              },
+              {
+                "id": "n3",
+                "ring": 3,
+                "atom_id": "Stabilize",
+                "params": {}
+              },
+              {
+                "id": "n4",
+                "ring": 4,
+                "atom_id": "TopPort",
+                "params": {}
+              }
+            ],
+            "edges": [
+              {
+                "from_node": "n1",
+                "to_node": "n2",
+                "data_type": "Energy"
+              },
+              {
+                "from_node": "n2",
+                "to_node": "n3",
+                "data_type": "Energy"
+              },
+              {
+                "from_node": "n3",
+                "to_node": "n4",
+                "data_type": "Energy"
+              },
+              {
+                "from_node": "n2s",
+                "to_node": "n4",
+                "data_type": "Pos"
+              }
+            ],
+            "subcircles": {},
+            "host": {
+              "host_id": "hand_cast",
+              "caster_tier": "standard",
+              "sync_casters": 1
+            }
+          },
+          {
+            "id": "S10_f2",
+            "name_vi": "Tầng 2: Bơm Tăng Áp I",
+            "mana_main": 0.0,
+            "nodes": [
+              {
+                "id": "b",
+                "ring": 1,
+                "atom_id": "BottomPort",
+                "params": {}
+              },
+              {
+                "id": "st",
+                "ring": 2,
+                "atom_id": "Stabilize",
+                "params": {}
+              },
+              {
+                "id": "bs",
+                "ring": 3,
+                "atom_id": "src_boost",
+                "params": {
+                  "mana_boost": 45.0,
+                  "element": "elem_fire"
+                }
+              },
+              {
+                "id": "tp",
+                "ring": 4,
+                "atom_id": "TopPort",
+                "params": {}
+              }
+            ],
+            "edges": [
+              {
+                "from_node": "b",
+                "to_node": "st",
+                "data_type": "Energy"
+              },
+              {
+                "from_node": "st",
+                "to_node": "bs",
+                "data_type": "Energy"
+              },
+              {
+                "from_node": "bs",
+                "to_node": "tp",
+                "data_type": "Energy"
+              },
+              {
+                "from_node": "b",
+                "to_node": "tp",
+                "data_type": "Pos"
+              }
+            ],
+            "subcircles": {},
+            "host": {
+              "host_id": "hand_cast",
+              "caster_tier": "standard",
+              "sync_casters": 1
+            }
+          },
+          {
+            "id": "S10_f3",
+            "name_vi": "Tầng 3: Pha Khí Mở Rộng",
+            "mana_main": 0.0,
+            "nodes": [
+              {
+                "id": "b",
+                "ring": 1,
+                "atom_id": "BottomPort",
+                "params": {}
+              },
+              {
+                "id": "inf",
+                "ring": 2,
+                "atom_id": "Infuse",
+                "params": {
+                  "element": "elem_air"
+                }
+              },
+              {
+                "id": "fld",
+                "ring": 3,
+                "atom_id": "Field",
+                "params": {}
+              },
+              {
+                "id": "tp",
+                "ring": 4,
+                "atom_id": "TopPort",
+                "params": {}
+              }
+            ],
+            "edges": [
+              {
+                "from_node": "b",
+                "to_node": "inf",
+                "data_type": "Energy"
+              },
+              {
+                "from_node": "inf",
+                "to_node": "fld",
+                "data_type": "Energy"
+              },
+              {
+                "from_node": "b",
+                "to_node": "fld",
+                "data_type": "Pos"
+              },
+              {
+                "from_node": "fld",
+                "to_node": "tp",
+                "data_type": "Energy"
+              },
+              {
+                "from_node": "fld",
+                "to_node": "tp",
+                "data_type": "Pos"
+              }
+            ],
+            "subcircles": {},
+            "host": {
+              "host_id": "hand_cast",
+              "caster_tier": "standard",
+              "sync_casters": 1
+            }
+          },
+          {
+            "id": "S10_f4",
+            "name_vi": "Tầng 4: Nén & Ổn Áp",
+            "mana_main": 0.0,
+            "nodes": [
+              {
+                "id": "b",
+                "ring": 1,
+                "atom_id": "BottomPort",
+                "params": {}
+              },
+              {
+                "id": "f1",
+                "ring": 2,
+                "atom_id": "Focus",
+                "params": {}
+              },
+              {
+                "id": "st",
+                "ring": 3,
+                "atom_id": "Stabilize",
+                "params": {}
+              },
+              {
+                "id": "tp",
+                "ring": 4,
+                "atom_id": "TopPort",
+                "params": {}
+              }
+            ],
+            "edges": [
+              {
+                "from_node": "b",
+                "to_node": "f1",
+                "data_type": "Energy"
+              },
+              {
+                "from_node": "f1",
+                "to_node": "st",
+                "data_type": "Energy"
+              },
+              {
+                "from_node": "st",
+                "to_node": "tp",
+                "data_type": "Energy"
+              },
+              {
+                "from_node": "b",
+                "to_node": "tp",
+                "data_type": "Pos"
+              }
+            ],
+            "subcircles": {},
+            "host": {
+              "host_id": "hand_cast",
+              "caster_tier": "standard",
+              "sync_casters": 1
+            }
+          },
+          {
+            "id": "S10_f5",
+            "name_vi": "Tầng 5: Xả Xung Kích",
+            "mana_main": 0.0,
+            "nodes": [
+              {
+                "id": "b",
+                "ring": 1,
+                "atom_id": "BottomPort",
+                "params": {}
+              },
+              {
+                "id": "f1",
+                "ring": 2,
+                "atom_id": "Focus",
+                "params": {}
+              },
+              {
+                "id": "f2",
+                "ring": 3,
+                "atom_id": "Focus",
+                "params": {}
+              },
+              {
+                "id": "dis",
+                "ring": 4,
+                "atom_id": "Discharge",
+                "params": {}
+              },
+              {
+                "id": "imp",
+                "ring": 4,
+                "atom_id": "Impulse",
+                "params": {}
+              }
+            ],
+            "edges": [
+              {
+                "from_node": "b",
+                "to_node": "f1",
+                "data_type": "Energy"
+              },
+              {
+                "from_node": "f1",
+                "to_node": "f2",
+                "data_type": "Energy"
+              },
+              {
+                "from_node": "f2",
+                "to_node": "dis",
+                "data_type": "Energy"
+              },
+              {
+                "from_node": "b",
+                "to_node": "dis",
+                "data_type": "Pos"
+              },
+              {
+                "from_node": "f2",
+                "to_node": "imp",
+                "data_type": "Energy"
+              },
+              {
+                "from_node": "b",
+                "to_node": "imp",
+                "data_type": "Pos"
+              }
+            ],
+            "subcircles": {},
+            "host": {
+              "host_id": "hand_cast",
+              "caster_tier": "standard",
+              "sync_casters": 1
+            }
+          }
+        ],
+        "host": {
+          "host_id": "altar_standard",
+          "caster_tier": "standard",
+          "sync_casters": 3
+        }
+      },
+      "reference_metrics": {
+        "floors_count": 5,
+        "total_mana_in": 165.0,
+        "final_effective_energy": 141.75,
+        "total_loss_rate": 0.1409,
+        "peak_load_ratio_u": 0.342,
+        "total_cast_time_sec": 5.71
+      }
+    }
+  ]
+}
