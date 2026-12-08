@@ -5707,122 +5707,153 @@
         ctx.shadowBlur = 0;
       }
 
-      // Vẽ từng vòng phép hoàn chỉnh xếp cách nhau theo chiều dọc (độ to nhỏ đa dạng theo số vành & tầng + hoa văn tinh bàn đầy đủ!)
+      // Vẽ từng vòng phép hoàn chỉnh xếp cách nhau theo chiều dọc — ĐỒNG BỘ 100% MỸ THUẬT VỚI VÒNG PHÉP ĐƠN (KHÔNG CÓ VÒNG ẢO NGOÀI!)
       floors.forEach((floor, idx) => {
         const fc = floorCoords[idx];
         const fres = stackRes && stackRes.floor_results ? stackRes.floor_results[idx] : null;
         const maxR = Math.max(2, ...floor.nodes.map((nd) => nd.ring));
         const elemKeys = fres && fres.element_shares ? Object.keys(fres.element_shares) : [];
         const mainCol = elemKeys.length && ELEMENTS[elemKeys[0]] ? ELEMENTS[elemKeys[0]].color : "#C8A86B";
-        const rot = yaw + tSec * (idx % 2 === 0 ? 0.26 : -0.22);
+        const floorNodeElems = (fres && fres.node_elements) || {};
 
-        // Độ to nhỏ khác nhau thực tế: tầng nền rộng uy nghi, tầng giữa gọn theo số vành, tầng đỉnh bung rộng phóng phép!
-        const roleScale = idx === 0 ? 1.08 : (idx === n - 1 ? 1.04 : (0.76 + (maxR - 2) * 0.08 + (idx % 2 === 0 ? 0.07 : -0.05)));
+        // Độ to nhỏ đa dạng thực tế theo vai trò & số vành thực của tầng
+        const roleScale = idx === 0 ? 1.08 : (idx === n - 1 ? 1.04 : (0.76 + (maxR - 2) * 0.08 + (idx % 2 === 0 ? 0.06 : -0.04)));
         const floorSpan = baseSpan * roleScale;
+        const fCoreR = Math.max(13, floorSpan * 0.17);
+        const fRingStep = (floorSpan - fCoreR * 1.48) / Math.max(1, maxR - 1);
+        const getFRad = (r) => (r <= 1 ? 0 : fCoreR * 1.48 + (r - 2) * fRingStep);
+        const fNodeR = Math.max(8.5, Math.min(13.5, fRingStep * 0.36));
+        const fCapHalf = Math.max(7.2, Math.min(11.5, fRingStep * 0.31));
 
-        stackFloorHitboxes.push({ idx, x: fc.x, y: fc.y, rx: floorSpan * 1.10, ry: Math.max(24, floorSpan * tiltY * 1.12) });
+        stackFloorHitboxes.push({ idx, x: fc.x, y: fc.y, rx: floorSpan * 1.06, ry: Math.max(24, floorSpan * tiltY * 1.08) });
 
-        // 1. Khung đĩa tinh bàn cổ thư + các vành đồng tâm trong mặt phẳng nghiêng 3D
+        // Vẽ toàn bộ vòng phép thực tế trong mặt phẳng phối cảnh 3D (dùng đúng hàm mỹ thuật của vòng phép đơn!)
         ctx.save();
         ctx.translate(fc.x, fc.y);
         ctx.scale(1, tiltY);
 
-        const grad = ctx.createRadialGradient(0, 0, 6, 0, 0, floorSpan * 1.18);
-        grad.addColorStop(0, mainCol + "32");
-        grad.addColorStop(0.65, mainCol + "0d");
+        // Quầng hào quang dịu bên trong vòng phép (KHÔNG vẽ vòng ảo bên ngoài!)
+        const grad = ctx.createRadialGradient(0, 0, fCoreR * 0.4, 0, 0, floorSpan * 1.04);
+        grad.addColorStop(0, mainCol + "24");
+        grad.addColorStop(0.75, mainCol + "08");
         grad.addColorStop(1, "rgba(0,0,0,0)");
         ctx.fillStyle = grad;
-        ctx.beginPath(); ctx.arc(0, 0, floorSpan * 1.18, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(0, 0, floorSpan * 1.04, 0, Math.PI * 2); ctx.fill();
 
-        // Vành khắc ngoài cùng tinh bàn (2 vòng chỉ mảnh đồng thau + 24 vạch chia độ + 4 mũi giáo)
-        const sealR = floorSpan * 1.09;
-        ctx.strokeStyle = "rgba(200, 168, 107, 0.42)";
-        ctx.lineWidth = 1.0;
-        ctx.beginPath(); ctx.arc(0, 0, sealR, 0, Math.PI * 2); ctx.stroke();
-        ctx.strokeStyle = "rgba(200, 168, 107, 0.22)";
-        ctx.lineWidth = 0.7;
-        ctx.beginPath(); ctx.arc(0, 0, sealR * 0.94, 0, Math.PI * 2); ctx.stroke();
-        ctx.strokeStyle = "rgba(230, 207, 160, 0.40)";
-        ctx.lineWidth = 0.85;
-        ctx.beginPath();
-        for (let t = 0; t < 24; t++) {
-          const ta = rot * 0.5 + (t * Math.PI * 2) / 24;
-          const r0 = t % 6 === 0 ? sealR * 0.88 : sealR * 0.94;
-          const r1 = t % 6 === 0 ? sealR * 1.06 : sealR;
-          ctx.moveTo(Math.cos(ta) * r0, Math.sin(ta) * r0);
-          ctx.lineTo(Math.cos(ta) * r1, Math.sin(ta) * r1);
-        }
-        ctx.stroke();
+        const fNodesByRing = {};
+        for (const nd of floor.nodes) (fNodesByRing[nd.ring] = fNodesByRing[nd.ring] || []).push(nd);
+        const fAnchors = {};
 
-        // Đa giác hình học sao 6 cánh mờ (Hexagram) đặc trưng TrueMagic
-        ctx.strokeStyle = mainCol;
-        ctx.globalAlpha = 0.16;
-        ctx.lineWidth = 0.85;
-        for (let tri = 0; tri < 2; tri++) {
-          ctx.beginPath();
-          for (let v = 0; v < 3; v++) {
-            const va = rot * 0.4 + tri * (Math.PI / 3) + (v * Math.PI * 2) / 3;
-            const vx = Math.cos(va) * floorSpan * 0.88, vy = Math.sin(va) * floorSpan * 0.88;
-            if (v === 0) ctx.moveTo(vx, vy); else ctx.lineTo(vx, vy);
+        // 1. Vẽ đúng các vành thực (V2..V_maxR) tự tách khe quanh nút + chốt chia ô chuẩn TrueMagic
+        for (let r = 2; r <= maxR; r++) {
+          const rad = getFRad(r);
+          const rNodes = fNodesByRing[r] || [];
+          const totalSlots = RING_SLOTS[r] || 4;
+          const rotDir = r % 2 === 1 ? 1 : -1;
+          const ringRot = yaw + rotDir * tSec * (0.24 / (0.7 + r * 0.18));
+
+          const usedSlots = rNodes.reduce((s, nd) => s + ((ATOMS[nd.atom_id] && ATOMS[nd.atom_id].slots) || 1), 0);
+          const effTotal = Math.max(totalSlots, usedSlots);
+          const effSpan = (Math.PI * 2) / effTotal;
+          const ringBreaks = [];
+          let curSlot = 0;
+
+          for (const nd of rNodes) {
+            const slots = (ATOMS[nd.atom_id] && ATOMS[nd.atom_id].slots) || 1;
+            const aStart = -Math.PI / 2 + ringRot + curSlot * effSpan;
+            const aEnd = aStart + slots * effSpan;
+            const midA = (aStart + aEnd) * 0.5;
+            const nx = Math.cos(midA) * rad;
+            const ny = Math.sin(midA) * rad;
+            const nTint = getElementTint(floorNodeElems[nd.id], false) || mainCol;
+            fAnchors[nd.id] = { x: nx, y: ny, r, rad, rMid: rad, aStart, aEnd, midAngle: midA, color: nTint, slots };
+            const pocketHalf = slots >= 2 ? (aEnd - aStart) * 0.46 : Math.asin(Math.min(0.85, (fNodeR + 3) / Math.max(12, rad)));
+            ringBreaks.push({ start: midA - pocketHalf, end: midA + pocketHalf });
+            curSlot += slots;
           }
-          ctx.closePath(); ctx.stroke();
-        }
-        ctx.globalAlpha = 1;
 
-        const nodePos2D = {};
-        for (let r = 1; r <= maxR; r++) {
-          const rad = r === 1 ? floorSpan * 0.17 : ((r - 0.5) / maxR) * floorSpan;
-          ctx.strokeStyle = r === maxR ? mainCol : "rgba(200, 168, 107, 0.62)";
-          ctx.lineWidth = r === maxR ? 2.0 : 1.05;
-          ctx.shadowColor = mainCol;
-          ctx.shadowBlur = r === maxR ? 12 : 4;
-          ctx.beginPath(); ctx.arc(0, 0, rad, 0, Math.PI * 2); ctx.stroke();
-          ctx.shadowBlur = 0;
+          // Vành chính 2 lớp Bloom tự tách khe (đồng bộ 100% vòng phép đơn!)
+          const rCol = hexOrRgbMix(GRIMOIRE_INK.gold, mainCol, r === maxR ? 0.78 : 0.42);
+          bloomStroke(ctx, () => { traceBrokenCircle(ctx, 0, 0, rad, ringBreaks); }, rCol, r === maxR ? "#FFFFFF" : null, r === maxR ? 1.85 : 1.25, r === maxR ? 10 : 5, r === maxR ? 0.92 : 0.72);
 
-          const rNodes = floor.nodes.filter((nd) => nd.ring === r);
-          rNodes.forEach((nd, ni) => {
-            const a = rot + (ni / Math.max(1, rNodes.length)) * Math.PI * 2 + (r * 0.55);
-            const lx = r === 1 ? 0 : Math.cos(a) * rad;
-            const ly = r === 1 ? 0 : Math.sin(a) * rad;
-            nodePos2D[nd.id] = { lx, ly, sx: fc.x + lx, sy: fc.y + ly * tiltY, nd };
-          });
-        }
-
-        // Dây dẫn nội bộ có phát sáng nhẹ
-        for (const e of (floor.edges || [])) {
-          const pA = nodePos2D[e.from_node], pB = nodePos2D[e.to_node];
-          if (!pA || !pB) continue;
-          ctx.strokeStyle = e.data_type === "Energy" ? mainCol : "#34D399";
-          ctx.globalAlpha = e.data_type === "Energy" ? 0.65 : 0.40;
-          ctx.lineWidth = e.data_type === "Energy" ? 1.45 : 0.85;
-          ctx.beginPath(); ctx.moveTo(pA.lx, pA.ly); ctx.lineTo(pB.lx, pB.ly); ctx.stroke();
-        }
-        ctx.globalAlpha = 1;
-        ctx.restore();
-
-        // 2. Vẽ các ký hiệu nguyên tử ĐỨNG THẲNG & BỪNG SÁNG SẮC NÉT trên từng vòng
-        for (const item of Object.values(nodePos2D)) {
-          const nd = item.nd;
-          const isPort = nd.atom_id === "TopPort" || nd.atom_id === "BottomPort";
-          const gCol = isPort ? "#7DD3FC" : mainCol;
-          const gScale = Math.max(6.8, Math.min(10.2, floorSpan * 0.062));
+          // Song vành chỉ mảnh ôm sát dải nút (chỉ nằm trong phạm vi thực của vành)
+          const trackHalf = Math.max(6, Math.min(fCapHalf + 1.5, fRingStep * 0.34));
           ctx.save();
-          ctx.translate(item.sx, item.sy);
-          ctx.fillStyle = "rgba(7, 10, 18, 0.84)";
-          ctx.beginPath(); ctx.arc(0, 0, gScale * 1.18, 0, Math.PI * 2); ctx.fill();
-          const prims = (nd.atom_id === "Infuse" && nd.params && ELEMENT_PRIMITIVES[nd.params.element])
-            ? ELEMENT_PRIMITIVES[nd.params.element]
-            : ATOM_PRIMITIVES[nd.atom_id];
-          if (prims) {
-            ctx.shadowColor = gCol; ctx.shadowBlur = 11;
-            drawSpecPrimitives(ctx, prims, gScale, gCol, "#FFFFFF", 1.85);
-            ctx.shadowColor = "#FFFFFF"; ctx.shadowBlur = 3;
-            drawSpecPrimitives(ctx, prims, gScale, "#FFFFFF", "#FFFFFF", 1.05);
+          ctx.strokeStyle = GRIMOIRE_INK.brass;
+          ctx.globalAlpha = 0.22;
+          ctx.lineWidth = 0.65;
+          ctx.beginPath(); ctx.arc(0, 0, rad + trackHalf, 0, Math.PI * 2); ctx.stroke();
+          if (rad - trackHalf > fCoreR + 4) {
+            ctx.beginPath(); ctx.arc(0, 0, rad - trackHalf, 0, Math.PI * 2); ctx.stroke();
           }
+          // Chốt chia ô (#E6CFA0)
+          const slotSpan = (Math.PI * 2) / totalSlots;
+          ctx.strokeStyle = "#E6CFA0";
+          ctx.globalAlpha = 0.48;
+          ctx.lineWidth = 0.85;
+          ctx.beginPath();
+          for (let sIdx = 0; sIdx < totalSlots; sIdx++) {
+            const tickA = -Math.PI / 2 + ringRot + sIdx * slotSpan;
+            ctx.moveTo(Math.cos(tickA) * (rad - 3.5), Math.sin(tickA) * (rad - 3.5));
+            ctx.lineTo(Math.cos(tickA) * (rad + 3.5), Math.sin(tickA) * (rad + 3.5));
+          }
+          ctx.stroke();
           ctx.restore();
         }
 
-        // 3. Nhãn tầng bên phải
+        // Neo Vòng 1 tại tâm
+        const r1Nd = (fNodesByRing[1] || [])[0];
+        if (r1Nd) {
+          fAnchors[r1Nd.id] = { x: 0, y: 0, r: 1, rad: 0, rMid: 0, midAngle: -Math.PI / 2, color: mainCol, slots: 1 };
+        }
+
+        // 2. Dây dẫn quỹ đạo cong chuẩn TrueMagic (buildOrbitalConduit + drawEdgeConnector!)
+        const laneBuckets = {};
+        for (const e of (floor.edges || [])) {
+          const p1 = fAnchors[e.from_node], p2 = fAnchors[e.to_node];
+          if (!p1 || !p2) continue;
+          const dt = DATA_TYPES[e.data_type] || DATA_TYPES.Energy;
+          const pairKey = `${p1.r}_${p2.r}`;
+          const laneIdx = laneBuckets[pairKey] || 0;
+          laneBuckets[pairKey] = laneIdx + 1;
+          const laneStep = Math.ceil(laneIdx / 2) * 3.0 * (laneIdx % 2 === 0 ? 1 : -1);
+          const conduit = buildOrbitalConduit(0, 0, p1, p2, laneStep);
+          const col = e.data_type === "Energy" ? mainCol : dt.color;
+
+          ctx.save();
+          ctx.lineCap = "round"; ctx.lineJoin = "round";
+          ctx.strokeStyle = col;
+          ctx.lineWidth = e.data_type === "Energy" ? 1.65 : 1.0;
+          ctx.globalAlpha = e.data_type === "Energy" ? 0.78 : 0.45;
+          if (e.data_type !== "Energy") ctx.setLineDash(dt.dash);
+          traceConduitPath(ctx, conduit.pts);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          const connPt = sampleConduit(conduit, 0.82);
+          drawEdgeConnector(ctx, connPt.x, connPt.y, connPt.ang, dt.arrow_style, col, e.data_type === "Energy");
+          ctx.restore();
+        }
+
+        // 3. Vẽ các nút 1 ô (Khớp lưỡi liềm) & 2 ô (Viên nang dệt mở) chuẩn TrueMagic!
+        for (let r = 2; r <= maxR; r++) {
+          for (const nd of (fNodesByRing[r] || [])) {
+            const anc = fAnchors[nd.id];
+            const atom = ATOMS[nd.atom_id];
+            if (!anc || !atom) continue;
+            if (atom.slots >= 2) {
+              drawDoubleArcCapsuleNode(ctx, 0, 0, anc.rMid, anc.aStart, anc.aEnd, fCapHalf, nd, anc.color, 0.65, false);
+            } else {
+              drawSingleSlotNode(ctx, anc.x, anc.y, nd, fNodeR, anc.color, 0.65, false, anc.midAngle);
+            }
+          }
+        }
+        if (r1Nd) {
+          drawSingleSlotNode(ctx, 0, 0, r1Nd, fCoreR, mainCol, 0.75, false, -Math.PI / 2);
+        }
+
+        ctx.restore();
+
+        // 4. Nhãn tầng bên phải
         ctx.save();
         const labelX = Math.min(W - 198, fc.x + floorSpan + 22);
         ctx.strokeStyle = mainCol;
