@@ -1,20 +1,24 @@
-"""TrueMagic v0.1 — Bộ Biên Dịch & Mô Phỏng Lõi Python."""
+"""TrueMagic v0.2 — Bộ Biên Dịch & Mô Phỏng Lõi Python."""
 
 from .engine import (
     PARALLEL_IMPACT_COMBOS,
     ComboEffect,
     SimulationResult,
+    StackSimulationResult,
     compile_and_simulate,
+    compile_and_simulate_stack,
 )
 from .model import (
     CircleGraph,
     Edge,
     ExecutionHost,
     RingNode,
+    StackGraph,
     SubCircleDef,
 )
 from .presets import (
     get_all_presets,
+    get_v02_presets,
     preset_1_fire_bolt,
     preset_2_vortex_chain,
     preset_3_hyper_focus_beam,
@@ -23,6 +27,10 @@ from .presets import (
     preset_5b_aether_altar_stab,
     preset_5c_aether_sync2_altar,
     preset_6_smart_counter_shield,
+    preset_7_dragon_living_altar,
+    preset_8_alchemy_storm_blade,
+    preset_9_vertical_stack_inferno,
+    preset_11_alchemy_bearing_armor,
 )
 from .spec import (
     AETHER_ID,
@@ -63,12 +71,16 @@ __all__ = [
     "ExecutionHost",
     "RingNode",
     "SimulationResult",
+    "StackGraph",
+    "StackSimulationResult",
     "SubCircleDef",
     "TrueMagicSpec",
     "ValidationResult",
     "axis_distance",
     "compile_and_simulate",
+    "compile_and_simulate_stack",
     "get_all_presets",
+    "get_v02_presets",
     "invert_quality",
     "load_spec",
     "preset_1_fire_bolt",
@@ -79,5 +91,9 @@ __all__ = [
     "preset_5b_aether_altar_stab",
     "preset_5c_aether_sync2_altar",
     "preset_6_smart_counter_shield",
+    "preset_7_dragon_living_altar",
+    "preset_8_alchemy_storm_blade",
+    "preset_9_vertical_stack_inferno",
+    "preset_11_alchemy_bearing_armor",
     "validate_circle",
 ]

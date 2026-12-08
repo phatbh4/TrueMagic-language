@@ -1,0 +1,37 @@
+{
+  "id": "TOWER_levitation_torque_bearing",
+  "name_vi": "Vòng Đệm Nâng–Xoay Tầng Tháp (5 vòng · Thời kỳ Sơ khai)",
+  "mana_main": 90.0,
+  "nodes": [
+    { "id": "r1_src",     "ring": 1, "atom_id": "src_main",    "params": {} },
+    { "id": "r2_infuse",  "ring": 2, "atom_id": "Infuse",      "params": { "element": "elem_air" } },
+    { "id": "r2_self",    "ring": 2, "atom_id": "Self",        "params": {} },
+    { "id": "r3_scan",    "ring": 3, "atom_id": "Scan",        "params": {} },
+    { "id": "r3_field",   "ring": 3, "atom_id": "Field",       "params": {} },
+    { "id": "r3_fork",    "ring": 3, "atom_id": "Fork",        "params": { "ratio": [0.65, 0.35] } },
+    { "id": "r4_anchor",  "ring": 4, "atom_id": "Anchor",      "params": {} },
+    { "id": "r4_repeat",  "ring": 4, "atom_id": "RepeatWhile", "params": { "cond": "tower_active" } },
+    { "id": "r4_stab",    "ring": 4, "atom_id": "Stabilize",   "params": {} },
+    { "id": "r5_impulse", "ring": 5, "atom_id": "Impulse",     "params": { "mode": "lift_and_torque" } },
+    { "id": "r5_bind",    "ring": 5, "atom_id": "Bind",        "params": { "mode": "axis_height_lock" } }
+  ],
+  "edges": [
+    { "from_node": "r1_src",    "to_node": "r2_infuse",  "data_type": "Energy" },
+    { "from_node": "r2_self",   "to_node": "r3_scan",    "data_type": "Pos" },
+    { "from_node": "r2_infuse", "to_node": "r3_field",   "data_type": "Energy" },
+    { "from_node": "r2_self",   "to_node": "r3_field",   "data_type": "Pos" },
+    { "from_node": "r2_infuse", "to_node": "r3_fork",    "data_type": "Energy" },
+    { "from_node": "r3_fork",   "to_node": "r4_anchor",  "data_type": "Energy" },
+    { "from_node": "r3_scan",   "to_node": "r4_anchor",  "data_type": "Pos" },
+    { "from_node": "r3_scan",   "to_node": "r4_anchor",  "data_type": "Entity" },
+    { "from_node": "r3_fork",   "to_node": "r4_repeat",  "data_type": "Energy" },
+    { "from_node": "r3_field",  "to_node": "r4_stab",    "data_type": "Energy" },
+    { "from_node": "r4_repeat", "to_node": "r5_impulse", "data_type": "Energy" },
+    { "from_node": "r4_anchor", "to_node": "r5_impulse", "data_type": "Pos" },
+    { "from_node": "r2_self",   "to_node": "r5_impulse", "data_type": "Dir" },
+    { "from_node": "r4_stab",   "to_node": "r5_bind",    "data_type": "Energy" },
+    { "from_node": "r4_anchor", "to_node": "r5_bind",    "data_type": "Entity" }
+  ],
+  "subcircles": {},
+  "host": { "host_id": "altar_standard", "caster_tier": "standard", "sync_casters": 1 }
+}

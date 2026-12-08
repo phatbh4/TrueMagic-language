@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TrueMagic v0.1 — Phòng Thí Nghiệm Ngôn Ngữ Ma Pháp 7 Vòng</title>
+  <title>TrueMagic v0.2 — Phòng Thí Nghiệm Ngôn Ngữ Ma Pháp 7 Vòng · Tháp Vòng &amp; Tế Đàn Sống</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -867,6 +867,72 @@
       font-style: italic;
     }
 
+    /* TrueMagic v0.2 Telemetry & Stack Controls */
+    .v02-box {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 7px;
+      background: rgba(15, 23, 42, 0.82);
+      border: 1px solid rgba(200, 168, 107, 0.35);
+      font-size: 11.5px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .v02-box-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      color: var(--brass-light);
+      font-size: 11px;
+      letter-spacing: 0.2px;
+    }
+    .delta-bar {
+      height: 8px;
+      border-radius: 4px;
+      background: #1e293b;
+      overflow: hidden;
+      display: flex;
+    }
+    .delta-seg-dragon { background: linear-gradient(90deg, #b45309, #f59e0b); height: 100%; }
+    .delta-seg-caster { background: linear-gradient(90deg, #0ea5e9, #38bdf8); height: 100%; }
+    .neural-alert {
+      padding: 6px 8px;
+      border-radius: 5px;
+      background: rgba(220, 38, 38, 0.22);
+      border: 1px solid #ef4444;
+      color: #fecaca;
+      font-weight: 700;
+      font-size: 11px;
+      animation: neuralPulse 1.1s infinite ease-in-out;
+    }
+    @keyframes neuralPulse {
+      0%, 100% { box-shadow: 0 0 0 rgba(239, 68, 68, 0.2); }
+      50% { box-shadow: 0 0 12px rgba(239, 68, 68, 0.65); }
+    }
+    .stack-switch {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .stack-tab-btn {
+      font-family: var(--font-ui);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 5px;
+      border: 1px solid var(--border-brass);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+    .stack-tab-btn.active {
+      background: rgba(200, 168, 107, 0.26);
+      border-color: var(--brass-light);
+      color: var(--brass-light);
+    }
+
     @media (max-width: 1120px) {
       html, body { overflow: auto; }
       .studio-grid {
@@ -882,15 +948,16 @@
     <div class="brand">
       <div class="brand-sigil">✦</div>
       <div>
-        <span class="brand-title">TrueMagic Studio v0.1</span>
-        <span class="brand-sub">Phòng Thí Nghiệm Ngôn Ngữ Ma Pháp 7 Vòng · Astrolabe &amp; Epicycle</span>
+        <span class="brand-title">TrueMagic Studio v0.2</span>
+        <span class="brand-sub" data-i18n="brandSub">7 Vòng · Tháp Vòng Dọc · Tế Đàn Sống · Giả Kim Vật Phẩm</span>
       </div>
     </div>
     <div class="topbar-actions">
-      <button class="btn btn-support" id="btnSupportModal">♥ Ủng hộ</button>
-      <button class="btn" id="btnGlyphGuide">📖 Bảng Ký Hiệu</button>
-      <button class="btn" id="btnJsonModal">⇄ Xuất / Nhập JSON</button>
-      <button class="btn btn-danger" id="btnClearToRing1">↺ Xóa sạch về Vòng 1</button>
+      <button class="btn" id="btnLangToggle" title="Chuyển ngôn ngữ Tiếng Việt / English">🌐 VI / EN</button>
+      <button class="btn btn-support" id="btnSupportModal" data-i18n="btnSupport">♥ Ủng hộ</button>
+      <button class="btn" id="btnGlyphGuide" data-i18n="btnGuide">📖 Bảng Ký Hiệu</button>
+      <button class="btn" id="btnJsonModal" data-i18n="btnJson">⇄ Xuất / Nhập JSON</button>
+      <button class="btn btn-danger" id="btnClearToRing1" data-i18n="btnClear">↺ Xóa sạch về Vòng 1</button>
     </div>
   </header>
 
@@ -899,48 +966,58 @@
     <aside class="panel panel-left">
       <section class="section">
         <div class="section-title">
-          <span>8 Phép Mẫu Chuẩn (6 Kịch Bản · v0.1)</span>
-          <span style="font-size:10px;color:var(--text-muted);font-weight:500;">Nhấn để nạp</span>
+          <span data-i18n="secPresets">13 Phép Mẫu Chuẩn (v0.1 + v0.2)</span>
+          <span data-i18n="clickToLoad" style="font-size:10px;color:var(--text-muted);font-weight:500;">Nhấn để nạp</span>
         </div>
         <div class="preset-grid" id="presetGrid"></div>
       </section>
 
       <section class="section">
-        <div class="section-title"><span>Ngân Sách &amp; Môi Trường Thi Triển</span></div>
+        <div class="section-title"><span data-i18n="secEnv">Ngân Sách &amp; Môi Trường Thi Triển</span></div>
         <div class="ctrl-row">
-          <span class="ctrl-label">Mana Vòng 1:</span>
+          <span class="ctrl-label" data-i18n="lblMana">Mana Vòng 1:</span>
           <input type="range" id="manaRange" min="10" max="200" step="5" value="40" />
           <input type="number" id="manaInput" min="1" max="500" step="5" value="40" style="width:64px;font-family:var(--font-mono);" />
         </div>
         <div class="ctrl-row">
-          <span class="ctrl-label">Môi trường:</span>
+          <span class="ctrl-label" data-i18n="lblHost">Môi trường:</span>
           <select id="hostSelect" style="flex:1;">
-            <option value="hand_cast">Niệm Tay (×1.0 Cp)</option>
-            <option value="altar_standard">Tế Đàn Chuẩn (×1.6 Cp, -50% phạt trục)</option>
+            <option value="hand_cast" data-i18n="optHand">Niệm Tay (×1.0 Cp)</option>
+            <option value="altar_standard" data-i18n="optAltar">Tế Đàn Chuẩn (×1.6 Cp, -50% phạt trục)</option>
+            <option value="living_altar_dragon" data-i18n="optDragon">Tế Đàn Sống — Cổ Long (Tách ΔG, -60% trục, 0.25s)</option>
+            <option value="alchemy_ring" data-i18n="optRing">Nhẫn Giả Kim Sơ Khai (Tối đa 2 vòng · 12 Cp · 3 lần)</option>
+            <option value="alchemy_armor" data-i18n="optArmor">Áo Giáp Giả Kim Vòng Bi (Tối đa 2 vòng · 18 Cp · Lót cách nhiệt)</option>
+            <option value="alchemy_blade" data-i18n="optBlade">Kiếm / Kiệt Tác Giả Kim (Tối đa 3 vòng · 24 Cp · 5 lần)</option>
+            <option value="maglev_engine" data-i18n="optMaglev">Máy Giả Kim Từ Trường (Tối đa 5 vòng · 65 Cp · -35% trục)</option>
           </select>
         </div>
         <div class="ctrl-row">
-          <span class="ctrl-label">Cấp pháp sư:</span>
+          <span class="ctrl-label" data-i18n="lblTier">Cấp pháp sư:</span>
           <select id="tierSelect" style="flex:1;">
-            <option value="novice">Tân thủ (16 Cp)</option>
-            <option value="standard" selected>Pháp sư chuẩn (22 Cp)</option>
-            <option value="archmage">Đại pháp sư (28 Cp)</option>
+            <option value="novice" data-i18n="optNovice">Tân thủ (16 Cp)</option>
+            <option value="standard" selected data-i18n="optStd">Pháp sư chuẩn (22 Cp)</option>
+            <option value="archmage" data-i18n="optArch">Đại pháp sư (28 Cp)</option>
           </select>
         </div>
         <div class="ctrl-row">
-          <span class="ctrl-label">Đồng Niệm:</span>
+          <span class="ctrl-label" data-i18n="lblSync">Đồng Niệm:</span>
           <select id="syncSelect" style="flex:1;">
-            <option value="1">1 người — Đơn lẻ (×1.0)</option>
-            <option value="2">2 người — Đồng Niệm (×1.65)</option>
-            <option value="3">3 người — Đồng Niệm (×2.20)</option>
+            <option value="1" data-i18n="optSync1">1 người — Đơn lẻ (×1.0)</option>
+            <option value="2" data-i18n="optSync2">2 người — Đồng Niệm (×1.65)</option>
+            <option value="3" data-i18n="optSync3">3 người — Đồng Niệm (×2.20)</option>
           </select>
+        </div>
+        <div class="ctrl-row" title="Độ lệch nhịp niệm giữa các pháp sư hoặc giữa Người và Cổ Long (cửa sổ an toàn: 0.50s thường / 0.25s Cổ Long)">
+          <span class="ctrl-label" data-i18n="lblDesync">Lệch nhịp Δt:</span>
+          <input type="range" id="desyncRange" min="0" max="1.2" step="0.05" value="0" />
+          <span id="desyncVal" style="width:44px;text-align:right;font-family:var(--font-mono);font-size:11px;color:var(--brass-light);">0.00s</span>
         </div>
       </section>
 
       <section class="section">
         <div class="section-title">
-          <span>Chỉnh Sửa Vòng 2 → Vòng 7</span>
-          <span style="font-size:10px;color:var(--brass);">V1 khóa Nguồn Mana</span>
+          <span data-i18n="secRings">Chỉnh Sửa Vòng 2 → Vòng 7</span>
+          <span data-i18n="r1Lock" style="font-size:10px;color:var(--brass);">V1 khóa Nguồn Mana</span>
         </div>
         <div class="ring-editor-list" id="ringEditorList"></div>
       </section>
@@ -952,12 +1029,13 @@
         <div>
           <strong id="activeSpellTitle" style="color:var(--brass-light);font-size:13px;"></strong>
           <span id="activeSpellSub" style="color:var(--text-muted);font-size:11px;margin-left:8px;"></span>
+          <div id="stackToolbarBar" class="stack-switch" style="display:none;margin-top:5px;"></div>
         </div>
         <div style="display:flex;gap:7px;flex-wrap:wrap;">
-          <button class="btn btn-primary" id="btnCastAnim">▶ Bắt Đầu Niệm</button>
-          <button class="btn" id="btnToggleSpin">⏸ Tạm dừng xoay</button>
-          <button class="btn" id="btnResetAnim">■ Dừng niệm</button>
-          <button class="btn" id="btnExportPng" title="Xuất ảnh ma pháp trận nét 2K (2048×2048)">📸 Lưu ảnh PNG</button>
+          <button class="btn btn-primary" id="btnCastAnim" data-i18n="btnCast">▶ Bắt Đầu Niệm</button>
+          <button class="btn" id="btnToggleSpin" data-i18n="btnPause">⏸ Tạm dừng xoay</button>
+          <button class="btn" id="btnResetAnim" data-i18n="btnStop">■ Dừng niệm</button>
+          <button class="btn" id="btnExportPng" data-i18n="btnPng" title="Xuất ảnh ma pháp trận nét 2K (2048×2048)">📸 Lưu ảnh PNG</button>
         </div>
       </div>
 
@@ -982,7 +1060,7 @@
     <!-- CỘT PHẢI: KẾT QUẢ BIÊN DỊCH & NHẬT KÝ -->
     <aside class="panel panel-right">
       <section class="section">
-        <div class="section-title"><span>Thang Bất Ổn &amp; Tỷ Số Tải U = G / Cp</span></div>
+        <div class="section-title"><span data-i18n="secScale">Thang Bất Ổn &amp; Tỷ Số Tải U = G / Cp</span></div>
         <div class="u-meter-wrap">
           <div class="u-header">
             <span class="u-value" id="metricU">0.000</span>
@@ -994,34 +1072,35 @@
           <div class="u-ticks">
             <span>0.0</span><span>0.75</span><span>1.0</span><span>1.25</span><span>1.5+</span>
           </div>
-          <div class="aether-banner" id="aetherBanner">
+          <div class="aether-banner" id="aetherBanner" data-i18n="aetherBanner">
             ✦ CHUYỂN PHA TINH CHẤT (AETHER) KÍCH HOẠT · ×1.80 Sát Thương · Bỏ Qua Kháng &amp; Giáp Thường
           </div>
+          <div class="v02-box" id="v02TelemetryBox" style="display:none;"></div>
         </div>
 
         <div class="kpi-grid">
           <div class="kpi-box">
-            <div class="kpi-label">Ngân sách Mana</div>
+            <div class="kpi-label" data-i18n="kpiMana">Ngân sách Mana</div>
             <div class="kpi-val" id="metricMana">0.0</div>
           </div>
           <div class="kpi-box">
-            <div class="kpi-label">Hao hụt năng lượng</div>
+            <div class="kpi-label" data-i18n="kpiLoss">Hao hụt năng lượng</div>
             <div class="kpi-val" id="metricLoss">0.0%</div>
           </div>
           <div class="kpi-box">
-            <div class="kpi-label">Năng lượng hiệu dụng</div>
+            <div class="kpi-label" data-i18n="kpiEff">Năng lượng hiệu dụng</div>
             <div class="kpi-val" id="metricEff">0.0</div>
           </div>
           <div class="kpi-box">
-            <div class="kpi-label">Thời gian niệm</div>
+            <div class="kpi-label" data-i18n="kpiTime">Thời gian niệm</div>
             <div class="kpi-val" id="metricCastTime">0.00s</div>
           </div>
           <div class="kpi-box">
-            <div class="kpi-label">Tổng tải G / Sức chứa Cp</div>
+            <div class="kpi-label" data-i18n="kpiGCp">Tổng tải G / Sức chứa Cp</div>
             <div class="kpi-val" id="metricGCp">0.00 / 22.00</div>
           </div>
           <div class="kpi-box">
-            <div class="kpi-label">Nén (Mật độ / Xuyên giáp)</div>
+            <div class="kpi-label" data-i18n="kpiFocus">Nén (Mật độ / Xuyên giáp)</div>
             <div class="kpi-val" id="metricFocus">×1.00 / 0%</div>
           </div>
         </div>
@@ -1030,20 +1109,20 @@
       </section>
 
       <section class="section">
-        <div class="section-title"><span>Hiệu Ứng Ghép &amp; Cực Đoan Môi Trường</span></div>
+        <div class="section-title"><span data-i18n="secCombo">Hiệu Ứng Ghép &amp; Cực Đoan Môi Trường</span></div>
         <div class="combo-list" id="comboList"></div>
       </section>
 
       <section class="section">
         <div class="section-title">
-          <span>Kiểm Lỗi Tĩnh 3 Tầng &amp; Cảnh Báo</span>
+          <span data-i18n="secDiag">Kiểm Lỗi Tĩnh 3 Tầng &amp; Cảnh Báo</span>
           <span id="diagCountBadge" style="font-family:var(--font-mono);font-size:10.5px;">0 lỗi</span>
         </div>
         <div class="diag-list" id="diagList"></div>
       </section>
 
       <section class="section">
-        <div class="section-title"><span>Nhật Ký Thực Thi Từng Bước</span></div>
+        <div class="section-title"><span data-i18n="secTrace">Nhật Ký Thực Thi Từng Bước</span></div>
         <div class="trace-list" id="traceList"></div>
       </section>
     </aside>
@@ -1304,8 +1383,37 @@
         archmage: { name_vi: "Đại pháp sư",   cp_base: 28.0 }
       },
       hosts: {
-        hand_cast:      { name_vi: "Niệm Tay",     cp_multiplier: 1.0, axis_load_discount: 0.0, axis_loss_discount: 0.0 },
-        altar_standard: { name_vi: "Tế Đàn Chuẩn", cp_multiplier: 1.6, axis_load_discount: 0.5, axis_loss_discount: 0.5 }
+        hand_cast:           { name_vi: "Niệm Tay",              cp_multiplier: 1.0,  axis_load_discount: 0.0,  axis_loss_discount: 0.0,  max_rings: 7, max_stack_height: 3, allow_opposite_stack: false, is_alchemy: false, is_living_altar: false, sync_window_sec: 0.5 },
+        altar_standard:      { name_vi: "Tế Đàn Chuẩn",          cp_multiplier: 1.6,  axis_load_discount: 0.5,  axis_loss_discount: 0.5,  max_rings: 7, max_stack_height: 5, allow_opposite_stack: true,  is_alchemy: false, is_living_altar: false, sync_window_sec: 0.5 },
+        alchemy_ring:        { name_vi: "Nhẫn Giả Kim (Tĩnh)",       cp_multiplier: 1.0, fixed_cp: 12.0, axis_load_discount: 0.0,  axis_loss_discount: 0.0,  max_rings: 2, max_stack_height: 1, allow_opposite_stack: false, is_alchemy: true,  is_living_altar: false, base_durability_uses: 3,  decay_rate_per_use: 0.08, sync_window_sec: 0.0 },
+        alchemy_armor:       { name_vi: "Áo Giáp Giả Kim Vòng Bi",   cp_multiplier: 1.0, fixed_cp: 18.0, axis_load_discount: 0.05, axis_loss_discount: 0.05, max_rings: 2, max_stack_height: 1, allow_opposite_stack: false, is_alchemy: true,  is_living_altar: false, base_durability_uses: 8,  decay_rate_per_use: 0.03, sync_window_sec: 0.0 },
+        alchemy_blade:       { name_vi: "Kiếm / Kiệt Tác Giả Kim",   cp_multiplier: 1.0, fixed_cp: 24.0, axis_load_discount: 0.1,  axis_loss_discount: 0.1,  max_rings: 3, max_stack_height: 1, allow_opposite_stack: false, is_alchemy: true,  is_living_altar: false, base_durability_uses: 5,  decay_rate_per_use: 0.05, sync_window_sec: 0.0 },
+        maglev_engine:       { name_vi: "Máy Giả Kim Từ Trường",   cp_multiplier: 1.0, fixed_cp: 65.0, axis_load_discount: 0.35, axis_loss_discount: 0.35, max_rings: 5, max_stack_height: 5, allow_opposite_stack: true,  is_alchemy: true,  is_living_altar: false, base_durability_uses: 50, decay_rate_per_use: 0.01, sync_window_sec: 0.5 },
+        living_altar_dragon: { name_vi: "Tế Đàn Sống (Cổ Long)", cp_multiplier: 1.35, axis_load_discount: 0.6,  axis_loss_discount: 0.6,  max_rings: 7, max_stack_height: 5, allow_opposite_stack: true,  is_alchemy: false, is_living_altar: true,  sync_window_sec: 0.25 }
+      },
+      vertical_stack: {
+        max_lower_u_for_transfer: 1.0,
+        transfer_loss_by_axis_distance: { 0: 0.04, 1: 0.10, 2: 0.28 },
+        height_coordination_fee_g_per_floor: 2.0,
+        max_height_solo: 3,
+        max_height_sync_or_altar: 5
+      },
+      sync_desync: {
+        default_window_sec: 0.5,
+        asymmetric_dragon_window_sec: 0.25,
+        load_penalty_per_sec_over: 14.0,
+        energy_loss_per_sec_over: 0.35,
+        max_extra_energy_loss: 0.75,
+        dragon_neural_backlash_multiplier: 2.2
+      },
+      asymmetric_sync: {
+        cross_species_sync_fee_g: 2.4,
+        dragon_base_cp: 140.0,
+        caster_ring_threshold: 5
+      },
+      alchemy_durability: {
+        overload_wear_multiplier: 2.5,
+        critical_wear_multiplier: 5.0
       },
       sync_casters: {
         1: { name_vi: "Đơn lẻ (1 pháp sư)",  cp_multiplier: 1.0 },
@@ -1423,20 +1531,24 @@
       return Math.max(1, ...sc.nodes.map((n) => n.ring));
     }
 
-    function validateCircle(circle) {
+    function validateCircle(circle, opts = {}) {
+      const allowBottomPort = Boolean(opts.allowBottomPort);
       const errors = [];
       const warnings = [];
       const addErr = (code, subcode, message_vi, location = "") => errors.push({ code, severity: "error", subcode, message_vi, location });
       const addWarn = (code, subcode, message_vi, location = "") => warnings.push({ code, severity: "warning", subcode, message_vi, location });
 
       const host = circle.host || { host_id: "hand_cast", caster_tier: "standard", sync_casters: 1 };
+      const hostCfg = FORMULAS.hosts[host.host_id] || FORMULAS.hosts.hand_cast;
       const subcircles = circle.subcircles || {};
       const nodes = circle.nodes || [];
       const edges = circle.edges || [];
 
-      if (!(circle.mana_main > 0)) {
+      if (!allowBottomPort && !(circle.mana_main > 0)) {
         addErr("RESOURCE_LIMIT_ERROR", "INVALID_MANA_MAIN", `Nguồn Mana Chính phải > 0 (nhận ${circle.mana_main}).`, "Vòng 1");
       }
+
+      const ring1Expected = allowBottomPort ? "BottomPort" : "src_main";
 
       const nodeMap = {};
       const nodesByRing = {};
@@ -1473,7 +1585,8 @@
         if (!atom) { addErr("SYNTAX_ERROR", "UNKNOWN_ATOM", `Nguyên tử '${n.atom_id}' không tồn tại.`, loc); continue; }
         if (n.ring < 1 || n.ring > 7) { addErr("SYNTAX_ERROR", "RING_OUT_OF_RANGE", `Vòng ${n.ring} ngoài phạm vi 1..7.`, loc); continue; }
         if (n.atom_id === "src_main" && n.ring !== 1) addErr("SYNTAX_ERROR", "SRC_MAIN_WRONG_RING", "src_main chỉ được đặt ở Vòng 1.", loc);
-        if (n.ring === 1 && n.atom_id !== "src_main") addErr("SYNTAX_ERROR", "RING_1_LOCKED", `Vòng 1 khóa cứng cho src_main, không đặt '${n.atom_id}'.`, loc);
+        if (n.atom_id === "BottomPort" && n.ring !== 1) addErr("SYNTAX_ERROR", "BOTTOM_PORT_WRONG_RING", "BottomPort chỉ được đặt ở Vòng 1.", loc);
+        if (n.ring === 1 && n.atom_id !== ring1Expected) addErr("SYNTAX_ERROR", "RING_1_LOCKED", `Vòng 1 khóa cứng cho ${ring1Expected}, không đặt '${n.atom_id}'.`, loc);
         if (n.atom_id === "DefCircle") addErr("SYNTAX_ERROR", "DEFCIRCLE_ON_RING", "DefCircle không đặt trực tiếp lên vành.", loc);
 
         (nodesByRing[n.ring] = nodesByRing[n.ring] || []).push(n);
@@ -1483,8 +1596,16 @@
       }
 
       const r1 = nodesByRing[1] || [];
-      if (!r1.length) addErr("SYNTAX_ERROR", "MISSING_RING_1", "Thiếu Vòng 1: bắt buộc có Nguồn Mana Chính (src_main).", "Vòng 1");
-      else if (r1.length > 1 || r1[0].atom_id !== "src_main") addErr("SYNTAX_ERROR", "RING_1_LOCKED", "Vòng 1 chỉ được chứa duy nhất 1 src_main.", "Vòng 1");
+      if (!r1.length) addErr("SYNTAX_ERROR", "MISSING_RING_1", `Thiếu Vòng 1: bắt buộc có ${ring1Expected} tại Vòng 1.`, "Vòng 1");
+      else if (r1.length > 1 || r1[0].atom_id !== ring1Expected) addErr("SYNTAX_ERROR", "RING_1_LOCKED", `Vòng 1 chỉ được chứa duy nhất 1 ${ring1Expected}.`, "Vòng 1");
+
+      const hostMaxRings = hostCfg.max_rings || 7;
+      if (nodes.length) {
+        const usedMaxRing = Math.max(...nodes.map((n) => Number(n.ring) || 1));
+        if (usedMaxRing > hostMaxRings) {
+          addErr("RESOURCE_LIMIT_ERROR", "HOST_RING_LIMIT_EXCEEDED", `Môi trường '${hostCfg.name_vi}' chỉ cho phép tối đa ${hostMaxRings} vòng (đang dùng tới Vòng ${usedMaxRing}).`, "ExecutionHost");
+        }
+      }
 
       for (const [rStr, rNodes] of Object.entries(nodesByRing)) {
         const rIdx = Number(rStr);
@@ -1651,7 +1772,7 @@
             }
           }
         }
-        const q = nodes.filter((n) => n.atom_id === "src_main" || n.atom_id === "Self" || (ATOMS[n.atom_id] && ATOMS[n.atom_id].in_types.length === 0)).map((n) => n.id);
+        const q = nodes.filter((n) => n.atom_id === "src_main" || n.atom_id === "BottomPort" || n.atom_id === "Self" || (ATOMS[n.atom_id] && ATOMS[n.atom_id].in_types.length === 0)).map((n) => n.id);
         const visited = new Set();
         while (q.length) {
           const cur = q.shift();
@@ -1727,6 +1848,8 @@
 
         if (node.atom_id === "src_main") {
           nodeElements[node.id] = {};
+        } else if (node.atom_id === "BottomPort") {
+          nodeElements[node.id] = Object.assign({}, portDist);
         } else if (node.atom_id === "Infuse") {
           const target = isBaseElement(p.element) ? p.element : "elem_fire";
           if (Object.keys(inDist).length) {
@@ -1828,8 +1951,12 @@
       return combos;
     }
 
-    function compileAndSimulate(circle) {
-      const validation = validateCircle(circle);
+    function compileAndSimulate(circle, opts = {}) {
+      const allowBottomPort = Boolean(opts.allowBottomPort);
+      const incomingMana = opts.incomingMana !== undefined ? opts.incomingMana : null;
+      const incomingElementDist = opts.incomingElementDist || {};
+      const stackExtraLoadG = Number(opts.stackExtraLoadG || 0);
+      const validation = validateCircle(circle, { allowBottomPort });
       if (!validation.is_valid) {
         const trace_vi = [`[BIÊN DỊCH THẤT BẠI] Phép '${circle.name_vi}' có ${validation.errors.length} lỗi:`];
         validation.errors.forEach((e, i) => trace_vi.push(`  ${i + 1}. [${e.code}] ${e.location ? `(${e.location}) ` : ""}${e.message_vi}`));
@@ -1875,7 +2002,7 @@
         `[KHỞI TẠO] Biên dịch '${circle.name_vi}' (${hostCfg.name_vi}, ${tierCfg.name_vi}, ${syncCfg.name_vi}).`
       ];
 
-      const parentFlow = simulateGraphFlow(circle.nodes, circle.edges, {}, false);
+      const parentFlow = simulateGraphFlow(circle.nodes, circle.edges, incomingElementDist, false);
       const nodesByRing = {};
       for (const n of circle.nodes) (nodesByRing[n.ring] = nodesByRing[n.ring] || []).push(n);
       const maxRing = Math.max(...Object.keys(nodesByRing).map(Number));
@@ -1883,7 +2010,8 @@
       let gRings = 0;
       for (let r = 1; r <= maxRing; r++) gRings += RING_FRAME_LOADS[r];
 
-      let gAtoms = 0, stabilizeCount = 0, castTime = 0;
+      let gAtoms = 0, gAtomsBelow = 0, gAtomsAtOrAbove = 0, stabilizeCount = 0, castTime = 0;
+      const casterRingThresh = FORMULAS.asymmetric_sync.caster_ring_threshold;
       for (let r = 1; r <= maxRing; r++) {
         const rNodes = nodesByRing[r] || [];
         if (!rNodes.length) { trace_vi.push(`[Vòng ${r}] Vành trung chuyển (trống).`); continue; }
@@ -1892,6 +2020,8 @@
         for (const n of rNodes) {
           const atom = ATOMS[n.atom_id];
           gAtoms += atom.base_load_g;
+          if (r < casterRingThresh) gAtomsBelow += atom.base_load_g;
+          else gAtomsAtOrAbove += atom.base_load_g;
           rTimes.push(atom.cast_time_sec);
           if (n.atom_id === "Stabilize") stabilizeCount++;
           const elStr = formatElementsVi(parentFlow.nodeElements[n.id]);
@@ -1910,6 +2040,8 @@
       }
 
       // Đánh giá Vòng Con đệ quy
+      const effManaMain = (allowBottomPort && incomingMana !== null) ? incomingMana : circle.mana_main;
+      const manaDenom = Math.max(1.0, Number(effManaMain || 0));
       let gSubcircle = 0, gBoostSub = 0, manaBoostSub = 0, retention = 1.0;
       const scCombos = [];
 
@@ -1945,7 +2077,7 @@
         for (const [mb, d] of scFlow.boosts) {
           manaBoostSub += mb;
           const db = FORMULAS.src_boost_penalty.by_axis_distance[d];
-          const pPen = FORMULAS.src_boost_penalty.pressure_coeff * Math.pow(mb / circle.mana_main, FORMULAS.src_boost_penalty.pressure_ratio_exponent);
+          const pPen = FORMULAS.src_boost_penalty.pressure_coeff * Math.pow(mb / manaDenom, FORMULAS.src_boost_penalty.pressure_ratio_exponent);
           const aPen = db.extra_load_g * axisLoadMult;
           gBoostSub += FORMULAS.src_boost_penalty.subcircle_penalty_multiplier * (pPen + aPen);
           retention *= 1.0 - (db.energy_loss_rate * axisLossMult);
@@ -1975,7 +2107,7 @@
       // Mana & áp suất
       const manaBoostParent = parentFlow.boosts.reduce((s, b) => s + b[0], 0);
       const manaBoostTotal = manaBoostParent + manaBoostSub;
-      const manaTotal = circle.mana_main + manaBoostTotal;
+      const manaTotal = effManaMain + manaBoostTotal;
       const gManaPressure = Math.pow(manaTotal / FORMULAS.mana_pressure.reference_mana, FORMULAS.mana_pressure.exponent);
 
       // Chuyển hóa trục Vòng Cha
@@ -1990,7 +2122,7 @@
       let gBoost = gBoostSub;
       for (const [mb, d] of parentFlow.boosts) {
         const db = FORMULAS.src_boost_penalty.by_axis_distance[d];
-        const pPen = FORMULAS.src_boost_penalty.pressure_coeff * Math.pow(mb / circle.mana_main, FORMULAS.src_boost_penalty.pressure_ratio_exponent);
+        const pPen = FORMULAS.src_boost_penalty.pressure_coeff * Math.pow(mb / manaDenom, FORMULAS.src_boost_penalty.pressure_ratio_exponent);
         const aPen = db.extra_load_g * axisLoadMult;
         gBoost += pPen + aPen;
         retention *= 1.0 - (db.energy_loss_rate * axisLossMult);
@@ -2006,15 +2138,76 @@
         armorPen = Math.min(fc.armor_penetration_by_stacks[nFocus] ?? fc.max_armor_penetration, fc.max_armor_penetration);
       }
 
-      const totalLoadG = gRings + gAtoms + gManaPressure + gAxis + gBoost + gFocus + gSubcircle;
+      // v0.2: Lệch nhịp Đồng Niệm, Tách Tải ΔG (Tế Đàn Sống) & Độ bền Giả Kim
+      const isLivingAltar = Boolean(hostCfg.is_living_altar);
+      const isAlchemy = Boolean(hostCfg.is_alchemy);
+      let syncDesyncPenaltyG = 0.0;
+      let neuralBacklashWarning = false;
+      const desyncVal = Math.abs(Number(host.sync_desync_sec || 0));
+      if ((Number(host.sync_casters || 1) >= 2 || isLivingAltar) && desyncVal > 0) {
+        const winSec = hostCfg.sync_window_sec !== undefined ? hostCfg.sync_window_sec : (isLivingAltar ? 0.25 : 0.5);
+        if (desyncVal > winSec) {
+          const over = desyncVal - winSec;
+          const basePen = FORMULAS.sync_desync.load_penalty_per_sec_over * over;
+          if (isLivingAltar) {
+            syncDesyncPenaltyG = basePen * FORMULAS.sync_desync.dragon_neural_backlash_multiplier;
+            neuralBacklashWarning = true;
+          } else {
+            syncDesyncPenaltyG = basePen;
+          }
+          const extraLoss = Math.min(FORMULAS.sync_desync.max_extra_energy_loss, FORMULAS.sync_desync.energy_loss_per_sec_over * over);
+          retention *= 1.0 - extraLoss;
+          trace_vi.push(
+            neuralBacklashWarning
+              ? `[CẢNH BÁO CHÁY THẦN KINH] Lệch nhịp Người–Rồng ${desyncVal.toFixed(2)}s > ${winSec.toFixed(2)}s → Ý thức Cổ Long tràn ngược! +${syncDesyncPenaltyG.toFixed(2)} G, hao hụt -${Math.round(extraLoss * 100)}%.`
+              : `[LỆCH PHA ĐỒNG NIỆM] Lệch nhịp ${desyncVal.toFixed(2)}s > ${winSec.toFixed(2)}s → +${syncDesyncPenaltyG.toFixed(2)} G, hao hụt -${Math.round(extraLoss * 100)}%.`
+          );
+        }
+      }
+
+      const rawTotalLoadG = gRings + gAtoms + gManaPressure + gAxis + gBoost + gFocus + gSubcircle + syncDesyncPenaltyG + stackExtraLoadG;
+      let dragonLoadG = 0.0;
+      let deltaGCaster = rawTotalLoadG;
+      let totalLoadG = rawTotalLoadG;
+      if (isLivingAltar) {
+        const crossFee = FORMULAS.asymmetric_sync.cross_species_sync_fee_g;
+        dragonLoadG = gRings + gManaPressure + gAtomsBelow;
+        deltaGCaster = gAtomsAtOrAbove + gAxis + gBoost + gFocus + gSubcircle + crossFee + syncDesyncPenaltyG + stackExtraLoadG;
+        totalLoadG = dragonLoadG + deltaGCaster;
+        trace_vi.push(`[TẾ ĐÀN SỐNG — ĐỒNG NIỆM LỆCH] Cổ Long gánh khung chính: ${dragonLoadG.toFixed(2)} G | Pháp sư gánh ΔG = ${deltaGCaster.toFixed(2)} G (+${crossFee.toFixed(1)} G phí khác loài).`);
+      }
 
       let stabSum = 0;
       for (let i = 0; i < stabilizeCount; i++) stabSum += Math.pow(FORMULAS.stabilize_capacity.diminishing_decay, i);
-      const cpAfterStab = tierCfg.cp_base * (1.0 + FORMULAS.stabilize_capacity.first_bonus_ratio * stabSum);
-      const capacityCp = cpAfterStab * hostCfg.cp_multiplier * syncCfg.cp_multiplier;
+      const baseCp = hostCfg.fixed_cp !== undefined ? hostCfg.fixed_cp : tierCfg.cp_base;
+      const syncMult = isAlchemy ? 1.0 : syncCfg.cp_multiplier;
+      const cpAfterStab = baseCp * (1.0 + FORMULAS.stabilize_capacity.first_bonus_ratio * stabSum);
+      const capacityCp = cpAfterStab * hostCfg.cp_multiplier * syncMult;
 
-      const loadRatioU = totalLoadG / capacityCp;
+      const effectiveLoadForU = isLivingAltar ? deltaGCaster : totalLoadG;
+      const loadRatioU = effectiveLoadForU / capacityCp;
       const tier = classifyInstability(loadRatioU);
+
+      let alchemyUsesRemaining = null;
+      let alchemyDecayPerUse = null;
+      if (isAlchemy) {
+        const baseUses = hostCfg.base_durability_uses || 3;
+        const baseDecay = hostCfg.decay_rate_per_use || 0.05;
+        if (tier.id === "shattered") {
+          alchemyUsesRemaining = 0;
+          alchemyDecayPerUse = 1.0;
+        } else if (tier.id === "critical") {
+          alchemyUsesRemaining = Math.max(1, Math.floor(baseUses / FORMULAS.alchemy_durability.critical_wear_multiplier));
+          alchemyDecayPerUse = Math.min(1.0, baseDecay * FORMULAS.alchemy_durability.critical_wear_multiplier);
+        } else if (tier.id === "overloaded") {
+          alchemyUsesRemaining = Math.max(1, Math.floor(baseUses / FORMULAS.alchemy_durability.overload_wear_multiplier));
+          alchemyDecayPerUse = Math.min(1.0, baseDecay * FORMULAS.alchemy_durability.overload_wear_multiplier);
+        } else {
+          alchemyUsesRemaining = baseUses;
+          alchemyDecayPerUse = baseDecay;
+        }
+        trace_vi.push(`[GIẢ KIM VẬT PHẨM] '${hostCfg.name_vi}' (trần ${hostCfg.max_rings} vòng) → Độ bền: ${alchemyUsesRemaining} lần dùng (suy hao ${(alchemyDecayPerUse * 100).toFixed(1)}%/lần).`);
+      }
 
       let effEnergy = tier.id === "shattered" ? 0.0 : manaTotal * retention * (1.0 - tier.leak);
       effEnergy = Math.max(0.0, Math.min(manaTotal, effEnergy));
@@ -2062,7 +2255,7 @@
         spell_id: circle.id,
         spell_name_vi: circle.name_vi,
         rings_count: maxRing,
-        mana_main: roundTo(circle.mana_main, 2),
+        mana_main: roundTo(effManaMain, 2),
         mana_boost_total: roundTo(manaBoostTotal, 2),
         mana_total: roundTo(manaTotal, 2),
         loss_rate: roundTo(lossRate, 4),
@@ -2086,10 +2279,132 @@
           axis: roundTo(gAxis, 2),
           boost: roundTo(gBoost, 2),
           focus_stack: roundTo(gFocus, 2),
-          subcircle: roundTo(gSubcircle, 2)
+          subcircle: roundTo(gSubcircle, 2),
+          sync_desync: roundTo(syncDesyncPenaltyG, 2),
+          stack_coord: roundTo(stackExtraLoadG, 2)
         },
         combo_effects: combos,
         node_elements: parentFlow.nodeElements,
+        trace_vi,
+        dragon_load_g: roundTo(dragonLoadG, 2),
+        delta_g_caster: roundTo(deltaGCaster, 2),
+        sync_desync_penalty_g: roundTo(syncDesyncPenaltyG, 2),
+        neural_backlash_warning: neuralBacklashWarning,
+        alchemy_uses_remaining: alchemyUsesRemaining,
+        alchemy_decay_per_use: alchemyDecayPerUse !== null ? roundTo(alchemyDecayPerUse, 4) : null
+      };
+    }
+
+    function compileAndSimulateStack(stack) {
+      const host = stack.host || { host_id: "hand_cast", caster_tier: "standard", sync_casters: 1 };
+      const hostCfg = FORMULAS.hosts[host.host_id] || FORMULAS.hosts.hand_cast;
+      const errors = [], warnings = [];
+      const addErr = (code, subcode, message_vi, location = "") => errors.push({ code, severity: "error", subcode, message_vi, location });
+      const floors = stack.floors || [];
+      const maxHeight = (host.host_id === "hand_cast" && Number(host.sync_casters || 1) >= 2)
+        ? FORMULAS.vertical_stack.max_height_sync_or_altar
+        : (hostCfg.max_stack_height || 3);
+
+      if (floors.length < 2) addErr("SYNTAX_ERROR", "STACK_TOO_SHORT", "Tháp Vòng phải có ít nhất 2 tầng.", "StackGraph");
+      if (floors.length > maxHeight) addErr("RESOURCE_LIMIT_ERROR", "STACK_HEIGHT_EXCEEDED", `Tháp có ${floors.length} tầng, vượt trần ${maxHeight} tầng của '${hostCfg.name_vi}'.`, "StackGraph");
+      if (errors.length) {
+        return { success: false, validation: { is_valid: false, errors, warnings }, floor_results: [], trace_vi: errors.map((e) => `[LỖI THÁP] ${e.message_vi}`) };
+      }
+
+      const vs = FORMULAS.vertical_stack;
+      const axisLossMult = 1.0 - hostCfg.axis_loss_discount;
+      const floorResults = [];
+      const trace_vi = [`[THÁP VÒNG XẾP CHỒNG] '${stack.name_vi}' (${floors.length} tầng | ${hostCfg.name_vi}, trần ${maxHeight} tầng).`];
+      let prevEnergy = null;
+      let prevElements = {};
+      let totalManaIn = floors[0].mana_main;
+      const prematureDischargeAtoms = new Set(["Discharge", "Absorb", "Transmute"]);
+      const terminalImpactAtoms = new Set(["Discharge", "Absorb", "Impulse", "Bind", "Transmute", "Conduct", "Extract"]);
+
+      for (let idx = 0; idx < floors.length; idx++) {
+        const floor = Object.assign({}, floors[idx], { host });
+        const fNum = idx + 1;
+        const isFirst = idx === 0;
+        const isLast = idx === floors.length - 1;
+        if (!isLast) {
+          if (!floor.nodes.some((n) => n.atom_id === "TopPort")) {
+            addErr("TYPE_COMPATIBILITY_ERROR", "STACK_MISSING_TOP_PORT", `Tầng ${fNum} thiếu Cổng Đỉnh TopPort.`, `Tầng ${fNum}`);
+          }
+          const badDis = [...new Set(floor.nodes.filter((n) => prematureDischargeAtoms.has(n.atom_id)).map((n) => n.atom_id))];
+          if (badDis.length) {
+            addErr("SYNTAX_ERROR", "STACK_PREMATURE_DISCHARGE", `Tầng ${fNum} là tầng truyền dẫn, cấm đặt nút xả kết liễu [${badDis.join(", ")}] (xả ở tầng giữa gây lãng phí năng lượng cực lớn; chỉ xả tại Tầng Đỉnh).`, `Tầng ${fNum}`);
+          }
+        } else {
+          if (floor.nodes.some((n) => n.atom_id === "TopPort")) {
+            addErr("SYNTAX_ERROR", "STACK_TOP_HAS_TOP_PORT", `Tầng Đỉnh ${fNum} không được đặt Cổng Đỉnh TopPort.`, `Tầng ${fNum}`);
+          }
+          if (!floor.nodes.some((n) => terminalImpactAtoms.has(n.atom_id))) {
+            addErr("SYNTAX_ERROR", "STACK_TOP_MISSING_TERMINAL", `Tầng Đỉnh ${fNum} bắt buộc có ít nhất 1 nút Tác Động xả ra thế giới (Discharge, Impulse, Bind...).`, `Tầng ${fNum}`);
+          }
+        }
+        if (!isFirst && !floor.nodes.some((n) => n.atom_id === "BottomPort" && n.ring === 1)) {
+          addErr("TYPE_COMPATIBILITY_ERROR", "STACK_MISSING_BOTTOM_PORT", `Tầng ${fNum} thiếu Cổng Đáy BottomPort tại Vòng 1.`, `Tầng ${fNum}`);
+        }
+        if (errors.length) {
+          return { success: false, validation: { is_valid: false, errors, warnings }, floor_results: floorResults, trace_vi: [...trace_vi, ...errors.map((e) => `[LỖI CỔNG] ${e.message_vi}`)] };
+        }
+
+        let transferEnergy = prevEnergy;
+        if (!isFirst && prevEnergy !== null) {
+          const upInf = floor.nodes.filter((n) => n.atom_id === "Infuse" && n.params && isBaseElement(n.params.element)).map((n) => n.params.element);
+          const upDist = upInf.length ? Object.fromEntries([...new Set(upInf)].map((e) => [e, 1 / new Set(upInf).size])) : prevElements;
+          const dAxis = distAxisDistance(prevElements, upDist);
+          if (dAxis === 2 && !hostCfg.allow_opposite_stack) {
+            addErr("TYPE_COMPATIBILITY_ERROR", "STACK_VERTICAL_AXIS_CONFLICT", `Xung đột trục dọc Tầng ${fNum - 1} → Tầng ${fNum} (cặp đối đỉnh d=2). Cần Tế Đàn hoặc Máy Từ Trường.`, `T${fNum - 1}→T${fNum}`);
+            return { success: false, validation: { is_valid: false, errors, warnings }, floor_results: floorResults, trace_vi: [...trace_vi, `[VỠ THÁP] ${errors[errors.length - 1].message_vi}`] };
+          }
+          const tLoss = (vs.transfer_loss_by_axis_distance[dAxis] ?? 0.10) * axisLossMult;
+          transferEnergy = Math.max(0.0, prevEnergy * (1.0 - tLoss));
+          trace_vi.push(`  ↑ [CỔNG DỌC T${fNum - 1} → T${fNum}] d=${dAxis}, hao hụt ${(tLoss * 100).toFixed(1)}% → truyền ${transferEnergy.toFixed(1)} năng lượng.`);
+        }
+
+        const res = compileAndSimulate(floor, {
+          allowBottomPort: !isFirst,
+          incomingMana: isFirst ? null : transferEnergy,
+          incomingElementDist: isFirst ? {} : prevElements,
+          stackExtraLoadG: vs.height_coordination_fee_g_per_floor * idx
+        });
+        floorResults.push(res);
+        if (!res.success) {
+          res.validation.errors.forEach((e) => addErr(e.code, e.subcode, `[Tầng ${fNum}] ${e.message_vi}`, e.location));
+          return { success: false, validation: { is_valid: false, errors, warnings }, floor_results: floorResults, trace_vi: [...trace_vi, ...res.trace_vi] };
+        }
+        trace_vi.push(`[Tầng ${fNum}: ${floor.name_vi}] U=${res.load_ratio_u.toFixed(3)} (${res.instability_state}) | E_ra=${res.effective_energy.toFixed(1)} | ${res.cast_time_sec.toFixed(2)}s.`);
+        if (!isLast && res.load_ratio_u > vs.max_lower_u_for_transfer) {
+          addErr("RESOURCE_LIMIT_ERROR", "STACK_LOWER_UNSTABLE", `Tầng ${fNum} quá tải (U=${res.load_ratio_u.toFixed(3)} > 1.0), sập tháp khi truyền năng lượng.`, `Tầng ${fNum}`);
+          return { success: false, validation: { is_valid: false, errors, warnings }, floor_results: floorResults, trace_vi: [...trace_vi, `[SẬP THÁP] ${errors[errors.length - 1].message_vi}`] };
+        }
+        if (isFirst) totalManaIn = res.mana_total;
+        else totalManaIn += res.mana_boost_total;
+        prevEnergy = res.effective_energy;
+        prevElements = Object.assign({}, res.element_shares);
+      }
+
+      const finalRes = floorResults[floorResults.length - 1];
+      const totalCastTime = floorResults.reduce((s, r) => s + r.cast_time_sec, 0);
+      const peakU = Math.max(...floorResults.map((r) => r.load_ratio_u));
+      const totalG = floorResults.reduce((s, r) => s + r.total_load_g, 0);
+      const totalLoss = totalManaIn > 0 ? Math.max(0, Math.min(1, 1 - finalRes.effective_energy / totalManaIn)) : 0;
+      trace_vi.push(`[HOÀN TẤT THÁP ${floors.length} TẦNG] E_cuối=${finalRes.effective_energy.toFixed(1)}/${totalManaIn.toFixed(1)} (hao hụt ${(totalLoss * 100).toFixed(1)}%) | Đỉnh U=${peakU.toFixed(3)} | Tổng ${totalCastTime.toFixed(2)}s.`);
+      return {
+        success: true,
+        validation: { is_valid: true, errors, warnings },
+        stack_id: stack.id,
+        stack_name_vi: stack.name_vi,
+        floors_count: floors.length,
+        floor_results: floorResults,
+        total_mana_in: roundTo(totalManaIn, 2),
+        final_effective_energy: roundTo(finalRes.effective_energy, 2),
+        total_loss_rate: roundTo(totalLoss, 4),
+        total_cast_time_sec: roundTo(totalCastTime, 2),
+        peak_load_ratio_u: roundTo(peakU, 3),
+        total_load_g: roundTo(totalG, 2),
+        final_element_shares: finalRes.element_shares,
         trace_vi
       };
     }
@@ -2398,13 +2713,321 @@
             },
             host: { host_id: "hand_cast", caster_tier: "standard", sync_casters: 1 }
           }
+        },
+        {
+          shortTag: "v0.2 · Tế Đàn Sống · 7 vòng",
+          shortName: "7. Đồng Niệm Cổ Long",
+          circle: {
+            id: "S7_dragon_living_altar",
+            name_vi: "7. Tế Đàn Sống — Đồng Niệm Lệch Cổ Long (7 vòng)",
+            mana_main: 160.0,
+            nodes: [
+              { id: "r1_src", ring: 1, atom_id: "src_main", params: {} },
+              { id: "r2_infuse_fire", ring: 2, atom_id: "Infuse", params: { element: "elem_fire" } },
+              { id: "r2_scan", ring: 2, atom_id: "Scan", params: {} },
+              { id: "r3_field", ring: 3, atom_id: "Field", params: {} },
+              { id: "r3_propel", ring: 3, atom_id: "Propel", params: {} },
+              { id: "r4_focus1", ring: 4, atom_id: "Focus", params: {} },
+              { id: "r4_fork", ring: 4, atom_id: "Fork", params: { ratio: [0.6, 0.4] } },
+              { id: "r5_invert", ring: 5, atom_id: "InvertQuality", params: { axis: "texture" } },
+              { id: "r5_invoke", ring: 5, atom_id: "Invoke", params: { subcircle_id: "sub_priest_flare" } },
+              { id: "r6_stab", ring: 6, atom_id: "Stabilize", params: {} },
+              { id: "r6_focus2", ring: 6, atom_id: "Focus", params: {} },
+              { id: "r7_discharge", ring: 7, atom_id: "Discharge", params: {} },
+              { id: "r7_impulse", ring: 7, atom_id: "Impulse", params: {} }
+            ],
+            edges: [
+              { from_node: "r1_src", to_node: "r2_infuse_fire", data_type: "Energy" },
+              { from_node: "r2_infuse_fire", to_node: "r3_field", data_type: "Energy" },
+              { from_node: "r2_scan", to_node: "r3_field", data_type: "Pos" },
+              { from_node: "r2_infuse_fire", to_node: "r3_propel", data_type: "Energy" },
+              { from_node: "r3_field", to_node: "r4_focus1", data_type: "Energy" },
+              { from_node: "r3_field", to_node: "r4_fork", data_type: "Energy" },
+              { from_node: "r4_focus1", to_node: "r5_invert", data_type: "Energy" },
+              { from_node: "r4_fork", to_node: "r5_invoke", data_type: "Energy" },
+              { from_node: "r3_field", to_node: "r5_invoke", data_type: "Pos" },
+              { from_node: "r5_invert", to_node: "r6_stab", data_type: "Energy" },
+              { from_node: "r5_invert", to_node: "r6_focus2", data_type: "Energy" },
+              { from_node: "r6_focus2", to_node: "r7_discharge", data_type: "Energy" },
+              { from_node: "r3_field", to_node: "r7_discharge", data_type: "Pos" },
+              { from_node: "r6_focus2", to_node: "r7_impulse", data_type: "Energy" },
+              { from_node: "r3_field", to_node: "r7_impulse", data_type: "Pos" }
+            ],
+            subcircles: {
+              sub_priest_flare: {
+                id: "sub_priest_flare",
+                name_vi: "Nhánh Tùy Biến Tư Tế",
+                inputs: ["Energy", "Pos"],
+                outputs: ["Energy"],
+                inner_rings_count: 2,
+                nodes: [
+                  { id: "sc_focus", ring: 2, atom_id: "Focus", params: {} },
+                  { id: "sc_discharge", ring: 2, atom_id: "Discharge", params: {} }
+                ],
+                edges: [
+                  { from_node: "__input__", to_node: "sc_focus", data_type: "Energy" },
+                  { from_node: "__input__", to_node: "sc_discharge", data_type: "Energy" },
+                  { from_node: "__input__", to_node: "sc_discharge", data_type: "Pos" }
+                ]
+              }
+            },
+            host: { host_id: "living_altar_dragon", caster_tier: "standard", sync_casters: 1, sync_desync_sec: 0.10 }
+          }
+        },
+        {
+          shortTag: "v0.2 · Giả Kim · 3 vòng",
+          shortName: "8. Kiếm Giả Kim Sét",
+          circle: {
+            id: "S8_alchemy_storm_blade",
+            name_vi: "8. Kiệt Tác Kiếm Giả Kim 3 Vòng — Lưỡi Đao Sét",
+            mana_main: 45.0,
+            nodes: [
+              { id: "r1_src", ring: 1, atom_id: "src_main", params: {} },
+              { id: "r2_infuse", ring: 2, atom_id: "Infuse", params: { element: "elem_air" } },
+              { id: "r2_self", ring: 2, atom_id: "Self", params: {} },
+              { id: "r3_shell", ring: 3, atom_id: "Shell", params: {} },
+              { id: "r3_discharge", ring: 3, atom_id: "Discharge", params: {} },
+              { id: "r3_conduct", ring: 3, atom_id: "Conduct", params: {} }
+            ],
+            edges: [
+              { from_node: "r1_src", to_node: "r2_infuse", data_type: "Energy" },
+              { from_node: "r2_infuse", to_node: "r3_shell", data_type: "Energy" },
+              { from_node: "r2_self", to_node: "r3_shell", data_type: "Pos" },
+              { from_node: "r2_infuse", to_node: "r3_discharge", data_type: "Energy" },
+              { from_node: "r2_self", to_node: "r3_discharge", data_type: "Pos" },
+              { from_node: "r2_infuse", to_node: "r3_conduct", data_type: "Energy" },
+              { from_node: "r2_self", to_node: "r3_conduct", data_type: "Entity" }
+            ],
+            subcircles: {},
+            host: { host_id: "alchemy_blade", caster_tier: "standard", sync_casters: 1, sync_desync_sec: 0.0 }
+          }
+        },
+        {
+          shortTag: "v0.2 · Tháp 2 Tầng · 3D",
+          shortName: "9. Tháp Hỏa Ngục",
+          isStack: true,
+          stack: {
+            id: "S9_vertical_stack_inferno",
+            name_vi: "9. Tháp Vòng 2 Tầng — Hỏa Ngục Liên Hoàn",
+            host: { host_id: "hand_cast", caster_tier: "standard", sync_casters: 1, sync_desync_sec: 0.0 },
+            floors: [
+              {
+                id: "S9_floor1_fire_core",
+                name_vi: "Tầng 1: Lõi Hỏa Tích Tụ",
+                mana_main: 70.0,
+                nodes: [
+                  { id: "f1_src", ring: 1, atom_id: "src_main", params: {} },
+                  { id: "f1_infuse", ring: 2, atom_id: "Infuse", params: { element: "elem_fire" } },
+                  { id: "f1_scan", ring: 2, atom_id: "Scan", params: {} },
+                  { id: "f1_focus", ring: 3, atom_id: "Focus", params: {} },
+                  { id: "f1_top", ring: 4, atom_id: "TopPort", params: {} }
+                ],
+                edges: [
+                  { from_node: "f1_src", to_node: "f1_infuse", data_type: "Energy" },
+                  { from_node: "f1_infuse", to_node: "f1_focus", data_type: "Energy" },
+                  { from_node: "f1_focus", to_node: "f1_top", data_type: "Energy" },
+                  { from_node: "f1_scan", to_node: "f1_top", data_type: "Pos" }
+                ],
+                subcircles: {}
+              },
+              {
+                id: "S9_floor2_air_shockwave",
+                name_vi: "Tầng 2: Bão Khí Xung Kích",
+                mana_main: 0.0,
+                nodes: [
+                  { id: "f2_bot", ring: 1, atom_id: "BottomPort", params: {} },
+                  { id: "f2_infuse", ring: 2, atom_id: "Infuse", params: { element: "elem_air" } },
+                  { id: "f2_field", ring: 3, atom_id: "Field", params: {} },
+                  { id: "f2_discharge", ring: 4, atom_id: "Discharge", params: {} },
+                  { id: "f2_impulse", ring: 4, atom_id: "Impulse", params: {} }
+                ],
+                edges: [
+                  { from_node: "f2_bot", to_node: "f2_infuse", data_type: "Energy" },
+                  { from_node: "f2_infuse", to_node: "f2_field", data_type: "Energy" },
+                  { from_node: "f2_bot", to_node: "f2_field", data_type: "Pos" },
+                  { from_node: "f2_field", to_node: "f2_discharge", data_type: "Energy" },
+                  { from_node: "f2_field", to_node: "f2_discharge", data_type: "Pos" },
+                  { from_node: "f2_field", to_node: "f2_impulse", data_type: "Energy" },
+                  { from_node: "f2_field", to_node: "f2_impulse", data_type: "Pos" }
+                ],
+                subcircles: {}
+              }
+            ]
+          },
+          circle: {
+            id: "S9_floor1_fire_core",
+            name_vi: "Tầng 1: Lõi Hỏa Tích Tụ",
+            mana_main: 70.0,
+            nodes: [
+              { id: "f1_src", ring: 1, atom_id: "src_main", params: {} },
+              { id: "f1_infuse", ring: 2, atom_id: "Infuse", params: { element: "elem_fire" } },
+              { id: "f1_scan", ring: 2, atom_id: "Scan", params: {} },
+              { id: "f1_focus", ring: 3, atom_id: "Focus", params: {} },
+              { id: "f1_top", ring: 4, atom_id: "TopPort", params: {} }
+            ],
+            edges: [
+              { from_node: "f1_src", to_node: "f1_infuse", data_type: "Energy" },
+              { from_node: "f1_infuse", to_node: "f1_focus", data_type: "Energy" },
+              { from_node: "f1_focus", to_node: "f1_top", data_type: "Energy" },
+              { from_node: "f1_scan", to_node: "f1_top", data_type: "Pos" }
+            ],
+            subcircles: {},
+            host: { host_id: "hand_cast", caster_tier: "standard", sync_casters: 1, sync_desync_sec: 0.0 }
+          }
+        },
+        {
+          shortTag: "v0.2 · Xếp Chồng 5 Tầng · 3D",
+          shortName: "10. Xếp Chồng 5 Tầng",
+          isStack: true,
+          stack: {
+            id: "S10_vertical_stack_5floor",
+            name_vi: "10. Pháo Chiến Lược 5 Tầng (Xếp Chồng Dọc)",
+            host: { host_id: "altar_standard", caster_tier: "standard", sync_casters: 3, sync_desync_sec: 0.0 },
+            floors: [
+              {
+                id: "S10_f1",
+                name_vi: "Tầng 1: Lõi Mỏ Hỏa",
+                mana_main: 120.0,
+                nodes: [
+                  { id: "n1", ring: 1, atom_id: "src_main", params: {} },
+                  { id: "n2", ring: 2, atom_id: "Infuse", params: { element: "elem_fire" } },
+                  { id: "n2s", ring: 2, atom_id: "Scan", params: {} },
+                  { id: "n3", ring: 3, atom_id: "Stabilize", params: {} },
+                  { id: "n4", ring: 4, atom_id: "TopPort", params: {} }
+                ],
+                edges: [
+                  { from_node: "n1", to_node: "n2", data_type: "Energy" },
+                  { from_node: "n2", to_node: "n3", data_type: "Energy" },
+                  { from_node: "n3", to_node: "n4", data_type: "Energy" },
+                  { from_node: "n2s", to_node: "n4", data_type: "Pos" }
+                ],
+                subcircles: {}
+              },
+              {
+                id: "S10_f2",
+                name_vi: "Tầng 2: Bơm Tăng Áp I",
+                mana_main: 0.0,
+                nodes: [
+                  { id: "b", ring: 1, atom_id: "BottomPort", params: {} },
+                  { id: "st", ring: 2, atom_id: "Stabilize", params: {} },
+                  { id: "bs", ring: 3, atom_id: "src_boost", params: { mana_boost: 45.0, element: "elem_fire" } },
+                  { id: "tp", ring: 4, atom_id: "TopPort", params: {} }
+                ],
+                edges: [
+                  { from_node: "b", to_node: "st", data_type: "Energy" },
+                  { from_node: "st", to_node: "bs", data_type: "Energy" },
+                  { from_node: "bs", to_node: "tp", data_type: "Energy" },
+                  { from_node: "b", to_node: "tp", data_type: "Pos" }
+                ],
+                subcircles: {}
+              },
+              {
+                id: "S10_f3",
+                name_vi: "Tầng 3: Pha Khí Mở Rộng",
+                mana_main: 0.0,
+                nodes: [
+                  { id: "b", ring: 1, atom_id: "BottomPort", params: {} },
+                  { id: "inf", ring: 2, atom_id: "Infuse", params: { element: "elem_air" } },
+                  { id: "fld", ring: 3, atom_id: "Field", params: {} },
+                  { id: "tp", ring: 4, atom_id: "TopPort", params: {} }
+                ],
+                edges: [
+                  { from_node: "b", to_node: "inf", data_type: "Energy" },
+                  { from_node: "inf", to_node: "fld", data_type: "Energy" },
+                  { from_node: "b", to_node: "fld", data_type: "Pos" },
+                  { from_node: "fld", to_node: "tp", data_type: "Energy" },
+                  { from_node: "fld", to_node: "tp", data_type: "Pos" }
+                ],
+                subcircles: {}
+              },
+              {
+                id: "S10_f4",
+                name_vi: "Tầng 4: Nén & Ổn Áp",
+                mana_main: 0.0,
+                nodes: [
+                  { id: "b", ring: 1, atom_id: "BottomPort", params: {} },
+                  { id: "f1", ring: 2, atom_id: "Focus", params: {} },
+                  { id: "st", ring: 3, atom_id: "Stabilize", params: {} },
+                  { id: "tp", ring: 4, atom_id: "TopPort", params: {} }
+                ],
+                edges: [
+                  { from_node: "b", to_node: "f1", data_type: "Energy" },
+                  { from_node: "f1", to_node: "st", data_type: "Energy" },
+                  { from_node: "st", to_node: "tp", data_type: "Energy" },
+                  { from_node: "b", to_node: "tp", data_type: "Pos" }
+                ],
+                subcircles: {}
+              },
+              {
+                id: "S10_f5",
+                name_vi: "Tầng 5: Xả Xung Kích",
+                mana_main: 0.0,
+                nodes: [
+                  { id: "b", ring: 1, atom_id: "BottomPort", params: {} },
+                  { id: "f1", ring: 2, atom_id: "Focus", params: {} },
+                  { id: "f2", ring: 3, atom_id: "Focus", params: {} },
+                  { id: "dis", ring: 4, atom_id: "Discharge", params: {} },
+                  { id: "imp", ring: 4, atom_id: "Impulse", params: {} }
+                ],
+                edges: [
+                  { from_node: "b", to_node: "f1", data_type: "Energy" },
+                  { from_node: "f1", to_node: "f2", data_type: "Energy" },
+                  { from_node: "f2", to_node: "dis", data_type: "Energy" },
+                  { from_node: "b", to_node: "dis", data_type: "Pos" },
+                  { from_node: "f2", to_node: "imp", data_type: "Energy" },
+                  { from_node: "b", to_node: "imp", data_type: "Pos" }
+                ],
+                subcircles: {}
+              }
+            ]
+          },
+          circle: {
+            id: "S10_f1",
+            name_vi: "Tầng 1: Lõi Mỏ Hỏa",
+            mana_main: 120.0,
+            nodes: [
+              { id: "n1", ring: 1, atom_id: "src_main", params: {} },
+              { id: "n2", ring: 2, atom_id: "Infuse", params: { element: "elem_fire" } },
+              { id: "n2s", ring: 2, atom_id: "Scan", params: {} },
+              { id: "n3", ring: 3, atom_id: "Stabilize", params: {} },
+              { id: "n4", ring: 4, atom_id: "TopPort", params: {} }
+            ],
+            edges: [
+              { from_node: "n1", to_node: "n2", data_type: "Energy" },
+              { from_node: "n2", to_node: "n3", data_type: "Energy" },
+              { from_node: "n3", to_node: "n4", data_type: "Energy" },
+              { from_node: "n2s", to_node: "n4", data_type: "Pos" }
+            ],
+            subcircles: {},
+            host: { host_id: "altar_standard", caster_tier: "standard", sync_casters: 3, sync_desync_sec: 0.0 }
+          }
+        },
+        {
+          shortTag: "v0.2 · Giả Kim · 2 vòng",
+          shortName: "11. Áo Giáp 2 Vòng",
+          circle: {
+            id: "S11_alchemy_bearing_armor",
+            name_vi: "11. Áo Giáp Giả Kim 2 Vòng — Giáp Hộ Mệnh",
+            mana_main: 35.0,
+            nodes: [
+              { id: "r1_src", ring: 1, atom_id: "src_main", params: {} },
+              { id: "r2_infuse", ring: 2, atom_id: "Infuse", params: { element: "elem_earth" } },
+              { id: "r2_shell", ring: 2, atom_id: "Shell", params: {} }
+            ],
+            edges: [
+              { from_node: "r1_src", to_node: "r2_infuse", data_type: "Energy" },
+              { from_node: "r1_src", to_node: "r2_shell", data_type: "Energy" }
+            ],
+            subcircles: {},
+            host: { host_id: "alchemy_armor", caster_tier: "standard", sync_casters: 1, sync_desync_sec: 0.0 }
+          }
         }
       ];
     }
 
     // Export nhẹ ra globalThis để kiểm thử tự động bằng Node.js nếu chạy trong Node
     if (typeof window === "undefined") {
-      globalThis.__TRUEMAGIC_STUDIO__ = { buildPresets, compileAndSimulate, validateCircle, ATOMS, ELEMENTS };
+      globalThis.__TRUEMAGIC_STUDIO__ = { buildPresets, compileAndSimulate, compileAndSimulateStack, validateCircle, ATOMS, ELEMENTS };
       return;
     }
 
@@ -2414,6 +3037,11 @@
     const PRESETS = buildPresets();
     let activePresetIdx = 0;
     let currentCircle = JSON.parse(JSON.stringify(PRESETS[0].circle));
+    let currentStack = null;
+    let currentStackResult = null;
+    let stackViewMode = "tower"; // "tower" | 0 | 1 ...
+    let stack3DCam = { tiltY: 0.38, yaw: 0.0, spacing: 1.0, dragging: false, lastX: 0, lastY: 0, moved: false };
+    let stackFloorHitboxes = [];
     let currentResult = compileAndSimulate(currentCircle);
     let bandHitboxes = []; // { type: 'band'|'core'|'epicycle', node, cx, cy, rIn, rOut, aStart, aEnd, x, y, r }
     let hoveredNodeId = null;
@@ -2968,69 +3596,73 @@
       ctx.save();
       ctx.translate(x, y);
 
-      // 1. Quầng mực loang cổ thư siêu mỏng trong lòng khớp mở (KHÔNG đổ nền tối đục!)
-      if (node.atom_id === "InvertQuality") {
-        const wash = ctx.createRadialGradient(0, 0, rNode * 0.08, 0, 0, pR * 1.55);
-        wash.addColorStop(0, rawAccent + (g > 0.2 ? "38" : "22"));
-        wash.addColorStop(0.5, "rgba(232, 206, 150, 0.10)");
-        wash.addColorStop(1, "rgba(0, 0, 0, 0)");
-        ctx.fillStyle = wash;
-        ctx.beginPath(); ctx.arc(0, 0, pR * 1.55, 0, Math.PI * 2); ctx.fill();
-      } else {
-        const aura = ctx.createRadialGradient(0, 0, rNode * 0.1, 0, 0, pR * 1.15);
-        aura.addColorStop(0, rawAccent + (g > 0.2 ? "26" : "12"));
-        aura.addColorStop(1, "rgba(0, 0, 0, 0)");
-        ctx.fillStyle = aura;
-        ctx.beginPath(); ctx.arc(0, 0, pR * 1.15, 0, Math.PI * 2); ctx.fill();
-      }
+      // 1. Nền tối dịu ngay sau ký tự để ánh sáng vòng tròn không làm mờ ký tự
+      const darkPad = ctx.createRadialGradient(0, 0, rNode * 0.15, 0, 0, pR * 1.12);
+      darkPad.addColorStop(0, "rgba(7, 10, 18, 0.82)");
+      darkPad.addColorStop(0.68, "rgba(7, 10, 18, 0.45)");
+      darkPad.addColorStop(1, "rgba(7, 10, 18, 0)");
+      ctx.fillStyle = darkPad;
+      ctx.beginPath(); ctx.arc(0, 0, pR * 1.12, 0, Math.PI * 2); ctx.fill();
+
+      const brightGlyphCol = isPort ? "#7DD3FC" : (rawAccent || "#FDE047");
 
       if (node.ring === 1) {
-        // Tâm Vòng 1 (Nguồn Mana Chính / Cổng Đáy): song vòng trong suốt + lõi sáng khi niệm
-        bloomStroke(ctx, () => { traceCategoryFramePath(ctx, cat.shape, rNode); }, frameColor, mixA > 0.2 ? "#FFFFFF" : GRIMOIRE_INK.ivory, 1.45 + g * 0.65, 7 + g * 10, 0.94);
-        bloomStroke(ctx, () => { traceCategoryFramePath(ctx, cat.shape, rNode * 0.78); }, GRIMOIRE_INK.gold, null, 0.82, 3, 0.66 + g * 0.24);
+        // Tâm Vòng 1 (Nguồn Mana Chính / Cổng Đáy): vỏ bọc mảnh dịu, ký tự lõi bừng sáng sắc nét
         ctx.save();
-        ctx.shadowColor = rawAccent; ctx.shadowBlur = 4 + g * 7;
-        drawSpecPrimitives(ctx, ATOM_PRIMITIVES[node.atom_id], rNode * 0.70, glyphColor, "#FFFFFF", 1.32 + g * 0.22);
+        ctx.strokeStyle = frameColor;
+        ctx.globalAlpha = 0.55;
+        ctx.lineWidth = 1.1;
+        ctx.beginPath(); traceCategoryFramePath(ctx, cat.shape, rNode); ctx.stroke();
+        ctx.globalAlpha = 0.35;
+        ctx.lineWidth = 0.75;
+        ctx.beginPath(); traceCategoryFramePath(ctx, cat.shape, rNode * 0.80); ctx.stroke();
+        ctx.restore();
+
+        ctx.save();
+        ctx.shadowColor = brightGlyphCol; ctx.shadowBlur = 12 + g * 8;
+        drawSpecPrimitives(ctx, ATOM_PRIMITIVES[node.atom_id], rNode * 0.72, brightGlyphCol, "#FFFFFF", 2.0 + g * 0.3);
+        ctx.shadowColor = "#FFFFFF"; ctx.shadowBlur = 4;
+        drawSpecPrimitives(ctx, ATOM_PRIMITIVES[node.atom_id], rNode * 0.72, "#FFFFFF", "#FFFFFF", 1.15);
         ctx.restore();
       } else {
-        // 2. V2–V7: Khớp Dệt Vành Mở (Open Crescent Junctions — B) chuyển mượt sang Ngoặc Khắc Ánh Sáng (A) khi niệm!
+        // 2. V2–V7: Phần bọc ngoài mảnh, không phát sáng lóa để nhường toàn bộ điểm nhấn cho ký tự lõi
         ctx.save();
         ctx.rotate(midAngle);
-
-        // Lớp B (Nghỉ/Cổ Thư): 2 cung lưỡi liềm kép mở dọc quỹ đạo + chấm bút sắt
-        const span = 52 * Math.PI / 180;
-        const bAlpha = Math.max(0.28, 0.86 - mixA * 0.35);
+        const span = 50 * Math.PI / 180;
+        ctx.strokeStyle = frameColor;
+        ctx.globalAlpha = 0.42 + (isHovered ? 0.25 : 0);
+        ctx.lineWidth = 0.95;
         for (const side of [0, Math.PI]) {
-          bloomStroke(ctx, () => { ctx.arc(0, 0, pR, side - span, side + span); }, frameColor, GRIMOIRE_INK.ivory, 1.05 + g * 0.2, 4, bAlpha);
-          bloomStroke(ctx, () => { ctx.arc(0, 0, pR * 0.84, side - span * 0.76, side + span * 0.76); }, GRIMOIRE_INK.gold, null, 0.68, 2, bAlpha * 0.56);
+          ctx.beginPath(); ctx.arc(0, 0, pR, side - span, side + span); ctx.stroke();
           for (const dir of [-1, 1]) {
             const fa = side + dir * span;
-            ctx.fillStyle = GRIMOIRE_INK.ivory;
-            ctx.globalAlpha = bAlpha * 0.88;
-            ctx.beginPath(); ctx.arc(Math.cos(fa) * pR, Math.sin(fa) * pR, 1.3, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = GRIMOIRE_INK.brass;
+            ctx.beginPath(); ctx.arc(Math.cos(fa) * pR, Math.sin(fa) * pR, 1.1, 0, Math.PI * 2); ctx.fill();
           }
         }
-
-        // Lớp A (Niệm/Hover): Ngoặc Khắc Ánh Sáng gợi đúng hình học nhóm bừng sáng khi kích hoạt
-        if (mixA > 0.08 || isPort) {
-          const aAlpha = isPort ? Math.max(0.75, mixA) : mixA * 0.94;
-          bloomStroke(ctx, () => { traceOpenBrackets(ctx, cat.shape, rNode); }, frameColor, glyphColor, 1.25 + g * 0.45, 7 + g * 9, aAlpha);
+        if (isHovered || isPort) {
+          ctx.globalAlpha = 0.45;
+          ctx.lineWidth = 1.0;
+          ctx.beginPath(); traceOpenBrackets(ctx, cat.shape, rNode); ctx.stroke();
         }
         ctx.restore();
 
-        // 3. Ký hiệu lõi chuẩn từ truemagic_visuals_v0.1.json (ĐỨNG THẲNG TRỤC DỌC, hòa sắc cổ thư -> pastel sáng)
+        // 3. Ký hiệu lõi BỪNG SÁNG 2 LỚP (hào quang màu + lõi trắng sắc nét) — luôn đọc rõ bất kể vòng sáng cỡ nào
         ctx.save();
-        ctx.shadowColor = rawAccent;
-        ctx.shadowBlur = 3 + g * 7;
-        const primScale = rNode * 0.64;
+        const primScale = rNode * 0.68;
         if (node.atom_id === "Infuse") {
           const eid = (node.params && node.params.element) || "elem_fire";
           const eObj = ELEMENTS[eid] || ELEMENTS.elem_fire;
           const ePrims = ELEMENT_PRIMITIVES[eid] || ELEMENT_PRIMITIVES.elem_fire;
-          const triCol = hexOrRgbMix(GRIMOIRE_INK.ivory, eObj.hi, 0.25 + mixA * 0.75);
-          drawSpecPrimitives(ctx, ePrims, primScale, triCol, eObj.hi, 1.3 + g * 0.25);
+          ctx.shadowColor = eObj.color; ctx.shadowBlur = 13 + g * 8;
+          drawSpecPrimitives(ctx, ePrims, primScale, eObj.hi, eObj.hi, 2.1 + g * 0.35);
+          ctx.shadowColor = "#FFFFFF"; ctx.shadowBlur = 4;
+          drawSpecPrimitives(ctx, ePrims, primScale, "#FFFFFF", "#FFFFFF", 1.15);
         } else {
-          drawSpecPrimitives(ctx, ATOM_PRIMITIVES[node.atom_id], primScale, glyphColor, glyphColor, 1.22 + g * 0.22);
+          ctx.shadowColor = brightGlyphCol; ctx.shadowBlur = 12 + g * 8;
+          drawSpecPrimitives(ctx, ATOM_PRIMITIVES[node.atom_id], primScale, brightGlyphCol, "#FFFFFF", 2.0 + g * 0.3);
+          ctx.shadowColor = "#FFFFFF"; ctx.shadowBlur = 4;
+          drawSpecPrimitives(ctx, ATOM_PRIMITIVES[node.atom_id], primScale, "#FFFFFF", "#FFFFFF", 1.15);
         }
         ctx.restore();
       }
@@ -3066,48 +3698,51 @@
       const rOut = rMid + halfThick;
 
       ctx.save();
-      // Phớt hào quang siêu mỏng trong lòng viên nang (trong suốt, không che lưới hình học)
+      // Nền tối nhẹ trong lòng viên nang để ánh sáng vành không làm mờ ký tự
       ctx.beginPath();
       ctx.arc(cx, cy, rOut, sA, eA);
       ctx.arc(cx, cy, rIn, eA, sA, true);
       ctx.closePath();
-      ctx.fillStyle = rawAccent;
-      ctx.globalAlpha = 0.05 + mixA * 0.08;
+      ctx.fillStyle = "rgba(7, 10, 18, 0.72)";
       ctx.fill();
+
+      // Song cung bọc ngoài mảnh, không phát sáng lóa
+      ctx.strokeStyle = frameColor;
+      ctx.globalAlpha = 0.45 + (isHovered ? 0.25 : 0);
+      ctx.lineWidth = 1.0;
+      ctx.beginPath(); ctx.arc(cx, cy, rOut, sA, eA); ctx.stroke();
+      ctx.globalAlpha = 0.34 + (isHovered ? 0.20 : 0);
+      ctx.lineWidth = 0.85;
+      ctx.beginPath(); ctx.arc(cx, cy, rIn, sA, eA); ctx.stroke();
       ctx.globalAlpha = 1;
 
-      // Song cung đồng tâm mở thanh mảnh (mở thoáng 2 đầu tiếp tuyến dọc quỹ đạo)
-      bloomStroke(ctx, () => { ctx.arc(cx, cy, rOut, sA, eA); }, frameColor, GRIMOIRE_INK.ivory, 1.25 + g * 0.45, 5 + g * 8, 0.88 + g * 0.12);
-      bloomStroke(ctx, () => { ctx.arc(cx, cy, rIn, sA, eA); }, frameColor, null, 1.05 + g * 0.35, 4 + g * 6, 0.76 + g * 0.2);
-
-      // 2 chốt đồng (rivets r=3.5px) ở hai đầu viên nang (đúng đặc tả slot_geometry["2"])
-      const rivetR = Math.max(2.6, Math.min(3.6, halfThick * 0.22));
+      // 2 chốt đồng (rivets) ở hai đầu viên nang
+      const rivetR = Math.max(2.4, Math.min(3.2, halfThick * 0.20));
       for (const endA of [sA + 0.03, eA - 0.03]) {
         const rx = cx + Math.cos(endA) * rMid;
         const ry = cy + Math.sin(endA) * rMid;
         ctx.beginPath();
         ctx.arc(rx, ry, rivetR, 0, Math.PI * 2);
-        ctx.fillStyle = "#E6CFA0";
+        ctx.fillStyle = "rgba(230, 207, 160, 0.65)";
         ctx.fill();
-        ctx.strokeStyle = frameColor;
-        ctx.lineWidth = 0.9;
-        ctx.stroke();
       }
 
-      // Ký hiệu lõi chuẩn từ truemagic_visuals_v0.1.json tại tâm cung
+      // Ký hiệu lõi BỪNG SÁNG 2 LỚP tại tâm cung
       const mx = cx + Math.cos(midA) * rMid;
       const my = cy + Math.sin(midA) * rMid;
       let tangRot = midA + Math.PI / 2;
       const norm = normalizeAngle(tangRot);
       if (norm > Math.PI * 0.5 && norm < Math.PI * 1.5) tangRot += Math.PI;
 
+      const brightGlyphCol = isPort ? "#7DD3FC" : (rawAccent || "#FDE047");
       ctx.save();
       ctx.translate(mx, my);
       ctx.rotate(tangRot);
-      ctx.shadowColor = rawAccent;
-      ctx.shadowBlur = 3 + g * 6;
-      const primScale = Math.min(halfThick * 0.78, (rMid * (eA - sA)) * 0.32);
-      drawSpecPrimitives(ctx, ATOM_PRIMITIVES[node.atom_id], primScale, glyphColor, glyphColor, 1.25 + g * 0.2);
+      const primScale = Math.min(halfThick * 0.82, (rMid * (eA - sA)) * 0.34);
+      ctx.shadowColor = brightGlyphCol; ctx.shadowBlur = 12 + g * 8;
+      drawSpecPrimitives(ctx, ATOM_PRIMITIVES[node.atom_id], primScale, brightGlyphCol, "#FFFFFF", 2.0 + g * 0.3);
+      ctx.shadowColor = "#FFFFFF"; ctx.shadowBlur = 4;
+      drawSpecPrimitives(ctx, ATOM_PRIMITIVES[node.atom_id], primScale, "#FFFFFF", "#FFFFFF", 1.15);
       ctx.restore();
 
       if (isPort) {
@@ -3183,11 +3818,19 @@
         ctx.save();
         ctx.translate(Math.cos(a) * rad, Math.sin(a) * rad);
         ctx.rotate(-spinAngle);
+        ctx.fillStyle = "rgba(7, 10, 18, 0.78)";
+        ctx.beginPath(); ctx.arc(0, 0, 8.2 * st.scale, 0, Math.PI * 2); ctx.fill();
         if (sn.atom_id === "Infuse" && sn.params && ELEMENTS[sn.params.element]) {
           const eObj = ELEMENTS[sn.params.element];
-          drawSpecPrimitives(ctx, ELEMENT_PRIMITIVES[sn.params.element], 6.4 * st.scale, isActive ? eObj.color : GRIMOIRE_INK.ivory, eObj.hi, 1.1);
+          ctx.shadowColor = eObj.color; ctx.shadowBlur = 10;
+          drawSpecPrimitives(ctx, ELEMENT_PRIMITIVES[sn.params.element], 6.8 * st.scale, eObj.hi, "#FFFFFF", 1.75);
+          ctx.shadowColor = "#FFFFFF"; ctx.shadowBlur = 3;
+          drawSpecPrimitives(ctx, ELEMENT_PRIMITIVES[sn.params.element], 6.8 * st.scale, "#FFFFFF", "#FFFFFF", 1.0);
         } else {
-          drawSpecPrimitives(ctx, ATOM_PRIMITIVES[sn.atom_id], 6.4 * st.scale, glyphCol, glyphCol, 1.05);
+          ctx.shadowColor = rimCol; ctx.shadowBlur = 10;
+          drawSpecPrimitives(ctx, ATOM_PRIMITIVES[sn.atom_id], 6.8 * st.scale, rimCol, "#FFFFFF", 1.75);
+          ctx.shadowColor = "#FFFFFF"; ctx.shadowBlur = 3;
+          drawSpecPrimitives(ctx, ATOM_PRIMITIVES[sn.atom_id], 6.8 * st.scale, "#FFFFFF", "#FFFFFF", 1.0);
         }
         ctx.restore();
       });
@@ -3954,6 +4597,11 @@
       let shatterOverride = null;
       let spinFreeze = false;
       let spinSurgeMult = 1.0;
+      const isLivingAltarHost = Boolean(currentCircle.host && currentCircle.host.host_id === "living_altar_dragon");
+      let dragonAnimPhase = null; // "dragon_base" | "saintess_draw" | "clockwork_tick" | "synced_fire"
+      let saintessDrawProg = 1.0;
+      let dragonTickOffset = 0.0;
+      let clockworkFlash = 0.0;
       const breakRing = Math.min(maxUsedRing, Math.max(2, castAnim.breakRing || maxUsedRing));
 
       if (castAnim.running && castAnim.startMs === null) {
@@ -4016,21 +4664,64 @@
           syncCastButtonUI();
         }
       } else if (castAnim.running && !isInvalid) {
-        // Niệm liên tục VÔ HẠN: chuyển mượt từ B (Cổ Thư) -> A (Khắc Ánh Sáng Nguyên Tố) cho tới khi nhấn Dừng!
+        // Niệm liên tục VÔ HẠN: nếu là Tế Đàn Sống Cổ Long thì chạy hoạt ảnh 3 pha (Rồng -> Thánh Nữ vẽ màu đối lập -> Nhảy chốt đồng hồ -> Xả)
         shatterSim = null;
         const elapsed = Math.max(0, nowMs - castAnim.startMs);
-        const spreadMs = castAnim.spreadMs || 1400;
-        if (elapsed < spreadMs) {
-          const p = elapsed / spreadMs;
-          castWaveRing = 1 + p * (maxUsedRing - 0.55);
-          castFadeMult = 1.0;
-          spinSurgeMult = 1.0 + p * 1.05;
+        if (isLivingAltarHost) {
+          const p1Ms = 1050, p2Ms = 1300, p3Ms = 180;
+          if (elapsed < p1Ms) {
+            dragonAnimPhase = "dragon_base";
+            const p = elapsed / p1Ms;
+            castWaveRing = 1 + p * 3.4;
+            castFadeMult = 1.0;
+            spinSurgeMult = 0.85 + p * 0.35;
+            saintessDrawProg = 0.0;
+          } else if (elapsed < p1Ms + p2Ms) {
+            dragonAnimPhase = "saintess_draw";
+            const p = (elapsed - p1Ms) / p2Ms;
+            saintessDrawProg = p;
+            castWaveRing = 4.2 + p * (maxUsedRing - 4.0);
+            castFadeMult = 1.0;
+            spinSurgeMult = 0.55;
+          } else if (elapsed < p1Ms + p2Ms + p3Ms) {
+            dragonAnimPhase = "clockwork_tick";
+            const tp = (elapsed - p1Ms - p2Ms) / p3Ms;
+            saintessDrawProg = 1.0;
+            castWaveRing = maxUsedRing + 1;
+            castFadeMult = 1.0;
+            if (!currentResult.neural_backlash_warning) {
+              spinFreeze = true;
+              const snap = tp < 0.42 ? (1 - Math.pow(1 - tp / 0.42, 3)) * 1.12 : 1.0 + Math.exp(-(tp - 0.42) * 18) * 0.12;
+              dragonTickOffset = 0.24 * snap;
+              clockworkFlash = Math.max(0, 1 - tp * 1.45);
+            } else {
+              dragonTickOffset = Math.sin(tp * Math.PI * 10) * 0.09;
+              warnRedMix = 0.9;
+            }
+          } else {
+            dragonAnimPhase = "synced_fire";
+            const sustainMs = elapsed - (p1Ms + p2Ms + p3Ms);
+            saintessDrawProg = 1.0;
+            dragonTickOffset = currentResult.neural_backlash_warning ? 0 : 0.24;
+            castWaveRing = maxUsedRing + 2;
+            castFadeMult = 0.90 + 0.10 * Math.sin(sustainMs * 0.005);
+            spinSurgeMult = 2.05;
+            releaseWaveProgress = (sustainMs % 1400) / 1400;
+          }
         } else {
-          const sustainMs = elapsed - spreadMs;
-          castWaveRing = maxUsedRing + 2;
-          castFadeMult = 0.88 + 0.12 * Math.sin(sustainMs * 0.0045);
-          spinSurgeMult = 1.9;
-          releaseWaveProgress = (sustainMs % 1400) / 1400;
+          const spreadMs = castAnim.spreadMs || 1400;
+          if (elapsed < spreadMs) {
+            const p = elapsed / spreadMs;
+            castWaveRing = 1 + p * (maxUsedRing - 0.55);
+            castFadeMult = 1.0;
+            spinSurgeMult = 1.0 + p * 1.05;
+          } else {
+            const sustainMs = elapsed - spreadMs;
+            castWaveRing = maxUsedRing + 2;
+            castFadeMult = 0.88 + 0.12 * Math.sin(sustainMs * 0.0045);
+            spinSurgeMult = 1.9;
+            releaseWaveProgress = (sustainMs % 1400) / 1400;
+          }
         }
         for (let r = 1; r <= maxUsedRing; r++) {
           if (ringLockState.prevWave < r && castWaveRing >= r) ringLockState.ms[r] = nowMs;
@@ -4047,7 +4738,7 @@
         epicycleRot.idle += dtSec * ((EPICYCLE_STATES.idle.rotation_deg_per_sec * Math.PI) / 180);
         epicycleRot.active += dtSec * ((EPICYCLE_STATES.active.rotation_deg_per_sec * Math.PI) / 180);
       }
-      const rotT = spinState.rotTimeSec;
+      const rotT = spinState.rotTimeSec + dragonTickOffset;
 
       const jitterAmp = (shatterPhase === "aftermath" || shatterPhase === "recover") ? 0 : (tier.jitter || 0);
       const jx = jitterAmp > 0 ? Math.sin(tSec * 41.3) * jitterAmp * 0.55 : 0;
@@ -4386,23 +5077,84 @@
         for (let r = 2; r <= visibleRings; r++) {
           const list = nodesByRing[r] || [];
           const rGlow = getRingGlow(r);
-          for (const n of list) {
+          for (let nIdx = 0; nIdx < list.length; nIdx++) {
+            const n = list[nIdx];
             const anc = nodeAnchors[n.id];
             const atom = ATOMS[n.atom_id];
             if (!anc || !atom) continue;
             const isHovered = hoveredNodeId === n.id;
 
+            // Chế độ Tế Đàn Sống: Vành 5–7 là nét sửa/đảo/đổi chỗ của Thánh Nữ (màu đối lập Xanh Băng #38BDF8 + vẽ dần theo nét!)
+            const isSaintessNode = isLivingAltarHost && r >= 5;
+            const oppColor = "#38BDF8";
+            const drawCol = isSaintessNode ? oppColor : anc.color;
+            let nodeReveal = 1.0;
+
+            if (isSaintessNode && castAnim.running && dragonAnimPhase) {
+              const slotStart = ((r - 5) * 0.26) + (nIdx * 0.11);
+              const slotDur = 0.30;
+              nodeReveal = Math.max(0, Math.min(1, (saintessDrawProg - slotStart) / slotDur));
+
+              if (dragonAnimPhase === "dragon_base" || dragonAnimPhase === "saintess_draw") {
+                const ghostAlpha = dragonAnimPhase === "dragon_base" ? 0.58 : Math.max(0, (1 - nodeReveal) * 0.65);
+                if (ghostAlpha > 0.03) {
+                  const rad = getRingRadius(r);
+                  const oldA = anc.midAngle - 0.42;
+                  const gx = cx + Math.cos(oldA) * rad;
+                  const gy = cy + Math.sin(oldA) * rad;
+                  ctx.save();
+                  ctx.globalAlpha = ghostAlpha;
+                  drawSingleSlotNode(ctx, gx, gy, n, nodeRadius * 0.92, "#FF5A26", 0.35, false, oldA);
+                  if (dragonAnimPhase === "saintess_draw" && nodeReveal > 0.02 && nodeReveal < 0.98) {
+                    const mx = gx + (anc.x - gx) * nodeReveal;
+                    const my = gy + (anc.y - gy) * nodeReveal;
+                    ctx.globalAlpha = 0.85;
+                    ctx.strokeStyle = oppColor;
+                    ctx.lineWidth = 1.6;
+                    ctx.setLineDash([4, 3]);
+                    ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(mx, my); ctx.stroke();
+                    ctx.setLineDash([]);
+                    ctx.beginPath(); ctx.arc(mx, my, 4.2, 0, Math.PI * 2);
+                    ctx.fillStyle = "#FFFFFF"; ctx.shadowColor = oppColor; ctx.shadowBlur = 12; ctx.fill();
+                  }
+                  ctx.restore();
+                }
+              }
+              if (nodeReveal <= 0.02) continue;
+            }
+
+            ctx.save();
+            if (isSaintessNode && nodeReveal < 1.0) {
+              ctx.globalAlpha = nodeReveal;
+              ctx.beginPath();
+              ctx.moveTo(anc.x, anc.y);
+              ctx.arc(anc.x, anc.y, nodeRadius * 2.4, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * nodeReveal);
+              ctx.closePath();
+              ctx.clip();
+            }
+
             if (n.atom_id === "Invoke" && n.params && currentCircle.subcircles[n.params.subcircle_id]) {
               const sc = currentCircle.subcircles[n.params.subcircle_id];
-              const isEpActive = (rGlow > 0.15) || isHovered;
-              const epR = drawEpicycleSubcircle(ctx, anc.x, anc.y, sc, isEpActive, anc.color, anc.core);
+              const isEpActive = (rGlow > 0.15) || isHovered || (isSaintessNode && nodeReveal > 0.5);
+              const epR = drawEpicycleSubcircle(ctx, anc.x, anc.y, sc, isEpActive, drawCol, isSaintessNode ? "#E0F2FE" : anc.core);
               bandHitboxes.unshift({ type: "epicycle", node: n, x: anc.x, y: anc.y, r: epR });
             } else if (atom.slots >= 2) {
-              drawDoubleArcCapsuleNode(ctx, cx, cy, anc.rMid, anc.aStart, anc.aEnd, capsuleHalfThick, n, anc.color, rGlow, isHovered);
+              drawDoubleArcCapsuleNode(ctx, cx, cy, anc.rMid, anc.aStart, anc.aEnd, capsuleHalfThick, n, drawCol, Math.max(rGlow, isSaintessNode ? 0.65 : 0), isHovered);
               bandHitboxes.push({ type: "band", node: n, cx, cy, rIn: anc.rMid - capsuleHalfThick, rOut: anc.rMid + capsuleHalfThick, aStart: anc.aStart, aEnd: anc.aEnd });
             } else {
-              drawSingleSlotNode(ctx, anc.x, anc.y, n, nodeRadius, anc.color, rGlow, isHovered, anc.midAngle);
+              drawSingleSlotNode(ctx, anc.x, anc.y, n, nodeRadius, drawCol, Math.max(rGlow, isSaintessNode ? 0.65 : 0), isHovered, anc.midAngle);
               bandHitboxes.push({ type: "core", node: n, cx: anc.x, cy: anc.y, r: nodeRadius + 4 });
+            }
+            ctx.restore();
+
+            if (isSaintessNode && nodeReveal > 0.03 && nodeReveal < 0.98) {
+              const penA = -Math.PI / 2 + Math.PI * 2 * nodeReveal;
+              const px = anc.x + Math.cos(penA) * (nodeRadius * 0.95);
+              const py = anc.y + Math.sin(penA) * (nodeRadius * 0.95);
+              ctx.save();
+              ctx.beginPath(); ctx.arc(px, py, 3.8, 0, Math.PI * 2);
+              ctx.fillStyle = "#FFFFFF"; ctx.shadowColor = oppColor; ctx.shadowBlur = 14; ctx.fill();
+              ctx.restore();
             }
 
             // Tia bùng chuyển pha tại InvertQuality khi sóng niệm vừa khóa tầng r
@@ -4446,9 +5198,13 @@
       }
 
       // 7. Sóng xung kích phóng phép (niệm liên tục) hoặc VỤ NỔ VỠ VÒNG CÓ LỰC (shatter)
+      if (clockworkFlash > 0.02) {
+        bloomStroke(ctx, () => { ctx.arc(cx, cy, rSealOut + (1 - clockworkFlash) * 24, 0, Math.PI * 2); }, "#38BDF8", "#FFFFFF", 3.6 * clockworkFlash, 24, clockworkFlash * 0.95);
+      }
       if (releaseWaveProgress >= 0 && releaseWaveProgress <= 1) {
         const waveR = rSealOut + releaseWaveProgress * 46;
-        bloomStroke(ctx, () => { ctx.arc(cx, cy, waveR, 0, Math.PI * 2); }, globalColor, "#FFFFFF", 2.3 * (1 - releaseWaveProgress * 0.55), 16, (1 - releaseWaveProgress) * 0.82);
+        const waveCol = isLivingAltarHost ? "#38BDF8" : globalColor;
+        bloomStroke(ctx, () => { ctx.arc(cx, cy, waveR, 0, Math.PI * 2); }, waveCol, "#FFFFFF", 2.3 * (1 - releaseWaveProgress * 0.55), 16, (1 - releaseWaveProgress) * 0.82);
       }
 
       if (impactFlash > 0.02) {
@@ -4493,7 +5249,33 @@
       // 9. Hiệu ứng bất ổn 5 cấp U + vết nứt kính vỡ
       drawInstabilityEffects(ctx, cx, cy, coreR, rSealOut, tier, tSec, heatBreath, shatterOverride, rBreakOut);
 
-      // 10. Cảnh báo trực quan trên Canvas khi vòng phép có lỗi biên dịch
+      // 10. Cảnh báo trực quan trên Canvas khi vòng phép có lỗi biên dịch hoặc Cháy Thần Kinh v0.2
+      if (currentResult.neural_backlash_warning && !isInvalid) {
+        ctx.save();
+        const pulse = 0.55 + 0.45 * Math.sin(tSec * 9.0);
+        // Vòng xung điện đỏ cảnh báo ý thức Cổ Long tràn ngược
+        bloomStroke(ctx, () => {
+          ctx.arc(cx, cy, rSealOut + 10 + pulse * 6, 0, Math.PI * 2);
+        }, "#EF4444", "#FECACA", 2.2, 18, 0.55 + pulse * 0.35);
+        for (let k = 0; k < 6; k++) {
+          const a = tSec * 1.4 + (k * Math.PI) / 3;
+          const x0 = cx + Math.cos(a) * (rSealOut * 0.72), y0 = cy + Math.sin(a) * (rSealOut * 0.72);
+          const xm = cx + Math.cos(a + 0.14) * (rSealOut * 0.90), ym = cy + Math.sin(a + 0.14) * (rSealOut * 0.90);
+          const x1 = cx + Math.cos(a - 0.06) * (rSealOut + 14), y1 = cy + Math.sin(a - 0.06) * (rSealOut + 14);
+          bloomStroke(ctx, () => {
+            ctx.moveTo(x0, y0); ctx.lineTo(xm, ym); ctx.lineTo(x1, y1);
+          }, "#EF4444", "#FFFFFF", 1.5, 10, 0.45 + pulse * 0.45);
+        }
+        ctx.fillStyle = "rgba(127, 29, 29, 0.90)";
+        ctx.strokeStyle = "#EF4444";
+        ctx.lineWidth = 1.4;
+        const bw = 310, bh = 28;
+        ctx.beginPath(); ctx.roundRect(cx - bw / 2, 16, bw, bh, 6); ctx.fill(); ctx.stroke();
+        ctx.font = '700 11.5px "Be Vietnam Pro", sans-serif';
+        ctx.fillStyle = "#FEE2E2"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText("⚡ CẢNH BÁO CHÁY THẦN KINH — LỆCH NHỊP CỔ LONG!", cx, 30);
+        ctx.restore();
+      }
       if (isInvalid) {
         ctx.save();
         ctx.fillStyle = "rgba(127, 29, 29, 0.88)";
@@ -4507,8 +5289,180 @@
         ctx.restore();
       }
 
+      // 11. Chế độ hiển thị Tháp Vòng 3D Xếp Chồng (v0.2)
+      if (currentStack && stackViewMode === "tower") {
+        ctx.restore();
+        drawVerticalStackTower(ctx, W, H, tSec, currentStack, currentStackResult);
+        requestAnimationFrame(renderCanvas);
+        return;
+      }
+
       ctx.restore();
       requestAnimationFrame(renderCanvas);
+    }
+
+    function drawVerticalStackTower(ctx, W, H, tSec, stack, stackRes) {
+      ctx.save();
+      ctx.clearRect(0, 0, W, H);
+      const cx = W * 0.44;
+      const floors = stack.floors || [];
+      const n = floors.length;
+      const tiltY = Math.max(0.16, Math.min(0.88, stack3DCam.tiltY));
+      const yaw = stack3DCam.yaw;
+      const spacingMult = Math.max(0.60, Math.min(1.45, stack3DCam.spacing));
+
+      // Tự cân tỷ lệ đường kính vòng theo số tầng (2 tầng to rộng, 5 tầng thanh thoát tách bạch)
+      const baseSpan = Math.min(W * 0.34, H * (n <= 2 ? 0.30 : 0.23));
+      const totalSpanY = Math.min(H * 0.68, (n - 1) * (n <= 2 ? 210 : 102) * spacingMult);
+      const yMid = H * 0.53;
+      const yBottom = yMid + totalSpanY * 0.5;
+      const yTop = yMid - totalSpanY * 0.5;
+
+      const floorCoords = floors.map((_, i) => ({
+        x: cx,
+        y: n > 1 ? yBottom - (i / (n - 1)) * (yBottom - yTop) : yMid
+      }));
+      stackFloorHitboxes = [];
+
+      // Trục năng lượng mảnh nối giữa các vòng xếp chồng (KHÔNG vẽ tháp đá)
+      if (n >= 2) {
+        const p0 = floorCoords[0], p1 = floorCoords[n - 1];
+        const ok = stackRes && stackRes.success;
+        const beamCol = ok ? "#F59E0B" : "#EF4444";
+        ctx.save();
+        ctx.strokeStyle = beamCol;
+        ctx.globalAlpha = 0.25;
+        ctx.lineWidth = 1.2;
+        ctx.setLineDash([4, 6]);
+        ctx.beginPath(); ctx.moveTo(p0.x, p0.y); ctx.lineTo(p1.x, p1.y); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.restore();
+
+        // Hạt năng lượng chạy dọc từ TopPort tầng dưới lên BottomPort tầng trên
+        const particleCount = Math.max(6, n * 3);
+        for (let k = 0; k < particleCount; k++) {
+          const frac = ((tSec * 0.55 + k / particleCount) % 1);
+          const py = p0.y - frac * (p0.y - p1.y);
+          const px = cx + Math.sin(frac * Math.PI * n * 2 + tSec * 3.2) * 5.5;
+          ctx.beginPath();
+          ctx.arc(px, py, 2.8, 0, Math.PI * 2);
+          ctx.fillStyle = "#FFFFFF";
+          ctx.shadowColor = beamCol;
+          ctx.shadowBlur = 10;
+          ctx.fill();
+        }
+        ctx.shadowBlur = 0;
+      }
+
+      // Vẽ từng vòng phép hoàn chỉnh xếp cách nhau theo chiều dọc (từ dưới lên trên)
+      floors.forEach((floor, idx) => {
+        const fc = floorCoords[idx];
+        const fres = stackRes && stackRes.floor_results ? stackRes.floor_results[idx] : null;
+        const maxR = Math.max(2, ...floor.nodes.map((nd) => nd.ring));
+        const elemKeys = fres && fres.element_shares ? Object.keys(fres.element_shares) : [];
+        const mainCol = elemKeys.length && ELEMENTS[elemKeys[0]] ? ELEMENTS[elemKeys[0]].color : "#C8A86B";
+        const rot = yaw + tSec * (idx % 2 === 0 ? 0.26 : -0.22);
+
+        stackFloorHitboxes.push({ idx, x: fc.x, y: fc.y, rx: baseSpan * 1.04, ry: Math.max(22, baseSpan * tiltY * 1.06) });
+
+        // 1. Vành tròn & dây dẫn trong mặt phẳng nghiêng 3D
+        ctx.save();
+        ctx.translate(fc.x, fc.y);
+        ctx.scale(1, tiltY);
+
+        const grad = ctx.createRadialGradient(0, 0, 6, 0, 0, baseSpan * 1.08);
+        grad.addColorStop(0, mainCol + "26");
+        grad.addColorStop(0.7, mainCol + "0a");
+        grad.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = grad;
+        ctx.beginPath(); ctx.arc(0, 0, baseSpan * 1.08, 0, Math.PI * 2); ctx.fill();
+
+        const nodePos2D = {};
+        for (let r = 1; r <= maxR; r++) {
+          const rad = r === 1 ? baseSpan * 0.16 : ((r - 0.5) / maxR) * baseSpan;
+          ctx.strokeStyle = r === maxR ? mainCol : "rgba(200, 168, 107, 0.55)";
+          ctx.lineWidth = r === maxR ? 1.8 : 1.0;
+          ctx.shadowColor = mainCol;
+          ctx.shadowBlur = r === maxR ? 10 : 3;
+          ctx.beginPath(); ctx.arc(0, 0, rad, 0, Math.PI * 2); ctx.stroke();
+          ctx.shadowBlur = 0;
+
+          const rNodes = floor.nodes.filter((nd) => nd.ring === r);
+          rNodes.forEach((nd, ni) => {
+            const a = rot + (ni / Math.max(1, rNodes.length)) * Math.PI * 2 + (r * 0.45);
+            const lx = r === 1 ? 0 : Math.cos(a) * rad;
+            const ly = r === 1 ? 0 : Math.sin(a) * rad;
+            nodePos2D[nd.id] = { lx, ly, sx: fc.x + lx, sy: fc.y + ly * tiltY, nd };
+          });
+        }
+
+        // Dây dẫn nội bộ mảnh
+        for (const e of (floor.edges || [])) {
+          const pA = nodePos2D[e.from_node], pB = nodePos2D[e.to_node];
+          if (!pA || !pB) continue;
+          ctx.strokeStyle = e.data_type === "Energy" ? mainCol : "#34D399";
+          ctx.globalAlpha = e.data_type === "Energy" ? 0.52 : 0.35;
+          ctx.lineWidth = e.data_type === "Energy" ? 1.2 : 0.8;
+          ctx.beginPath(); ctx.moveTo(pA.lx, pA.ly); ctx.lineTo(pB.lx, pB.ly); ctx.stroke();
+        }
+        ctx.globalAlpha = 1;
+        ctx.restore();
+
+        // 2. Vẽ các ký hiệu nguyên tử ĐỨNG THẲNG & BỪNG SÁNG SẮC NÉT trên từng vòng
+        for (const item of Object.values(nodePos2D)) {
+          const nd = item.nd;
+          const isPort = nd.atom_id === "TopPort" || nd.atom_id === "BottomPort";
+          const gCol = isPort ? "#7DD3FC" : mainCol;
+          const gScale = Math.max(6.2, Math.min(9.5, baseSpan * 0.056));
+          ctx.save();
+          ctx.translate(item.sx, item.sy);
+          // Nền tối dịu sau ký tự để không bị mờ
+          ctx.fillStyle = "rgba(7, 10, 18, 0.80)";
+          ctx.beginPath(); ctx.arc(0, 0, gScale * 1.15, 0, Math.PI * 2); ctx.fill();
+          const prims = (nd.atom_id === "Infuse" && nd.params && ELEMENT_PRIMITIVES[nd.params.element])
+            ? ELEMENT_PRIMITIVES[nd.params.element]
+            : ATOM_PRIMITIVES[nd.atom_id];
+          if (prims) {
+            ctx.shadowColor = gCol; ctx.shadowBlur = 10;
+            drawSpecPrimitives(ctx, prims, gScale, gCol, "#FFFFFF", 1.75);
+            ctx.shadowColor = "#FFFFFF"; ctx.shadowBlur = 3;
+            drawSpecPrimitives(ctx, prims, gScale, "#FFFFFF", "#FFFFFF", 1.0);
+          }
+          ctx.restore();
+        }
+
+        // 3. Nhãn tầng bên phải (click vào vòng hoặc nhãn để soi riêng 2D)
+        ctx.save();
+        const labelX = Math.min(W - 198, fc.x + baseSpan + 20);
+        ctx.strokeStyle = mainCol;
+        ctx.globalAlpha = 0.35;
+        ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(fc.x + baseSpan + 4, fc.y); ctx.lineTo(labelX - 6, fc.y); ctx.stroke();
+        ctx.globalAlpha = 1;
+        ctx.font = '700 11.5px "Be Vietnam Pro", sans-serif';
+        ctx.fillStyle = mainCol;
+        ctx.textAlign = "left";
+        ctx.fillText(`Vòng ${idx + 1} · ${floor.name_vi.replace(/^Tầng \d+:\s*/, "")}`, labelX, fc.y - 4);
+        ctx.font = '500 10.5px "JetBrains Mono", monospace';
+        ctx.fillStyle = "#CBD5E1";
+        if (fres) {
+          ctx.fillText(`U=${fres.load_ratio_u.toFixed(3)} · E=${fres.effective_energy.toFixed(1)}`, labelX, fc.y + 11);
+        }
+        ctx.restore();
+      });
+
+      // Thanh hướng dẫn 3D gọn trên đỉnh Canvas
+      ctx.fillStyle = "rgba(15, 23, 42, 0.84)";
+      ctx.strokeStyle = "rgba(200, 168, 107, 0.45)";
+      ctx.lineWidth = 1.1;
+      const bw = Math.min(W - 32, 460);
+      ctx.beginPath(); ctx.roundRect(W / 2 - bw / 2, 14, bw, 26, 6); ctx.fill(); ctx.stroke();
+      ctx.font = '600 11px "Be Vietnam Pro", sans-serif';
+      ctx.fillStyle = "#E6CFA0";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ 3D XẾP CHỒNG · Kéo chuột xoay/nghiêng · Cuộn chỉnh giãn cách · Click vòng để soi 2D", W / 2, 27);
+      ctx.restore();
     }
 
     // =========================================================================
@@ -4582,10 +5536,22 @@
       PRESETS.forEach((p, idx) => {
         const btn = document.createElement("button");
         btn.className = "preset-btn" + (idx === activePresetIdx ? " active" : "");
-        btn.innerHTML = `<span class="preset-tag">${p.shortTag}</span>${p.shortName}`;
+        const pEn = currentLang === "en" && PRESET_EN[p.circle ? p.circle.id : (p.stack ? p.stack.id : "")];
+        const tag = pEn ? pEn.tag : p.shortTag;
+        const name = pEn ? pEn.name : p.shortName;
+        btn.innerHTML = `<span class="preset-tag">${escapeHtml(tag)}</span>${escapeHtml(name)}`;
         btn.addEventListener("click", () => {
           activePresetIdx = idx;
-          currentCircle = JSON.parse(JSON.stringify(p.circle));
+          if (p.isStack && p.stack) {
+            currentStack = JSON.parse(JSON.stringify(p.stack));
+            stackViewMode = "tower";
+            currentCircle = JSON.parse(JSON.stringify(currentStack.floors[0]));
+            currentCircle.host = JSON.parse(JSON.stringify(currentStack.host));
+          } else {
+            currentStack = null;
+            currentStackResult = null;
+            currentCircle = JSON.parse(JSON.stringify(p.circle));
+          }
           castAnim.running = false;
           syncCastButtonUI();
           syncControlsFromCircle();
@@ -4596,12 +5562,15 @@
     }
 
     function syncControlsFromCircle() {
-      const host = currentCircle.host || { host_id: "hand_cast", caster_tier: "standard", sync_casters: 1 };
+      const host = currentCircle.host || { host_id: "hand_cast", caster_tier: "standard", sync_casters: 1, sync_desync_sec: 0 };
       document.getElementById("manaRange").value = Math.min(200, Math.max(10, currentCircle.mana_main));
       document.getElementById("manaInput").value = currentCircle.mana_main;
       document.getElementById("hostSelect").value = host.host_id;
       document.getElementById("tierSelect").value = host.caster_tier;
       document.getElementById("syncSelect").value = String(host.sync_casters);
+      const dv = Number(host.sync_desync_sec || 0);
+      document.getElementById("desyncRange").value = dv;
+      document.getElementById("desyncVal").textContent = `${dv.toFixed(2)}s`;
     }
 
     function autoConnectNewNode(newNode) {
@@ -4638,7 +5607,9 @@
 
         const head = document.createElement("div");
         head.className = "ring-card-head";
-        head.innerHTML = `<span>Vòng ${r}</span><div class="ring-head-right"><span class="slot-badge ${isOverflow ? "overflow" : ""}">${usedSlots} / ${cap} ô</span><button class="btn-ring-toggle ${isOpen ? "open" : ""}" title="${isOpen ? "Thu gọn" : "Thêm nguyên tử vào Vòng " + r}">${isOpen ? "−" : "+"}</button></div>`;
+        const ringLbl = currentLang === "en" ? `Ring ${r}` : `Vòng ${r}`;
+        const slotLbl = currentLang === "en" ? `${usedSlots} / ${cap} slots` : `${usedSlots} / ${cap} ô`;
+        head.innerHTML = `<span>${ringLbl}</span><div class="ring-head-right"><span class="slot-badge ${isOverflow ? "overflow" : ""}">${slotLbl}</span><button class="btn-ring-toggle ${isOpen ? "open" : ""}" title="${isOpen ? (currentLang === "en" ? "Collapse" : "Thu gọn") : (currentLang === "en" ? "Add atom to Ring " + r : "Thêm nguyên tử vào Vòng " + r)}">${isOpen ? "−" : "+"}</button></div>`;
         head.querySelector(".btn-ring-toggle").addEventListener("click", () => {
           expandedRing = expandedRing === r ? null : r;
           renderRingEditors();
@@ -4648,18 +5619,18 @@
         const chips = document.createElement("div");
         chips.className = "chip-list";
         if (!rNodes.length) {
-          chips.innerHTML = `<span class="muted-empty">Trống</span>`;
+          chips.innerHTML = `<span class="muted-empty">${currentLang === "en" ? "Empty" : "Trống"}</span>`;
         } else {
           for (const n of rNodes) {
             const atom = ATOMS[n.atom_id];
             const chip = document.createElement("span");
             chip.className = "node-chip";
             let extra = "";
-            if (n.params && n.params.element && ELEMENTS[n.params.element]) extra += ` · ${ELEMENTS[n.params.element].name_vi}`;
-            if (n.params && n.params.axis) extra += ` · ${n.params.axis === "heat" ? "Nhiệt" : "Kết Cấu"}`;
+            if (n.params && n.params.element && ELEMENTS[n.params.element]) extra += ` · ${elemLabel(n.params.element)}`;
+            if (n.params && n.params.axis) extra += ` · ${n.params.axis === "heat" ? (currentLang === "en" ? "Heat" : "Nhiệt") : (currentLang === "en" ? "Texture" : "Kết Cấu")}`;
             if (n.atom_id === "src_boost" && n.params) extra += ` (+${n.params.mana_boost || 0})`;
             if (atom && atom.category === "port") extra += " [v0.2]";
-            chip.innerHTML = `<span>${escapeHtml(atom ? atom.name_vi : n.atom_id)}${escapeHtml(extra)}</span><button class="chip-del" title="Xóa nút">×</button>`;
+            chip.innerHTML = `<span>${escapeHtml(atomLabel(n.atom_id))}${escapeHtml(extra)}</span><button class="chip-del" title="${currentLang === "en" ? "Remove" : "Xóa nút"}">×</button>`;
             chip.querySelector(".chip-del").addEventListener("click", () => {
               currentCircle.nodes = currentCircle.nodes.filter((x) => x.id !== n.id);
               currentCircle.edges = currentCircle.edges.filter((e) => e.from_node !== n.id && e.to_node !== n.id);
@@ -4682,9 +5653,9 @@
           const opt = document.createElement("option");
           opt.value = aid;
           const v02Tag = a.category === "port" ? " [v0.2]" : "";
-          const dupTag = existingAtomIds.has(aid) ? " · đã có" : "";
-          const overTag = (usedSlots + a.slots > cap) ? " · vượt ô" : "";
-          opt.textContent = `${a.name_vi} (${a.slots} ô)${v02Tag}${dupTag}${overTag}`;
+          const dupTag = existingAtomIds.has(aid) ? (currentLang === "en" ? " · exists" : " · đã có") : "";
+          const overTag = (usedSlots + a.slots > cap) ? (currentLang === "en" ? " · full" : " · vượt ô") : "";
+          opt.textContent = `${atomLabel(aid)} (${a.slots} ${currentLang === "en" ? "sl" : "ô"})${v02Tag}${dupTag}${overTag}`;
           selAtom.appendChild(opt);
         }
 
@@ -4773,21 +5744,120 @@
       const r = currentResult;
       const tier = r.instability_tier || { color: "#EF4444", name_vi: r.instability_state };
 
-      document.getElementById("activeSpellTitle").textContent = currentCircle.name_vi;
-      document.getElementById("activeSpellSub").textContent = `${r.rings_count} vòng · ${currentCircle.nodes.length} nút · ${currentCircle.edges.length} dây dẫn`;
+      document.getElementById("activeSpellTitle").textContent = currentStack && stackViewMode === "tower" ? currentStack.name_vi : currentCircle.name_vi;
+      document.getElementById("activeSpellSub").textContent = currentStack && stackViewMode === "tower"
+        ? `${currentStack.floors.length} vòng xếp chồng dọc · Chế độ 3D`
+        : `${r.rings_count} vòng · ${currentCircle.nodes.length} nút · ${currentCircle.edges.length} dây dẫn`;
+
+      const stackBar = document.getElementById("stackToolbarBar");
+      if (currentStack) {
+        stackBar.style.display = "flex";
+        stackBar.innerHTML = [
+          `<button class="stack-tab-btn ${stackViewMode === "tower" ? "active" : ""}" data-top-stack="tower">✦ 3D Xếp Chồng</button>`,
+          ...currentStack.floors.map((_, i) => `<button class="stack-tab-btn ${stackViewMode === i ? "active" : ""}" data-top-stack="${i}">Soi Vòng ${i + 1}</button>`)
+        ].join("");
+        stackBar.querySelectorAll("[data-top-stack]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const v = btn.getAttribute("data-top-stack");
+            stackViewMode = v === "tower" ? "tower" : Number(v);
+            if (stackViewMode !== "tower" && currentStack.floors[stackViewMode]) {
+              currentCircle = JSON.parse(JSON.stringify(currentStack.floors[stackViewMode]));
+              currentCircle.host = JSON.parse(JSON.stringify(currentStack.host));
+            }
+            recomputeAndRenderUI();
+          });
+        });
+      } else {
+        stackBar.style.display = "none";
+        stackBar.innerHTML = "";
+      }
 
       const uEl = document.getElementById("metricU");
       const pill = document.getElementById("metricStatePill");
       const bar = document.getElementById("uBarFill");
       uEl.textContent = r.load_ratio_u.toFixed(3);
       uEl.style.color = tier.color;
-      pill.textContent = r.instability_state;
+      pill.textContent = currentLang === "en" ? (STATE_EN[r.instability_id] || r.instability_state) : r.instability_state;
       pill.style.color = tier.color;
       pill.style.borderColor = tier.color;
       bar.style.width = `${Math.min(100, (r.load_ratio_u / 1.6) * 100)}%`;
       bar.style.backgroundColor = tier.color;
 
       document.getElementById("aetherBanner").classList.toggle("show", Boolean(r.aether_activated));
+
+      // TrueMagic v0.2 Telemetry Box (Tế Đàn Sống, Giả Kim, Tháp Vòng)
+      const v02Box = document.getElementById("v02TelemetryBox");
+      const host = currentCircle.host || {};
+      const hostCfg = FORMULAS.hosts[host.host_id] || FORMULAS.hosts.hand_cast;
+      const v02Parts = [];
+      if (currentStack && currentStackResult) {
+        const sr = currentStackResult;
+        v02Parts.push(`
+          <div class="v02-box-title">
+            <span>🗼 THÁP VÒNG XẾP CHỒNG (${currentStack.floors.length} TẦNG)</span>
+            <span style="font-family:var(--font-mono);">${sr.success ? `E_cuối ${sr.final_effective_energy}` : "LỖI THÁP"}</span>
+          </div>
+          <div class="stack-switch">
+            <button class="stack-tab-btn ${stackViewMode === "tower" ? "active" : ""}" data-stack-view="tower">Toàn Tháp 3D</button>
+            ${currentStack.floors.map((fl, i) => `<button class="stack-tab-btn ${stackViewMode === i ? "active" : ""}" data-stack-view="${i}">Tầng ${i + 1}</button>`).join("")}
+          </div>
+          ${sr.success ? `<div style="color:var(--text-muted);font-size:11px;">Truyền dọc: ${sr.total_mana_in} → <strong style="color:var(--brass-light);">${sr.final_effective_energy}</strong> · Đỉnh U: <strong>${sr.peak_load_ratio_u.toFixed(3)}</strong> · Tổng: ${sr.total_cast_time_sec.toFixed(2)}s</div>` : ""}
+        `);
+      }
+      if (hostCfg.is_living_altar && r.success) {
+        const dg = r.dragon_load_g || 0;
+        const cg = r.delta_g_caster || 0;
+        const sumG = Math.max(0.01, dg + cg);
+        const pctDragon = Math.round((dg / sumG) * 100);
+        const pctCaster = 100 - pctDragon;
+        v02Parts.push(`
+          <div class="v02-box-title">
+            <span>🐉 TẾ ĐÀN SỐNG — PHÂN BỔ TẢI ΔG</span>
+            <span style="font-family:var(--font-mono);">Cửa sổ 0.25s</span>
+          </div>
+          <div class="delta-bar">
+            <div class="delta-seg-dragon" style="width:${pctDragon}%;" title="Cổ Long gánh"></div>
+            <div class="delta-seg-caster" style="width:${pctCaster}%;" title="Pháp sư gánh ΔG"></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:10.5px;font-family:var(--font-mono);">
+            <span style="color:#fbbf24;">Cổ Long: ${dg.toFixed(2)} G (${pctDragon}%)</span>
+            <span style="color:#38bdf8;">Pháp sư ΔG: ${cg.toFixed(2)} G (${pctCaster}%)</span>
+          </div>
+        `);
+      }
+      if (r.neural_backlash_warning) {
+        v02Parts.push(`<div class="neural-alert">⚡ CHÁY THẦN KINH — Lệch nhịp Người–Rồng vượt 0.25s! (+${(r.sync_desync_penalty_g || 0).toFixed(2)} G)</div>`);
+      } else if (r.sync_desync_penalty_g > 0) {
+        v02Parts.push(`<div class="neural-alert" style="background:rgba(245,158,11,0.18);border-color:#f59e0b;color:#fde68a;">⚠ LỆCH PHA ĐỒNG NIỆM (+${r.sync_desync_penalty_g.toFixed(2)} G)</div>`);
+      }
+      if (hostCfg.is_alchemy && r.success) {
+        v02Parts.push(`
+          <div class="v02-box-title">
+            <span>⚒ GIẢ KIM VẬT PHẨM (${escapeHtml(hostCfg.name_vi)})</span>
+            <span style="font-family:var(--font-mono);">Trần ${hostCfg.max_rings} vòng</span>
+          </div>
+          <div style="color:var(--text-muted);font-size:11px;">Độ bền ước tính: <strong style="color:${r.alchemy_uses_remaining === 0 ? "#ef4444" : "#34d399"};">${r.alchemy_uses_remaining} lần dùng</strong> · Suy hao: <strong>${((r.alchemy_decay_per_use || 0) * 100).toFixed(1)}%/lần</strong></div>
+        `);
+      }
+      if (v02Parts.length) {
+        v02Box.style.display = "flex";
+        v02Box.innerHTML = v02Parts.join("");
+        v02Box.querySelectorAll("[data-stack-view]").forEach((b) => {
+          b.addEventListener("click", () => {
+            const v = b.getAttribute("data-stack-view");
+            stackViewMode = v === "tower" ? "tower" : Number(v);
+            if (stackViewMode !== "tower" && currentStack && currentStack.floors[stackViewMode]) {
+              currentCircle = JSON.parse(JSON.stringify(currentStack.floors[stackViewMode]));
+              currentCircle.host = JSON.parse(JSON.stringify(currentStack.host));
+            }
+            recomputeAndRenderUI();
+          });
+        });
+      } else {
+        v02Box.style.display = "none";
+        v02Box.innerHTML = "";
+      }
+
       document.getElementById("metricMana").textContent = `${r.mana_total.toFixed(1)} (${r.mana_main} + ${r.mana_boost_total || 0})`;
       document.getElementById("metricLoss").textContent = `${(r.loss_rate * 100).toFixed(1)}%`;
       document.getElementById("metricEff").textContent = `${r.effective_energy.toFixed(1)}`;
@@ -4796,10 +5866,11 @@
       document.getElementById("metricFocus").textContent = `×${r.density_mult.toFixed(2)} / ${Math.round(r.armor_penetration * 100)}%`;
 
       const bd = r.breakdown_g;
-      document.getElementById("breakdownGrid").innerHTML = [
-        ["Khung", bd.rings], ["Nguyên tử", bd.atoms], ["Áp suất", bd.mana_pressure], ["Đổi trục", bd.axis],
-        ["Bơm phụ", bd.boost], ["Chồng Nén", bd.focus_stack], ["Vòng Con", bd.subcircle], ["Tổng G", r.total_load_g]
-      ].map(([lbl, v]) => `<div class="bd-cell"><span>${lbl}</span>${Number(v).toFixed(2)}</div>`).join("");
+      const bdLabels = currentLang === "en"
+        ? [["Frames", bd.rings], ["Atoms", bd.atoms], ["Pressure", bd.mana_pressure], ["Axis", bd.axis], ["Boost", bd.boost], ["Focus", bd.focus_stack], ["SubCircle", bd.subcircle], ["Total G", r.total_load_g]]
+        : [["Khung", bd.rings], ["Nguyên tử", bd.atoms], ["Áp suất", bd.mana_pressure], ["Đổi trục", bd.axis], ["Bơm phụ", bd.boost], ["Chồng Nén", bd.focus_stack], ["Vòng Con", bd.subcircle], ["Tổng G", r.total_load_g]];
+      document.getElementById("breakdownGrid").innerHTML = bdLabels
+        .map(([lbl, v]) => `<div class="bd-cell"><span>${lbl}</span>${Number(v).toFixed(2)}</div>`).join("");
 
       const comboEl = document.getElementById("comboList");
       if (!r.combo_effects.length) {
@@ -4828,7 +5899,32 @@
     }
 
     function recomputeAndRenderUI() {
-      currentResult = compileAndSimulate(currentCircle);
+      if (currentStack) {
+        currentStack.host = Object.assign({}, currentCircle.host);
+        if (stackViewMode !== "tower" && currentStack.floors[stackViewMode]) {
+          // Đồng bộ lại các chỉnh sửa nút/dây/mana từ currentCircle về đúng tầng đang xem
+          currentStack.floors[stackViewMode] = JSON.parse(JSON.stringify(currentCircle));
+        } else {
+          currentStack.floors[0].mana_main = currentCircle.mana_main;
+        }
+        currentStackResult = compileAndSimulateStack(currentStack);
+        const floorIdx = stackViewMode === "tower" ? 0 : stackViewMode;
+        if (currentStackResult.floor_results && currentStackResult.floor_results[floorIdx]) {
+          currentResult = Object.assign({}, currentStackResult.floor_results[floorIdx]);
+          if (stackViewMode === "tower") {
+            currentResult.trace_vi = currentStackResult.trace_vi;
+            currentResult.validation = currentStackResult.validation;
+            currentResult.success = currentStackResult.success;
+          }
+        } else {
+          currentResult = compileAndSimulate(currentCircle, { allowBottomPort: floorIdx > 0 });
+          currentResult.validation = currentStackResult.validation;
+          currentResult.trace_vi = currentStackResult.trace_vi;
+          currentResult.success = false;
+        }
+      } else {
+        currentResult = compileAndSimulate(currentCircle);
+      }
       renderPresets();
       renderRingEditors();
       renderResultsPanel();
@@ -4864,9 +5960,64 @@
       activePresetIdx = -1;
       recomputeAndRenderUI();
     });
+    document.getElementById("desyncRange").addEventListener("input", (e) => {
+      const v = Number(e.target.value);
+      currentCircle.host.sync_desync_sec = v;
+      document.getElementById("desyncVal").textContent = `${v.toFixed(2)}s`;
+      recomputeAndRenderUI();
+    });
+
+    // Tương tác 3D Xếp Chồng trên Canvas: kéo chuột xoay/nghiêng, cuộn chỉnh giãn cách, click vào vòng để soi riêng 2D
+    canvas.addEventListener("mousedown", (e) => {
+      if (!currentStack || stackViewMode !== "tower") return;
+      stack3DCam.dragging = true;
+      stack3DCam.moved = false;
+      stack3DCam.lastX = e.clientX;
+      stack3DCam.lastY = e.clientY;
+    });
+    window.addEventListener("mousemove", (e) => {
+      if (!stack3DCam.dragging || !currentStack || stackViewMode !== "tower") return;
+      const dx = e.clientX - stack3DCam.lastX;
+      const dy = e.clientY - stack3DCam.lastY;
+      if (Math.abs(dx) + Math.abs(dy) > 2) stack3DCam.moved = true;
+      stack3DCam.yaw += dx * 0.012;
+      stack3DCam.tiltY = Math.max(0.16, Math.min(0.88, stack3DCam.tiltY + dy * 0.004));
+      stack3DCam.lastX = e.clientX;
+      stack3DCam.lastY = e.clientY;
+    });
+    window.addEventListener("mouseup", (e) => {
+      if (!stack3DCam.dragging) return;
+      const wasClick = !stack3DCam.moved;
+      stack3DCam.dragging = false;
+      if (wasClick && currentStack && stackViewMode === "tower") {
+        const rect = canvas.getBoundingClientRect();
+        const mx = e.clientX - rect.left;
+        const my = e.clientY - rect.top;
+        // Ưu tiên tầng trên cùng nếu chồng lấn
+        for (let i = stackFloorHitboxes.length - 1; i >= 0; i--) {
+          const hb = stackFloorHitboxes[i];
+          const nx = (mx - hb.x) / hb.rx;
+          const ny = (my - hb.y) / hb.ry;
+          if (nx * nx + ny * ny <= 1.0) {
+            stackViewMode = hb.idx;
+            currentCircle = JSON.parse(JSON.stringify(currentStack.floors[hb.idx]));
+            currentCircle.host = JSON.parse(JSON.stringify(currentStack.host));
+            recomputeAndRenderUI();
+            break;
+          }
+        }
+      }
+    });
+    canvas.addEventListener("wheel", (e) => {
+      if (!currentStack || stackViewMode !== "tower") return;
+      e.preventDefault();
+      stack3DCam.spacing = Math.max(0.60, Math.min(1.45, stack3DCam.spacing - e.deltaY * 0.0008));
+    }, { passive: false });
 
     document.getElementById("btnClearToRing1").addEventListener("click", () => {
       activePresetIdx = -1;
+      currentStack = null;
+      currentStackResult = null;
       currentCircle = {
         id: "CUSTOM_circle",
         name_vi: "Vòng Phép Tự Soạn",
@@ -5173,9 +6324,118 @@
       }
     });
 
+    // =========================================================================
+    // 7. HỆ THỐNG CHUYỂN NGỮ VI / EN + AUTO-EN (ĐỒNG BỘ VỚI INDEX.HTML)
+    // =========================================================================
+    const STUDIO_I18N_EN = {
+      brandSub: "7 Rings · 3D Vertical Stacks · Living Altar · Alchemy Hardware",
+      btnSupport: "♥ Support",
+      btnGuide: "📖 Glyph Guide",
+      btnJson: "⇄ Export / Import JSON",
+      btnClear: "↺ Reset to Ring 1",
+      secPresets: "13 Standard Presets (v0.1 + v0.2)",
+      clickToLoad: "Click to load",
+      secEnv: "Mana Budget & Execution Host",
+      lblMana: "Ring 1 Mana:",
+      lblHost: "Host:",
+      optHand: "Hand-Cast (×1.0 Cp)",
+      optAltar: "Standard Altar (×1.6 Cp, -50% axis penalty)",
+      optDragon: "Living Altar — Ancient Dragon (ΔG Split, -60% axis, 0.25s)",
+      optRing: "Early Alchemy Ring (Max 2 rings · 12 Cp · 3 uses)",
+      optArmor: "Bearing Alchemy Armor (Max 2 rings · 18 Cp · Insulated)",
+      optBlade: "Masterwork Alchemy Blade (Max 3 rings · 24 Cp · 5 uses)",
+      optMaglev: "Mag-Lev Alchemy Engine (Max 5 rings · 65 Cp · -35% axis)",
+      lblTier: "Caster Tier:",
+      optNovice: "Novice (16 Cp)",
+      optStd: "Standard Mage (22 Cp)",
+      optArch: "Archmage (28 Cp)",
+      lblSync: "Co-Casting:",
+      optSync1: "1 Caster — Solo (×1.0)",
+      optSync2: "2 Casters — Co-Cast (×1.65)",
+      optSync3: "3 Casters — Co-Cast (×2.20)",
+      lblDesync: "Sync Desync Δt:",
+      secRings: "Edit Rings 2 → 7",
+      r1Lock: "R1 locked: Mana Source",
+      btnCast: "▶ Cast Spell",
+      btnPause: "⏸ Pause Spin",
+      btnStop: "■ Stop Cast",
+      btnPng: "📸 Save PNG",
+      secScale: "Instability Scale & Load Ratio U = G / Cp",
+      aetherBanner: "✦ TRANSCENDENT AETHER PHASE ACTIVATED · ×1.80 Damage · Ignores Resist & Armor",
+      kpiMana: "Mana Budget",
+      kpiLoss: "Energy Loss",
+      kpiEff: "Effective Energy",
+      kpiTime: "Cast Time",
+      kpiGCp: "Total Load G / Capacity Cp",
+      kpiFocus: "Focus (Density / Armor Pen)",
+      secCombo: "Parallel Combos & Environmental Extremes",
+      secDiag: "3-Tier Static Checks & Warnings",
+      secTrace: "Step-by-Step Execution Log"
+    };
+    const STATE_EN = {
+      stable: "Stable", strained: "Strained", overloaded: "Overloaded",
+      critical: "Critical", shattered: "Shattered", invalid: "Compile Error"
+    };
+    const ELEM_EN = { elem_fire: "Fire", elem_air: "Air", elem_water: "Water", elem_earth: "Earth", aether: "Aether" };
+    const PRESET_EN = {
+      S1_fire_bolt: { tag: "v0.1 · 3 Rings · Basic", name: "1. Basic Fire Bolt" },
+      S2_vortex_chain: { tag: "v0.1 · 5 Rings · Combo", name: "2. Vortex & Chain Blast" },
+      S3_hyper_focus_beam: { tag: "v0.1 · 5 Rings · Focus ×3", name: "3. Hyper-Focus Beam" },
+      S4_firebolt_vacuum_subcircle: { tag: "v0.1 · 4+3 Rings · Epicycle", name: "4. Vacuum Sub-Circle" },
+      S5A_aether_solo_hand: { tag: "v0.1 · 7 Rings · Shatter", name: "5A. Aether (Solo Hand)" },
+      S5B_aether_altar_stab: { tag: "v0.1 · 7 Rings · Altar", name: "5B. Aether (Altar + Stab)" },
+      S5C_aether_sync2_altar: { tag: "v0.1 · 7 Rings · Co-Cast", name: "5C. Aether (2-Mage Altar)" },
+      S6_smart_counter_shield: { tag: "v0.1 · 5+3 Rings · Event", name: "6. Smart Counter Shield" },
+      S7_dragon_living_altar: { tag: "v0.2 · Living Altar · 7R", name: "7. Ancient Dragon Sync" },
+      S8_alchemy_storm_blade: { tag: "v0.2 · Alchemy · 3 Rings", name: "8. Bearing Storm Blade" },
+      S9_floor1_fire_core: { tag: "v0.2 · 2-Floor 3D Stack", name: "9. 2-Floor Inferno Stack" },
+      S10_f1: { tag: "v0.2 · 5-Floor 3D Stack", name: "10. 5-Floor Strategic Stack" },
+      S11_alchemy_bearing_armor: { tag: "v0.2 · Alchemy · 2 Rings", name: "11. Bearing Guard Armor" }
+    };
+
+    const viI18nCache = {};
+    document.querySelectorAll("[data-i18n]").forEach((el) => { viI18nCache[el.dataset.i18n] = el.textContent; });
+    let currentLang = "vi";
+
+    function atomLabel(aid) {
+      if (currentLang === "en") return aid === "src_main" ? "Main Mana" : (aid === "src_boost" ? "Mana Boost" : aid);
+      return (ATOMS[aid] && ATOMS[aid].name_vi) || aid;
+    }
+    function elemLabel(eid) {
+      if (currentLang === "en") return ELEM_EN[eid] || eid;
+      return (ELEMENTS[eid] && ELEMENTS[eid].name_vi) || eid;
+    }
+    function detectStudioLang() {
+      const q = new URLSearchParams(window.location.search).get("lang");
+      if (q === "en" || q === "vi") return q;
+      try {
+        const saved = localStorage.getItem("truemagic_lang");
+        if (saved === "en" || saved === "vi") return saved;
+      } catch (_) {}
+      const bl = (navigator.language || "en").toLowerCase();
+      return bl.startsWith("vi") ? "vi" : "en";
+    }
+    function applyStudioLang(lang, persist) {
+      currentLang = lang === "en" ? "en" : "vi";
+      document.documentElement.lang = currentLang;
+      const dict = currentLang === "en" ? STUDIO_I18N_EN : viI18nCache;
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        if (dict[el.dataset.i18n]) el.textContent = dict[el.dataset.i18n];
+      });
+      const btn = document.getElementById("btnLangToggle");
+      if (btn) btn.textContent = currentLang === "en" ? "🌐 EN → VI" : "🌐 VI / EN";
+      if (persist) {
+        try { localStorage.setItem("truemagic_lang", currentLang); } catch (_) {}
+      }
+      recomputeAndRenderUI();
+    }
+    document.getElementById("btnLangToggle").addEventListener("click", () => {
+      applyStudioLang(currentLang === "vi" ? "en" : "vi", true);
+    });
+
     // Khởi chạy ban đầu
     syncControlsFromCircle();
-    recomputeAndRenderUI();
+    applyStudioLang(detectStudioLang(), false);
     requestAnimationFrame(renderCanvas);
   })();
   </script>

@@ -1,4 +1,4 @@
-"""TrueMagic v0.1 — Nạp đặc tả JSON, tra cứu nguyên tử, Tứ Tính và phân loại tải."""
+"""TrueMagic v0.2 — Nạp đặc tả JSON, tra cứu nguyên tử, Tứ Tính và phân loại tải."""
 
 from __future__ import annotations
 
@@ -8,7 +8,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
-SPEC_PATH = Path(__file__).resolve().parents[1] / "specs" / "truemagic_v0.1.json"
+SPEC_PATH = Path(__file__).resolve().parents[1] / "specs" / "truemagic_v0.2.json"
 
 BASE_ELEMENT_IDS: tuple[str, ...] = (
     "elem_fire",
@@ -107,6 +107,15 @@ class TrueMagicSpec:
         if allow_depth_3:
             return int(sc_cfg["max_depth_altar_or_sync_v0_2"])
         return int(sc_cfg["max_depth_solo_v0_1"])
+
+    def max_stack_height(self, host_id: str, sync_casters: int) -> int:
+        hosts = self.formulas["capacity_hosts_and_sync"]["hosts"]
+        host_cfg = hosts.get(host_id, {})
+        base_h = int(host_cfg.get("max_stack_height", 3))
+        if host_id == "hand_cast" and sync_casters >= 2:
+            vs_cfg = self.formulas.get("vertical_stack", {})
+            return int(vs_cfg.get("max_height_sync_or_altar", 5))
+        return base_h
 
 
 @lru_cache(maxsize=4)

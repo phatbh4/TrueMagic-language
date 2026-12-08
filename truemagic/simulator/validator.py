@@ -1,4 +1,4 @@
-"""TrueMagic v0.1 — Trình kiểm tra tĩnh 3 tầng + cảnh báo DEAD_CODE."""
+"""TrueMagic v0.2 — Trình kiểm tra tĩnh 3 tầng + cảnh báo DEAD_CODE + phần cứng Giả Kim & Cổng Tháp Dọc."""
 
 from __future__ import annotations
 
@@ -292,17 +292,19 @@ def _validate_host_and_capacity(
         )
         return
 
-    base_cp = (
-        host.custom_cp_base
-        if host.custom_cp_base is not None
-        else float(tiers_map[host.caster_tier]["cp_base"])
-    )
+    host_cfg = hosts_map[host.host_id]
+    if host.custom_cp_base is not None:
+        base_cp = host.custom_cp_base
+    elif host_cfg.get("fixed_cp") is not None:
+        base_cp = float(host_cfg["fixed_cp"])
+    else:
+        base_cp = float(tiers_map[host.caster_tier]["cp_base"])
     host_mult = (
         host.custom_cp_multiplier
         if host.custom_cp_multiplier is not None
-        else float(hosts_map[host.host_id]["cp_multiplier"])
+        else float(host_cfg["cp_multiplier"])
     )
-    sync_mult = float(sync_map[str(host.sync_casters)]["cp_multiplier"])
+    sync_mult = 1.0 if host_cfg.get("is_alchemy") else float(sync_map[str(host.sync_casters)]["cp_multiplier"])
     stab_cfg = spec.formulas["stabilize_capacity"]
     stab_sum = sum(stab_cfg["diminishing_decay"] ** i for i in range(stabilize_count))
     capacity_cp = base_cp * (1.0 + stab_cfg["first_bonus_ratio"] * stab_sum) * host_mult * sync_mult
@@ -314,6 +316,18 @@ def _validate_host_and_capacity(
             f"Sức chứa tải capacity_cp phải > 0 (tính được {capacity_cp:.2f}).",
             location="ExecutionHost",
         )
+
+    host_max_rings = int(host_cfg.get("max_rings", spec.max_rings))
+    if circle.nodes:
+        used_max_ring = max(n.ring for n in circle.nodes)
+        if used_max_ring > host_max_rings:
+            result.add_error(
+                RESOURCE_LIMIT_ERROR,
+                "HOST_RING_LIMIT_EXCEEDED",
+                f"Môi trường '{host_cfg['name_vi']}' chỉ cho phép tối đa {host_max_rings} vòng "
+                f"(vòng phép hiện dùng tới Vòng {used_max_ring}).",
+                location="ExecutionHost",
+            )
 
 
 def _validate_subcircle_call_graph(
@@ -405,14 +419,16 @@ def validate_circle(
     circle: CircleGraph,
     host: ExecutionHost | None = None,
     spec: TrueMagicSpec | None = None,
+    *,
+    allow_bottom_port: bool = False,
 ) -> ValidationResult:
     """Kiểm tra tĩnh 3 tầng (Cú pháp, Kiểu dữ liệu, Giới hạn tài nguyên) + cảnh báo DEAD_CODE."""
     spec = spec or load_spec()
     eff_host = host or circle.host
     result = ValidationResult()
 
-    # Kiểm tra mana_main > 0
-    if circle.mana_main <= 0:
+    # Kiểm tra mana_main > 0 (trừ tầng 2+ dùng BottomPort nhận mana từ tầng dưới)
+    if not allow_bottom_port and circle.mana_main <= 0:
         result.add_error(
             RESOURCE_LIMIT_ERROR,
             "INVALID_MANA_MAIN",
@@ -457,6 +473,7 @@ def validate_circle(
             )
             continue
 
+        ring1_expected = "BottomPort" if allow_bottom_port else "src_main"
         if node.atom_id == "src_main" and node.ring != 1:
             result.add_error(
                 SYNTAX_ERROR,
@@ -464,11 +481,18 @@ def validate_circle(
                 f"Nguồn Mana Chính 'src_main' chỉ được phép đặt ở Vòng 1 (nhận Vòng {node.ring}).",
                 location=loc,
             )
-        elif node.ring == 1 and node.atom_id != "src_main":
+        elif node.atom_id == "BottomPort" and node.ring != 1:
+            result.add_error(
+                SYNTAX_ERROR,
+                "BOTTOM_PORT_WRONG_RING",
+                f"Cổng Đáy 'BottomPort' chỉ được phép đặt ở Vòng 1 (nhận Vòng {node.ring}).",
+                location=loc,
+            )
+        elif node.ring == 1 and node.atom_id != ring1_expected:
             result.add_error(
                 SYNTAX_ERROR,
                 "RING_1_LOCKED",
-                f"Vòng 1 bị khóa cứng cho 'src_main', không thể đặt '{node.atom_id}'.",
+                f"Vòng 1 bị khóa cứng cho '{ring1_expected}', không thể đặt '{node.atom_id}'.",
                 location=loc,
             )
 
@@ -488,20 +512,21 @@ def validate_circle(
 
         _check_node_params(node, loc, spec, result, circle.subcircles)
 
-    # Kiểm tra bắt buộc có Vòng 1 với đúng 1 src_main
+    # Kiểm tra bắt buộc có Vòng 1 với đúng 1 src_main (hoặc BottomPort ở tầng trên)
+    ring1_expected = "BottomPort" if allow_bottom_port else "src_main"
     ring1_nodes = nodes_by_ring.get(1, [])
     if not ring1_nodes:
         result.add_error(
             SYNTAX_ERROR,
             "MISSING_RING_1",
-            "Thiếu Vòng 1: mọi vòng phép bắt buộc phải có Nguồn Mana Chính ('src_main') tại Vòng 1.",
+            f"Thiếu Vòng 1: mọi vòng phép bắt buộc phải có '{ring1_expected}' tại Vòng 1.",
             location="Vòng 1",
         )
-    elif len(ring1_nodes) > 1 or ring1_nodes[0].atom_id != "src_main":
+    elif len(ring1_nodes) > 1 or ring1_nodes[0].atom_id != ring1_expected:
         result.add_error(
             SYNTAX_ERROR,
             "RING_1_LOCKED",
-            "Vòng 1 chỉ được chứa duy nhất 1 nút 'src_main'.",
+            f"Vòng 1 chỉ được chứa duy nhất 1 nút '{ring1_expected}'.",
             location="Vòng 1",
         )
 
@@ -715,7 +740,7 @@ def validate_circle(
         roots = [
             n.id
             for n in circle.nodes
-            if n.atom_id in ("src_main", "Self") or (
+            if n.atom_id in ("src_main", "BottomPort", "Self") or (
                 spec.get_atom(n.atom_id) is not None and len(spec.get_atom(n.atom_id)["in_types"]) == 0
             )
         ]

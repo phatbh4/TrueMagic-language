@@ -1,4 +1,4 @@
-"""TrueMagic v0.1 — Mô hình dữ liệu đồ thị vòng ma pháp (hỗ trợ JSON from_dict/to_dict an toàn)."""
+"""TrueMagic v0.2 — Mô hình dữ liệu đồ thị vòng ma pháp & Tháp Vòng Xếp Chồng (JSON from_dict/to_dict an toàn)."""
 
 from __future__ import annotations
 
@@ -188,13 +188,14 @@ class SubCircleDef:
 
 @dataclass
 class ExecutionHost:
-    """Môi trường thi triển vòng phép (Niệm Tay, Tế Đàn, Đồng Niệm, cấp pháp sư)."""
+    """Môi trường thi triển vòng phép (Niệm Tay, Tế Đàn, Giả Kim, Tế Đàn Sống Cổ Long, Đồng Niệm)."""
 
     host_id: str = "hand_cast"
     caster_tier: str = "standard"
     sync_casters: int = 1
     custom_cp_base: float | None = None
     custom_cp_multiplier: float | None = None
+    sync_desync_sec: float = 0.0
 
     @classmethod
     def from_dict(cls, data: dict[str, Any]) -> ExecutionHost:
@@ -216,12 +217,18 @@ class ExecutionHost:
             if d.get("custom_cp_multiplier") is not None
             else None
         )
+        sync_desync_sec = (
+            0.0
+            if d.get("sync_desync_sec") is None
+            else _require_float(d, "sync_desync_sec", "ExecutionHost")
+        )
         return cls(
             host_id=host_id,
             caster_tier=caster_tier,
             sync_casters=sync_casters,
             custom_cp_base=custom_cp_base,
             custom_cp_multiplier=custom_cp_multiplier,
+            sync_desync_sec=sync_desync_sec,
         )
 
     def to_dict(self) -> dict[str, Any]:
@@ -234,6 +241,8 @@ class ExecutionHost:
             out["custom_cp_base"] = self.custom_cp_base
         if self.custom_cp_multiplier is not None:
             out["custom_cp_multiplier"] = self.custom_cp_multiplier
+        if self.sync_desync_sec != 0.0:
+            out["sync_desync_sec"] = self.sync_desync_sec
         return out
 
 
@@ -320,6 +329,44 @@ class CircleGraph:
             "nodes": [n.to_dict() for n in self.nodes],
             "edges": [e.to_dict() for e in self.edges],
             "subcircles": {sid: sc.to_dict() for sid, sc in self.subcircles.items()},
+            "host": self.host.to_dict(),
+        }
+        if self.metadata:
+            out["metadata"] = dict(self.metadata)
+        return out
+
+
+@dataclass
+class StackGraph:
+    """Tháp Vòng Xếp Chồng (v0.2) — Chuỗi 2..7 tầng CircleGraph nối dọc qua TopPort -> BottomPort."""
+
+    id: str
+    name_vi: str
+    floors: list[CircleGraph] = field(default_factory=list)
+    host: ExecutionHost = field(default_factory=ExecutionHost)
+    metadata: dict[str, Any] = field(default_factory=dict)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> StackGraph:
+        d = _require_dict(data, "StackGraph")
+        stack_id = _require_str(d, "id", "StackGraph")
+        raw_name = d.get("name_vi")
+        name_vi = stack_id if raw_name is None else str(raw_name)
+        floors = [
+            CircleGraph.from_dict(f)
+            for f in _require_list(d.get("floors"), "floors", f"StackGraph '{stack_id}'")
+        ]
+        raw_host = d.get("host")
+        host = ExecutionHost() if raw_host is None else ExecutionHost.from_dict(raw_host)
+        raw_meta = d.get("metadata")
+        metadata = dict(raw_meta) if isinstance(raw_meta, dict) else {}
+        return cls(id=stack_id, name_vi=name_vi, floors=floors, host=host, metadata=metadata)
+
+    def to_dict(self) -> dict[str, Any]:
+        out: dict[str, Any] = {
+            "id": self.id,
+            "name_vi": self.name_vi,
+            "floors": [f.to_dict() for f in self.floors],
             "host": self.host.to_dict(),
         }
         if self.metadata:

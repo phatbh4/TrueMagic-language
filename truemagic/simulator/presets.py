@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from .model import CircleGraph, Edge, ExecutionHost, RingNode, SubCircleDef
+from .model import CircleGraph, Edge, ExecutionHost, RingNode, StackGraph, SubCircleDef
 from .validator import INPUT_PORT_NODE_ID
 
 
@@ -306,5 +306,174 @@ def get_all_presets() -> dict[str, CircleGraph]:
         preset_5b_aether_altar_stab(),
         preset_5c_aether_sync2_altar(),
         preset_6_smart_counter_shield(),
+    ]
+    return {sp.id: sp for sp in spells}
+
+
+def preset_7_dragon_living_altar() -> CircleGraph:
+    """7 (v0.2). Tế Đàn Sống — Đồng Niệm Lệch Cổ Long (7 vòng, tách tải ΔG)."""
+    dragon_branch_sc = SubCircleDef(
+        id="sub_priest_flare",
+        name_vi="Nhánh Tùy Biến Tư Tế",
+        inputs=["Energy", "Pos"],
+        outputs=["Energy"],
+        inner_rings_count=2,
+        nodes=[
+            RingNode("sc_focus", 2, "Focus"),
+            RingNode("sc_discharge", 2, "Discharge"),
+        ],
+        edges=[
+            Edge(INPUT_PORT_NODE_ID, "sc_focus", "Energy"),
+            Edge(INPUT_PORT_NODE_ID, "sc_discharge", "Energy"),
+            Edge(INPUT_PORT_NODE_ID, "sc_discharge", "Pos"),
+        ],
+    )
+    return CircleGraph(
+        id="S7_dragon_living_altar",
+        name_vi="7. Tế Đàn Sống — Đồng Niệm Lệch Cổ Long (7 vòng)",
+        mana_main=160.0,
+        nodes=[
+            RingNode("r1_src", 1, "src_main"),
+            RingNode("r2_infuse_fire", 2, "Infuse", {"element": "elem_fire"}),
+            RingNode("r2_scan", 2, "Scan"),
+            RingNode("r3_field", 3, "Field"),
+            RingNode("r3_propel", 3, "Propel"),
+            RingNode("r4_focus1", 4, "Focus"),
+            RingNode("r4_fork", 4, "Fork", {"ratio": [0.6, 0.4]}),
+            RingNode("r5_invert", 5, "InvertQuality", {"axis": "texture"}),
+            RingNode("r5_invoke", 5, "Invoke", {"subcircle_id": "sub_priest_flare"}),
+            RingNode("r6_stab", 6, "Stabilize"),
+            RingNode("r6_focus2", 6, "Focus"),
+            RingNode("r7_discharge", 7, "Discharge"),
+            RingNode("r7_impulse", 7, "Impulse"),
+        ],
+        edges=[
+            Edge("r1_src", "r2_infuse_fire", "Energy"),
+            Edge("r2_infuse_fire", "r3_field", "Energy"),
+            Edge("r2_scan", "r3_field", "Pos"),
+            Edge("r2_infuse_fire", "r3_propel", "Energy"),
+            Edge("r3_field", "r4_focus1", "Energy"),
+            Edge("r3_field", "r4_fork", "Energy"),
+            Edge("r4_focus1", "r5_invert", "Energy"),
+            Edge("r4_fork", "r5_invoke", "Energy"),
+            Edge("r3_field", "r5_invoke", "Pos"),
+            Edge("r5_invert", "r6_stab", "Energy"),
+            Edge("r5_invert", "r6_focus2", "Energy"),
+            Edge("r6_focus2", "r7_discharge", "Energy"),
+            Edge("r3_field", "r7_discharge", "Pos"),
+            Edge("r6_focus2", "r7_impulse", "Energy"),
+            Edge("r3_field", "r7_impulse", "Pos"),
+        ],
+        subcircles={dragon_branch_sc.id: dragon_branch_sc},
+        host=ExecutionHost(
+            host_id="living_altar_dragon",
+            caster_tier="standard",
+            sync_casters=1,
+            sync_desync_sec=0.10,
+        ),
+    )
+
+
+def preset_8_alchemy_storm_blade() -> CircleGraph:
+    """8 (v0.2). Kiệt Tác Kiếm Giả Kim 3 Vòng — Lưỡi Đao Sét (giới hạn 3 vòng nghệ thuật & độ bền)."""
+    return CircleGraph(
+        id="S8_alchemy_storm_blade",
+        name_vi="8. Kiệt Tác Kiếm Giả Kim 3 Vòng — Lưỡi Đao Sét",
+        mana_main=45.0,
+        nodes=[
+            RingNode("r1_src", 1, "src_main"),
+            RingNode("r2_infuse", 2, "Infuse", {"element": "elem_air"}),
+            RingNode("r2_self", 2, "Self"),
+            RingNode("r3_shell", 3, "Shell"),
+            RingNode("r3_discharge", 3, "Discharge"),
+            RingNode("r3_conduct", 3, "Conduct"),
+        ],
+        edges=[
+            Edge("r1_src", "r2_infuse", "Energy"),
+            Edge("r2_infuse", "r3_shell", "Energy"),
+            Edge("r2_self", "r3_shell", "Pos"),
+            Edge("r2_infuse", "r3_discharge", "Energy"),
+            Edge("r2_self", "r3_discharge", "Pos"),
+            Edge("r2_infuse", "r3_conduct", "Energy"),
+            Edge("r2_self", "r3_conduct", "Entity"),
+        ],
+        host=ExecutionHost(host_id="alchemy_blade", caster_tier="standard", sync_casters=1),
+    )
+
+
+def preset_9_vertical_stack_inferno() -> StackGraph:
+    """9 (v0.2). Tháp Vòng 2 Tầng — Hỏa Ngục Liên Hoàn (TopPort -> BottomPort)."""
+    floor_1 = CircleGraph(
+        id="S9_floor1_fire_core",
+        name_vi="Tầng 1: Lõi Hỏa Tích Tụ",
+        mana_main=70.0,
+        nodes=[
+            RingNode("f1_src", 1, "src_main"),
+            RingNode("f1_infuse", 2, "Infuse", {"element": "elem_fire"}),
+            RingNode("f1_scan", 2, "Scan"),
+            RingNode("f1_focus", 3, "Focus"),
+            RingNode("f1_top", 4, "TopPort"),
+        ],
+        edges=[
+            Edge("f1_src", "f1_infuse", "Energy"),
+            Edge("f1_infuse", "f1_focus", "Energy"),
+            Edge("f1_focus", "f1_top", "Energy"),
+            Edge("f1_scan", "f1_top", "Pos"),
+        ],
+    )
+    floor_2 = CircleGraph(
+        id="S9_floor2_air_shockwave",
+        name_vi="Tầng 2: Bão Khí Xung Kích",
+        mana_main=0.0,
+        nodes=[
+            RingNode("f2_bot", 1, "BottomPort"),
+            RingNode("f2_infuse", 2, "Infuse", {"element": "elem_air"}),
+            RingNode("f2_field", 3, "Field"),
+            RingNode("f2_discharge", 4, "Discharge"),
+            RingNode("f2_impulse", 4, "Impulse"),
+        ],
+        edges=[
+            Edge("f2_bot", "f2_infuse", "Energy"),
+            Edge("f2_infuse", "f2_field", "Energy"),
+            Edge("f2_bot", "f2_field", "Pos"),
+            Edge("f2_field", "f2_discharge", "Energy"),
+            Edge("f2_field", "f2_discharge", "Pos"),
+            Edge("f2_field", "f2_impulse", "Energy"),
+            Edge("f2_field", "f2_impulse", "Pos"),
+        ],
+    )
+    return StackGraph(
+        id="S9_vertical_stack_inferno",
+        name_vi="9. Tháp Vòng 2 Tầng — Hỏa Ngục Liên Hoàn",
+        floors=[floor_1, floor_2],
+        host=ExecutionHost(host_id="hand_cast", caster_tier="standard", sync_casters=1),
+    )
+
+
+def preset_11_alchemy_bearing_armor() -> CircleGraph:
+    """11 (v0.2). Áo Giáp Giả Kim 2 Vòng — Giáp Hộ Mệnh Thổ (vòng bi + lót cách nhiệt, tự do sửa Vòng 2)."""
+    return CircleGraph(
+        id="S11_alchemy_bearing_armor",
+        name_vi="11. Áo Giáp Giả Kim 2 Vòng — Giáp Hộ Mệnh",
+        mana_main=35.0,
+        nodes=[
+            RingNode("r1_src", 1, "src_main"),
+            RingNode("r2_infuse", 2, "Infuse", {"element": "elem_earth"}),
+            RingNode("r2_shell", 2, "Shell"),
+        ],
+        edges=[
+            Edge("r1_src", "r2_infuse", "Energy"),
+            Edge("r1_src", "r2_shell", "Energy"),
+        ],
+        host=ExecutionHost(host_id="alchemy_armor", caster_tier="standard", sync_casters=1),
+    )
+
+
+def get_v02_presets() -> dict[str, CircleGraph]:
+    """Trả về các phép mẫu đơn vòng mới của TrueMagic v0.2."""
+    spells = [
+        preset_7_dragon_living_altar(),
+        preset_8_alchemy_storm_blade(),
+        preset_11_alchemy_bearing_armor(),
     ]
     return {sp.id: sp for sp in spells}
