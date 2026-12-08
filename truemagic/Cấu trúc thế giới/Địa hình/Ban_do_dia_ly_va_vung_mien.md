@@ -8,7 +8,19 @@
 
 ---
 
-## 1. Nền Tảng Địa Chất, Thủy Văn & Gió Mùa
+## 1. Quy Mô Hành Tinh (~1.5× Trái Đất) & Nền Tảng Địa Chất
+
+### 1.1. Kích Thước Hành Tinh & Đại Lục *(Tỷ lệ bản đồ chuẩn: `18,000 × 10,100 km`, `18 km/px`)*
+
+| Đối tượng địa lý | Chiều rộng Đông–Tây | Chiều dài Bắc–Nam | Quy mô / Ghi chú đối chiếu Trái Đất |
+| :--- | :---: | :---: | :--- |
+| **Hành tinh TrueMagic** | Chu vi `~60,000 km` | Bán kính `~9,550 km` | Lớn gấp **`~1.5×` chiều dài/rộng** và **`2.25×` diện tích bề mặt** Trái Đất (`~1.15 tỷ km²`). |
+| **Khung Bản Đồ Hiện Tại** | `18,000 km` | `10,100 km` | Phủ gần `1/3` chu vi hành tinh (bán cầu đã được nhân loại biết tới). |
+| **Đại Lục Chính (Hình chữ C)** | **`~10,350 km`** | **`~8,820 km`** | Diện tích ước tính **`~58 – 64 triệu km²`** (lớn hơn châu Á ~`1.35×`; di chuyển xuyên lục địa thời cổ mất nhiều tháng). |
+| **Vịnh Đông & Eo Biển Tâm Siêu Bão** | **`~3,240 km`** | `~5,000+ km` | Khoảng vượt biển rộng >`3,000 km` bị chắn bởi Tâm Siêu Bão, ngăn cách hoàn toàn hai bờ cho tới Kỷ nguyên Thám hiểm. |
+| **Vùng Đất Mới Phía Đông** *(phần đã vẽ)* | **`~4,300+ km`** | **`~7,200+ km`** | Mới vẽ được rìa bờ Tây; phần nội địa sâu về phía Đông vẫn chưa có hải đồ hoàn chỉnh. |
+
+### 1.2. Kiến Tạo Địa Chất, Thủy Văn & Gió Mùa
 
 Thế giới TrueMagic có cấu trúc **lục địa hình chữ C nguyên bản** (lấy cảm hứng kiến tạo từ khung Permi – Miocen: va chạm tạo sơn kết hợp vịnh biển ấm nội địa) cùng một **tiểu lục địa vòng cung ở phía Đông** tách biệt qua hai eo biển hẹp.
 
