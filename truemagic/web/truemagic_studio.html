@@ -4756,10 +4756,24 @@
         ctx.fillRect(0, 0, w, h);
       }
 
+      // Chế độ 3D Xếp Chồng: render sớm tại đây (dùng w, h chuẩn dpr, 60 FPS mượt tuyệt đối)
+      if (currentStack && stackViewMode === "tower" && !exportOpts) {
+        drawVerticalStackTower(ctx, w, h, tSec, currentStack, currentStackResult);
+        ctx.restore();
+        requestAnimationFrame(renderCanvas);
+        return;
+      }
+
       const cx = w / 2 + recoilX + jx;
       const cy = h / 2 + recoilY + jy;
       const rOuterActive = getRingRadius(maxUsedRing) + capsuleHalfThick + 6;
       const rBreakOut = getRingRadius(breakRing) + capsuleHalfThick;
+
+      // Vẽ thân trang bị Giả Kim (Kiếm Vòng Bi Dây Rút / Áo Giáp Giả Kim Vòng Bi) ngay dưới vòng phép đang xoay!
+      const activeHostId = (currentCircle.host && currentCircle.host.host_id) || "hand_cast";
+      if (activeHostId === "alchemy_blade" || activeHostId === "alchemy_armor") {
+        drawAlchemyEquipmentBackdrop(ctx, cx, cy, rOuterActive, coreR, activeHostId, currentResult.load_ratio_u || 0, tSec, castAnim.running, rotT);
+      }
 
       const getRingGlow = (r) => {
         if (!castAnim.running || castFadeMult <= 0) return 0;
@@ -5289,16 +5303,257 @@
         ctx.restore();
       }
 
-      // 11. Chế độ hiển thị Tháp Vòng 3D Xếp Chồng (v0.2)
-      if (currentStack && stackViewMode === "tower") {
-        ctx.restore();
-        drawVerticalStackTower(ctx, W, H, tSec, currentStack, currentStackResult);
-        requestAnimationFrame(renderCanvas);
-        return;
-      }
-
       ctx.restore();
       requestAnimationFrame(renderCanvas);
+    }
+
+    function drawAlchemyEquipmentBackdrop(ctx, cx, cy, rOuter, coreR, hostId, loadU, tSec, isCasting, rotT) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      const heat = Math.min(1, 0.32 + loadU * 0.65 + (isCasting ? 0.25 + 0.12 * Math.sin(tSec * 7) : 0));
+
+      if (hostId === "alchemy_blade") {
+        // Kiếm Vòng Bi Dây Rút TrueMagic nghiêng chéo -142° (lưỡi lên trái, chuôi xuống phải)
+        ctx.rotate(-2.48);
+        const s = rOuter;
+
+        // 1. Lưỡi kiếm thép vát sắc kéo dài về phía +X (tương ứng chéo lên trái)
+        const bladeLen = s * 2.15;
+        const bladeW = s * 0.30;
+        const bGrad = ctx.createLinearGradient(0, -bladeW, 0, bladeW);
+        bGrad.addColorStop(0, "#475569");
+        bGrad.addColorStop(0.32, "#cbd5e1");
+        bGrad.addColorStop(0.50, "#f8fafc");
+        bGrad.addColorStop(0.68, "#64748b");
+        bGrad.addColorStop(1, "#1e293b");
+        ctx.beginPath();
+        ctx.moveTo(s * 0.55, -bladeW);
+        ctx.lineTo(bladeLen - s * 0.42, -bladeW * 0.66);
+        ctx.lineTo(bladeLen, 0);
+        ctx.lineTo(bladeLen - s * 0.42, bladeW * 0.66);
+        ctx.lineTo(s * 0.55, bladeW);
+        ctx.closePath();
+        ctx.fillStyle = bGrad;
+        ctx.fill();
+        ctx.strokeStyle = "rgba(226, 232, 240, 0.42)";
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+
+        // Sống kiếm & 3 khe tản nhiệt phát sáng hổ phách (quá nhiệt hợp kim)
+        ctx.strokeStyle = "rgba(15, 23, 42, 0.72)";
+        ctx.lineWidth = s * 0.06;
+        ctx.beginPath();
+        ctx.moveTo(s * 0.72, 0);
+        ctx.lineTo(bladeLen - s * 0.45, 0);
+        ctx.stroke();
+
+        for (let v = 0; v < 3; v++) {
+          const vx0 = s * (0.94 + v * 0.31);
+          const vx1 = vx0 + s * 0.21;
+          ctx.save();
+          ctx.strokeStyle = "#f97316";
+          ctx.shadowColor = "#ff5a26";
+          ctx.shadowBlur = 10 * heat;
+          ctx.lineCap = "round";
+          ctx.lineWidth = Math.max(3, s * 0.045);
+          ctx.globalAlpha = 0.55 + 0.45 * heat;
+          ctx.beginPath(); ctx.moveTo(vx0, 0); ctx.lineTo(vx1, 0); ctx.stroke();
+          ctx.strokeStyle = "#fef08a";
+          ctx.lineWidth = Math.max(1.2, s * 0.018);
+          ctx.beginPath(); ctx.moveTo(vx0 + 2, 0); ctx.lineTo(vx1 - 2, 0); ctx.stroke();
+          ctx.restore();
+        }
+
+        // 2. Chắn kiếm (Crossguard) thép rèn tối màu phía -X
+        const gx = -s * 0.96;
+        const gSpan = s * 0.92;
+        ctx.fillStyle = "#1e293b";
+        ctx.strokeStyle = "#94a3b8";
+        ctx.lineWidth = 1.3;
+        ctx.beginPath();
+        ctx.roundRect(gx - s * 0.11, -gSpan, s * 0.22, gSpan * 2, 5);
+        ctx.fill(); ctx.stroke();
+        // Chụp đầu chắn kiếm bằng đồng thau
+        for (const side of [-1, 1]) {
+          ctx.fillStyle = "#785a28";
+          ctx.strokeStyle = "#c8a86b";
+          ctx.beginPath();
+          ctx.roundRect(gx - s * 0.13, side * (gSpan - s * 0.04) - (side > 0 ? 0 : s * 0.14), s * 0.26, s * 0.14, 3);
+          ctx.fill(); ctx.stroke();
+        }
+        // Thanh gá chữ Y giữ ổ vòng bi
+        ctx.fillStyle = "#334155";
+        ctx.strokeStyle = "#94a3b8";
+        ctx.beginPath();
+        ctx.roundRect(gx, -s * 0.14, s * 0.85, s * 0.28, 4);
+        ctx.fill(); ctx.stroke();
+
+        // 3. Chuôi kiếm bọc da dày cách nhiệt + Đốc đồng thau
+        const hiltLen = s * 0.86;
+        const hiltW = s * 0.16;
+        ctx.fillStyle = "#2b1b12";
+        ctx.strokeStyle = "#785a28";
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.roundRect(gx - s * 0.11 - hiltLen, -hiltW, hiltLen, hiltW * 2, 5);
+        ctx.fill(); ctx.stroke();
+        // Đường quấn da cách nhiệt chéo
+        ctx.strokeStyle = "rgba(200, 168, 107, 0.35)";
+        ctx.lineWidth = 1.1;
+        for (let k = 0; k < 7; k++) {
+          const lx = gx - s * 0.18 - k * (hiltLen / 7.5);
+          ctx.beginPath(); ctx.moveTo(lx, -hiltW); ctx.lineTo(lx - 7, hiltW); ctx.stroke();
+        }
+        // Đốc đồng thau vát cạnh
+        const px = gx - s * 0.11 - hiltLen - s * 0.16;
+        ctx.fillStyle = "#8a6a32";
+        ctx.strokeStyle = "#e6cfa0";
+        ctx.beginPath();
+        ctx.arc(px, 0, s * 0.19, 0, Math.PI * 2);
+        ctx.fill(); ctx.stroke();
+
+        // 4. Dây rút Yo-Yo thép bện + Khoen kéo đồng thau bên hông chắn kiếm
+        const pullShift = isCasting ? Math.sin(tSec * 12) * 8 + 14 : 0;
+        const cordX0 = gx - s * 0.04;
+        const cordY0 = -s * 0.32;
+        const ringX = gx - s * 0.62 - pullShift;
+        const ringY = -s * 0.72 - pullShift * 0.4;
+        ctx.strokeStyle = "#cbd5e1";
+        ctx.lineWidth = 2.0;
+        ctx.beginPath();
+        ctx.moveTo(cordX0, cordY0);
+        ctx.quadraticCurveTo(gx - s * 0.35, -s * 0.58, ringX, ringY);
+        ctx.stroke();
+        ctx.strokeStyle = "#c8a86b";
+        ctx.lineWidth = 3.2;
+        ctx.beginPath();
+        ctx.arc(ringX - s * 0.12, ringY - s * 0.04, s * 0.14, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // 5. Khung vỏ ổ đồng thau tối màu nâng đỡ vòng phép + Ổ Vòng Bi Thép ở tâm
+        ctx.fillStyle = "rgba(15, 23, 42, 0.88)";
+        ctx.strokeStyle = "#785a28";
+        ctx.lineWidth = 3.2;
+        ctx.beginPath(); ctx.arc(0, 0, s * 1.04, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        // 8 chấu khóa đồng thau quanh vành ngoài
+        for (let k = 0; k < 8; k++) {
+          const a = (k * Math.PI) / 4;
+          ctx.save();
+          ctx.rotate(a);
+          ctx.fillStyle = "#8a6a32";
+          ctx.strokeStyle = "#c8a86b";
+          ctx.lineWidth = 1;
+          ctx.fillRect(s * 0.99, -5, 10, 10);
+          ctx.strokeRect(s * 0.99, -5, 10, 10);
+          ctx.restore();
+        }
+        // Rãnh ổ vòng bi thép quay quanh tâm
+        const bearR = Math.max(coreR * 1.18, s * 0.30);
+        ctx.strokeStyle = "#64748b";
+        ctx.lineWidth = 6;
+        ctx.beginPath(); ctx.arc(0, 0, bearR, 0, Math.PI * 2); ctx.stroke();
+        for (let b = 0; b < 12; b++) {
+          const ba = rotT * 1.4 + (b * Math.PI * 2) / 12;
+          const bx = Math.cos(ba) * bearR, by = Math.sin(ba) * bearR;
+          const bg = ctx.createRadialGradient(bx - 1.5, by - 1.5, 0.5, bx, by, 4.2);
+          bg.addColorStop(0, "#f8fafc");
+          bg.addColorStop(0.55, "#94a3b8");
+          bg.addColorStop(1, "#1e293b");
+          ctx.fillStyle = bg;
+          ctx.beginPath(); ctx.arc(bx, by, 3.8, 0, Math.PI * 2); ctx.fill();
+        }
+      } else if (hostId === "alchemy_armor") {
+        // Áo Giáp Giả Kim Vòng Bi (Thân giáp ngực thép rèn + lớp lót da cách nhiệt + ổ vòng bi 2 vòng trước ngực)
+        const s = rOuter;
+
+        // 1. Hình khối Áo Giáp Ngực (Cuirass) thép tối màu có vai & eo thuôn
+        const aGrad = ctx.createLinearGradient(-s * 1.5, -s * 1.3, s * 1.5, s * 1.4);
+        aGrad.addColorStop(0, "#1e293b");
+        aGrad.addColorStop(0.42, "#475569");
+        aGrad.addColorStop(0.55, "#64748b");
+        aGrad.addColorStop(1, "#0f172a");
+
+        ctx.beginPath();
+        // Cổ áo chữ U + 2 cầu vai
+        ctx.moveTo(-s * 0.58, -s * 1.38);
+        ctx.quadraticCurveTo(0, -s * 1.05, s * 0.58, -s * 1.38);
+        ctx.lineTo(s * 1.48, -s * 1.05);
+        ctx.quadraticCurveTo(s * 1.62, -s * 0.42, s * 1.32, s * 0.28);
+        ctx.lineTo(s * 1.06, s * 1.24);
+        ctx.quadraticCurveTo(0, s * 1.56, -s * 1.06, s * 1.24);
+        ctx.lineTo(-s * 1.32, s * 0.28);
+        ctx.quadraticCurveTo(-s * 1.62, -s * 0.42, -s * 1.48, -s * 1.05);
+        ctx.closePath();
+        ctx.fillStyle = aGrad;
+        ctx.fill();
+        ctx.strokeStyle = "#94a3b8";
+        ctx.lineWidth = 2.0;
+        ctx.stroke();
+
+        // Viền đồng thau + đinh tán giáp ngực
+        ctx.strokeStyle = "rgba(200, 168, 107, 0.55)";
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(-s * 1.24, s * 0.25);
+        ctx.quadraticCurveTo(0, s * 0.55, s * 1.24, s * 0.25);
+        ctx.moveTo(-s * 1.08, s * 0.78);
+        ctx.quadraticCurveTo(0, s * 1.08, s * 1.08, s * 0.78);
+        ctx.stroke();
+
+        // 2. Khe tản nhiệt hổ phách 2 bên sườn giáp (xả nhiệt hợp kim)
+        for (const side of [-1, 1]) {
+          for (let k = 0; k < 3; k++) {
+            const vx = side * (s * 1.15 - k * 4);
+            const vy = -s * 0.45 + k * (s * 0.26);
+            ctx.save();
+            ctx.strokeStyle = "#f97316";
+            ctx.shadowColor = "#ff5a26";
+            ctx.shadowBlur = 9 * heat;
+            ctx.lineCap = "round";
+            ctx.lineWidth = 3.2;
+            ctx.globalAlpha = 0.48 + 0.50 * heat;
+            ctx.beginPath();
+            ctx.moveTo(vx, vy);
+            ctx.lineTo(vx + side * s * 0.16, vy + s * 0.08);
+            ctx.stroke();
+            ctx.restore();
+          }
+        }
+
+        // 3. Lớp đệm da dày cách nhiệt viền tròn ôm quanh ổ vòng phép trước ngực
+        ctx.fillStyle = "#2b1b12";
+        ctx.strokeStyle = "#8a6a32";
+        ctx.lineWidth = 3.2;
+        ctx.beginPath(); ctx.arc(0, 0, s * 1.12, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        // Mũi chỉ khâu da cách nhiệt quanh viền
+        ctx.strokeStyle = "rgba(230, 207, 160, 0.45)";
+        ctx.setLineDash([4, 5]);
+        ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.arc(0, 0, s * 1.06, 0, Math.PI * 2); ctx.stroke();
+        ctx.setLineDash([]);
+
+        // 4. Lòng ổ thép tối + Vòng Bi Thép giữa ngực đỡ vòng phép 2 tầng
+        ctx.fillStyle = "rgba(11, 15, 26, 0.92)";
+        ctx.strokeStyle = "#c8a86b";
+        ctx.lineWidth = 2.0;
+        ctx.beginPath(); ctx.arc(0, 0, s * 0.98, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+        const bearR = Math.max(coreR * 1.18, s * 0.34);
+        ctx.strokeStyle = "#64748b";
+        ctx.lineWidth = 5.5;
+        ctx.beginPath(); ctx.arc(0, 0, bearR, 0, Math.PI * 2); ctx.stroke();
+        for (let b = 0; b < 12; b++) {
+          const ba = rotT * 1.1 + (b * Math.PI * 2) / 12;
+          const bx = Math.cos(ba) * bearR, by = Math.sin(ba) * bearR;
+          const bg = ctx.createRadialGradient(bx - 1.5, by - 1.5, 0.5, bx, by, 4.0);
+          bg.addColorStop(0, "#f8fafc");
+          bg.addColorStop(0.55, "#94a3b8");
+          bg.addColorStop(1, "#1e293b");
+          ctx.fillStyle = bg;
+          ctx.beginPath(); ctx.arc(bx, by, 3.6, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+      ctx.restore();
     }
 
     function drawVerticalStackTower(ctx, W, H, tSec, stack, stackRes) {
